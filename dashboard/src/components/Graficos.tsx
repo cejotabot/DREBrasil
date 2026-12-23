@@ -4,22 +4,29 @@ import type { Fatia } from "@/lib/graficos";
 
 const CORES = ["var(--c1)", "var(--c2)", "var(--c3)", "var(--c4)", "var(--c5)", "var(--c-resto)"];
 
-/** Linha pequena dentro de um indicador; o número escrito é a informação principal. */
-export function Faisca(props: { valores: number[] }) {
-  const pontos = () => {
+/** Linha pequena dentro de um indicador; o número escrito é a informação principal.
+ *  Sem área preenchida: a base não é zero, e a área faria a variação parecer maior. */
+export function Faisca(props: { valores: number[]; anos: number[] }) {
+  const escala = () => {
     const min = Math.min(...props.valores), faixa = Math.max(...props.valores) - min || 1;
-    return props.valores.map((v, i) => `${(i / (props.valores.length - 1)) * 100},${28 - ((v - min) / faixa) * 24}`).join(" ");
+    return props.valores.map((v) => 28 - ((v - min) / faixa) * 24);
   };
   return (
-    <svg viewBox="0 0 100 32" preserveAspectRatio="none" class="h-9 w-full" aria-hidden="true">
-      <polygon points={`0,32 ${pontos()} 100,32`} fill="var(--c1)" opacity="0.12" />
-      <polyline points={pontos()} fill="none" stroke="var(--c1)" stroke-width="2" vector-effect="non-scaling-stroke" />
-    </svg>
+    <div aria-hidden="true">
+      <div class="relative h-9">
+        <svg viewBox="0 0 100 32" preserveAspectRatio="none" class="size-full overflow-visible">
+          <polyline points={escala().map((y, i) => `${(i / (props.valores.length - 1)) * 100},${y}`).join(" ")} fill="none" stroke="var(--c1)" stroke-width="2" vector-effect="non-scaling-stroke" />
+        </svg>
+        <span class="absolute right-0 size-2 translate-x-1/2 -translate-y-1/2 rounded-full bg-[var(--c1)] ring-2 ring-card" style={{ top: `${(escala().at(-1)! / 32) * 100}%` }} />
+      </div>
+      <div class="flex justify-between text-xs text-muted-foreground"><span>{props.anos[0]}</span><span>{props.anos.at(-1)}</span></div>
+    </div>
   );
 }
 
 /** Linhas por ano, com leitura ao passar o dedo ou o mouse. A tabela abaixo repete os números. */
-export function Linhas(props: { anos: number[]; series: { nome: string; valores: number[] }[] }) {
+export function Linhas(props: { anos: number[]; series: { nome: string; valores: number[]; cor?: string }[] }) {
+  const cor = (k: number) => props.series[k].cor ?? CORES[k];
   const [largura, setLargura] = createSignal(640);
   const [ativo, setAtivo] = createSignal<number | null>(null);
   let caixa!: HTMLDivElement;
@@ -29,7 +36,7 @@ export function Linhas(props: { anos: number[]; series: { nome: string; valores:
     o.observe(caixa);
     onCleanup(() => o.disconnect());
   });
-  const A = 260, E = 48, D = 8, T = 10, B = 24;
+  const A = 260, E = 52, D = 8, T = 10, B = 24;
   const teto = () => Math.ceil(Math.max(...props.series.flatMap((s) => s.valores)) / 1e12) * 1e12;
   const x = (i: number) => E + (i / (props.anos.length - 1)) * (largura() - E - D);
   const y = (v: number) => T + (1 - v / teto()) * (A - T - B);
@@ -45,29 +52,33 @@ export function Linhas(props: { anos: number[]; series: { nome: string; valores:
         <span class="font-semibold tabular-nums">{props.anos[i()]}</span>
         <For each={props.series}>{(s, k) => (
           <span class="flex items-center gap-1.5">
-            <span class="h-0.5 w-4 rounded" style={{ background: CORES[k()] }} aria-hidden="true" />
+            <span class="h-0.5 w-4 rounded" style={{ background: cor(k()) }} aria-hidden="true" />
             <span class="text-muted-foreground">{s.nome}</span><span class="font-semibold tabular-nums">{moeda(s.valores[i()])}</span>
           </span>
         )}</For>
       </div>
-      <div ref={caixa} class="touch-pan-y" onPointerMove={mover} onPointerDown={mover} onPointerLeave={() => setAtivo(null)}>
+      <div ref={caixa} class="touch-pan-y rounded-md" tabindex="0" aria-label="Use as setas para ler cada ano"
+        onKeyDown={(e) => {
+          const passo = e.key === "ArrowLeft" ? -1 : e.key === "ArrowRight" ? 1 : 0;
+          if (passo) { e.preventDefault(); setAtivo(Math.max(0, Math.min(props.anos.length - 1, i() + passo))); }
+        }} onPointerMove={mover} onPointerDown={mover} onPointerLeave={() => setAtivo(null)}>
         <svg width={largura()} height={A} role="img" aria-label={`${props.series.map((s) => s.nome).join(" e ")}, de ${props.anos[0]} a ${props.anos.at(-1)}`}>
           <For each={marcas()}>{(m) => (
             <g>
               <line x1={E} x2={largura() - D} y1={y(m)} y2={y(m)} stroke="var(--border)" />
-              <text x={E - 6} y={y(m) + 4} text-anchor="end" class="fill-muted-foreground text-[11px]">{m / 1e12} tri</text>
+              <text x={E - 6} y={y(m) + 4} text-anchor="end" class="fill-muted-foreground text-xs">{m / 1e12} tri</text>
             </g>
           )}</For>
           <For each={props.anos}>{(a, k) => (
             <Show when={largura() > 520 || k() % 2 === 1}>
-              <text x={x(k())} y={A - 6} text-anchor={k() === props.anos.length - 1 ? "end" : "middle"} class="fill-muted-foreground text-[11px]">{a}</text>
+              <text x={x(k())} y={A - 6} text-anchor={k() === props.anos.length - 1 ? "end" : "middle"} class="fill-muted-foreground text-xs">{a}</text>
             </Show>
           )}</For>
-          <line x1={x(i())} x2={x(i())} y1={T} y2={A - B} stroke="var(--muted-foreground)" stroke-dasharray="3 3" />
+          <line x1={x(i())} x2={x(i())} y1={T} y2={A - B} stroke="var(--muted-foreground)" />
           <For each={props.series}>{(s, k) => (
             <g>
-              <polyline points={s.valores.map((v, j) => `${x(j)},${y(v)}`).join(" ")} fill="none" stroke={CORES[k()]} stroke-width="2.5" stroke-linejoin="round" />
-              <circle cx={x(i())} cy={y(s.valores[i()])} r="4.5" fill={CORES[k()]} stroke="var(--card)" stroke-width="2" />
+              <polyline points={s.valores.map((v, j) => `${x(j)},${y(v)}`).join(" ")} fill="none" stroke={cor(k())} stroke-width="2" stroke-linejoin="round" />
+              <circle cx={x(i())} cy={y(s.valores[i()])} r="4.5" fill={cor(k())} stroke="var(--card)" stroke-width="2" />
             </g>
           )}</For>
         </svg>
@@ -100,7 +111,7 @@ export function Rosca(props: { fatias: Fatia[]; centro: string; sub: string }) {
       <div class="relative size-44">
         <svg viewBox="0 0 100 100" class="size-full -rotate-90" aria-hidden="true">
           <For each={arcos()}>{(a, i) => (
-            <circle cx="50" cy="50" r={R} fill="none" stroke={CORES[i()]} stroke-width="13" stroke-dasharray={`${a.tam} ${C - a.tam}`} stroke-dashoffset={-a.inicio} />
+            <circle cx="50" cy="50" r={R} fill="none" stroke={CORES[i()]} stroke-width="13" stroke-dasharray={`${a.tam} ${C - a.tam}`} stroke-dashoffset={-a.inicio}><title>{`${props.fatias[i()].nome}: ${moeda(props.fatias[i()].valor)}`}</title></circle>
           )}</For>
         </svg>
         <div class="absolute inset-0 grid place-content-center text-center">

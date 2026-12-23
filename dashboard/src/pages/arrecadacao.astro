@@ -8,7 +8,7 @@ import { ANOS, arrecadado, emprestado } from "../lib/graficos";
 <Base titulo="Arrecadação">
   <div class="space-y-4">
     <Bloco titulo="Arrecadação e dívida nova desde 2014" nota="Em reais de 2025, já corrigidos pela inflação.">
-      <Linhas client:load anos={ANOS} series={[{ nome: "Arrecadado", valores: arrecadado }, { nome: "Emprestado", valores: emprestado }]} />
+      <Linhas client:load anos={ANOS} series={[{ nome: "Arrecadado", valores: arrecadado }, { nome: "Emprestado", valores: emprestado, cor: "var(--c3)" }]} />
     </Bloco>
     <Arrecadacao client:only="solid-js" />
   </div>

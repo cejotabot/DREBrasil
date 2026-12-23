@@ -19,16 +19,16 @@ const linhas = Object.entries(ppa.orgaos)
   <div class="space-y-4">
     <div class="grid grid-cols-2 gap-3 xl:grid-cols-4">
       <Indicador titulo="Arrecadado" valor={moeda(receita.total)} href="/arrecadacao" legenda={`${variou(arrecadado)}. Sem empréstimos.`}>
-        <Faisca valores={arrecadado} />
+        <Faisca valores={arrecadado} anos={ANOS} />
       </Indicador>
       <Indicador titulo="Pago" valor={moeda(despesa)} href="/gastos" legenda={`${variou(pago)}. Sem a rolagem da dívida.`}>
-        <Faisca valores={pago} />
+        <Faisca valores={pago} anos={ANOS} />
       </Indicador>
       <Indicador titulo="Dívida nova" valor={moeda(receita.divida)} href="/arrecadacao#tipo/credito" legenda={variou(emprestado)}>
-        <Faisca valores={emprestado} />
+        <Faisca valores={emprestado} anos={ANOS} />
       </Indicador>
       <Indicador titulo="Dívida sobre o PIB" valor={`${num(bruta.dezembro)}%`} href="/numeros" legenda={`Em dezembro de 2025. Hoje: ${num(bruta.ultimo)}%.`}>
-        <Faisca valores={dividaAnual} />
+        <Faisca valores={dividaAnual} anos={ANOS} />
       </Indicador>
     </div>
 
