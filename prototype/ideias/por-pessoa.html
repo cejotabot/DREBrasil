@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Por pessoa · protótipo</title><link rel="stylesheet" href="estilo.css">
+<style>
+.seg { display:grid; grid-template-columns:1fr 1fr; gap:4px; background:var(--bg); border-radius:99px; padding:4px; margin-bottom:6px; }
+.seg button { font:inherit; font-weight:700; min-height:44px; border:0; border-radius:99px; background:none; color:var(--mute); cursor:pointer; }
+.seg button[aria-pressed="true"] { background:var(--card); color:var(--ink); box-shadow:0 1px 4px #0002; }
+dl { margin:0; }
+.l { display:flex; justify-content:space-between; gap:14px; padding:11px 0; border-bottom:2px dotted var(--line); }
+dt { font-weight:700; } dt span { display:block; font-weight:400; font-size:.82rem; color:var(--mute); }
+dd { margin:0; font-weight:800; font-size:1.15rem; white-space:nowrap; font-variant-numeric:tabular-nums; }
+.total { border-bottom:0; border-top:3px solid var(--ink); margin-top:6px; }
+.total dd { font-size:1.35rem; }
+h2 { margin:0 0 10px; font-size:1.2rem; }
+</style></head><body>
+<header><div>
+  <small>Protótipo · não oficial · governo federal, 2025</small>
+  <h1 id="h"></h1>
+  <p id="sub"></p>
+</div></header>
+<main>
+  <section class="card">
+    <div class="seg"><button data-d="1">Por ano</button><button data-d="12">Por mês</button></div>
+    <h2>Para onde foi, por pessoa</h2>
+    <dl id="lista"></dl>
+  </section>
+  <section class="card"><h2>De onde saiu esse dinheiro</h2><dl id="fontes"></dl>
+    <p class="nota">É uma média: o total dividido por todos os 213,4 milhões de moradores, incluindo crianças. Não é o que cada pessoa pagou. Parte dos impostos é paga por empresas.</p>
+    <p class="nota">Fontes: Tesouro Nacional (Resultado do Tesouro Nacional) e IBGE (população estimada em 2025).</p>
+  </section>
+</main>
+<script src="dados.js"></script>
+<script>
+let d = 1;
+const soma = l => l.reduce((s, v) => s + v, 0);
+const rs = v => "R$ " + Math.round(v * 1e6 / D.populacao / d).toLocaleString("pt-BR");
+const linha = (nome, sub, v, c = "") => `<div class="l ${c}"><dt>${nome}${sub ? `<span>${sub}</span>` : ""}</dt><dd>${rs(v)}</dd></div>`;
+function render() {
+  const [imp, outras, divida] = D.fontes.map(f => f[1]);
+  const periodo = d === 1 ? "no ano" : "por mês";
+  document.getElementById("h").innerHTML = `O governo federal arrecadou, por brasileiro,<b>${rs(imp + outras)}</b>`;
+  document.getElementById("sub").textContent = `${periodo}. E ainda pegou emprestado ${rs(divida)} por pessoa.`;
+  document.getElementById("lista").innerHTML = D.destinos.map(x => linha(x[1], x[2], x[3])).join("") + linha("Total", "", soma(D.destinos.map(x => x[3])), "total");
+  document.getElementById("fontes").innerHTML = D.fontes.map(f => linha(f[0], "", f[1])).join("") + linha("Total", "", imp + outras + divida, "total");
+  document.querySelectorAll("[data-d]").forEach(b => b.setAttribute("aria-pressed", +b.dataset.d === d));
+}
+document.querySelectorAll("[data-d]").forEach(b => b.onclick = () => { d = +b.dataset.d; render(); });
+render();
+</script></body></html>

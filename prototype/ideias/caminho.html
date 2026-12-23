@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>O caminho do dinheiro · protótipo</title><link rel="stylesheet" href="estilo.css">
+<style>
+svg { width:100%; height:auto; display:block; }
+svg text { fill:var(--ink); font-size:12px; }
+svg .v { font-size:15px; font-weight:800; }
+</style></head><body>
+<header><div>
+  <small>Protótipo · não oficial · governo federal, 2025</small>
+  <h1>Siga o dinheiro<b id="total"></b></h1>
+  <p>Tudo entra no mesmo caixa e depois se divide.</p>
+</div></header>
+<main>
+  <section class="card"><div id="rio"></div>
+    <p class="nota">A largura de cada faixa mostra o tamanho do valor. Um imposto específico não paga um gasto específico.</p>
+    <p class="nota" id="ajuste"></p>
+    <p class="nota">Fonte: Tesouro Nacional, Resultado do Tesouro Nacional.</p>
+  </section>
+</main>
+<script src="dados.js"></script>
+<script>
+const bi = v => v >= 1e6 ? `R$ ${(v / 1e6).toLocaleString("pt-BR", { maximumFractionDigits: 2 })} tri` : `R$ ${(v / 1e3).toLocaleString("pt-BR", { maximumFractionDigits: 1 })} bi`;
+const total = D.destinos.reduce((s, x) => s + x[3], 0);
+const LARG = 140, k = LARG / total, X = 12, R = 14, FIM = 186;
+const quebra = (t, n = 27) => t.split(" ").reduce((l, p) => { const u = l[l.length - 1]; u && (u + " " + p).length <= n ? l[l.length - 1] = u + " " + p : l.push(p); return l; }, []);
+let out = "", x = X;
+// Sources: three streams side by side that join into one river.
+const cores = ["var(--in)", "var(--in)", "var(--debt)"], opac = [1, .55, 1];
+D.fontes.forEach(([nome, v], i) => {
+  const w = v * k, y = 10 + i * 40;
+  out += `<rect x="${x}" y="${y + 6}" width="${w}" height="${136 - y - 6}" fill="${cores[i]}" opacity="${opac[i]}"/>
+    <path d="M${x + w / 2} ${y + 6}H${FIM}" stroke="${cores[i]}" opacity="${opac[i]}" stroke-width="2" fill="none"/>
+    <text x="${FIM + 6}" y="${y + 3}">${nome}</text><text class="v" x="${FIM + 6}" y="${y + 20}">${bi(v)}</text>`;
+  x += w;
+});
+// Destinations peel off to the right, biggest first.
+let direita = X + LARG, y = 160, topo = 136;
+D.destinos.forEach(([id, nome, , v]) => {
+  const w = Math.max(v * k, 1.5), esq = direita - w, cx = direita + R;
+  const cor = id === "juros" ? "var(--debt)" : "var(--out)";
+  out += `<rect x="${X}" y="${topo - .5}" width="${direita - X}" height="${y - topo + 1}" fill="var(--in)" opacity=".22"/>
+    <path d="M${esq} ${y}A${R + w} ${R + w} 0 0 0 ${cx} ${y + R + w}H${FIM}V${y + R}H${cx}A${R} ${R} 0 0 1 ${direita} ${y}Z" fill="${cor}"/>`;
+  const linhas = quebra(nome), meio = y + R + w / 2;
+  const base = meio - (linhas.length * 14 + 6) / 2;
+  linhas.forEach((l, i) => out += `<text x="${FIM + 6}" y="${base + 6 + i * 14}">${l}</text>`);
+  out += `<text class="v" x="${FIM + 6}" y="${base + 8 + linhas.length * 14}">${bi(v)}</text>`;
+  topo = y; direita = esq; y += Math.max(R + w + 10, 46);
+});
+document.getElementById("rio").innerHTML = `<svg viewBox="0 0 360 ${y + 30}" role="img" aria-label="Fluxo do dinheiro federal em 2025: ${D.fontes.map(f => f[0] + " " + bi(f[1])).join(", ")}. Destinos: ${D.destinos.map(d => d[1] + " " + bi(d[3])).join(", ")}.">${out}</svg>`;
+document.getElementById("total").textContent = bi(total);
+document.getElementById("ajuste").textContent = `A faixa de dívida (${bi(D.fontes[2][1])}) difere do resultado oficial (${bi(D.faltaOficial)}) por um ajuste de medição.`;
+</script></body></html>

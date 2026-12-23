@@ -1,0 +1,423 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>DREBrasil · protótipo</title>
+<style>
+@font-face { font-family:"Archivo"; font-weight:100 900; font-stretch:62% 125%; font-display:swap; src:url("../assets/fonts/archivo-latin.woff2") format("woff2"); }
+/* Section colours come from Real banknotes, avoiding the ones read as party colours. */
+:root { color-scheme:light dark; --bg:#fff; --ink:#14181f; --mute:#565e6c; --line:#dfe3e8; --tint:#f0f2f5;
+  --ok:#0a6373; --no:#8a4b0f; --near:#4d5b7c; --home:#1b2a4a; --out:#53338a; --in:#0a6373; --debt:#7c4a12; --area:#2f4a86; --link:#2f4a86; }
+@media (prefers-color-scheme:dark) { :root { --bg:#14161c; --ink:#eef0f4; --mute:#a7aebc; --line:#2d313c; --tint:#1e212a; --link:#9fb8ff; } }
+* { box-sizing:border-box; }
+body { margin:0; background:var(--bg); color:var(--ink); font:16px/1.5 "Archivo",system-ui,sans-serif; -webkit-tap-highlight-color:transparent; }
+a { color:var(--link); text-underline-offset:3px; }
+h1,h2,p,ol,ul { margin:0; }
+h1,h2 { text-wrap:balance; }
+p { text-wrap:pretty; }
+:focus-visible { outline:3px solid var(--link); outline-offset:2px; }
+h1:focus { outline:none; }
+.wrap { max-width:880px; margin:0 auto; padding:0 20px; }
+
+header { background:var(--c); color:#fff; padding-bottom:30px; }
+header a { color:#fff; }
+header :focus-visible { outline-color:#fff; }
+.top { display:flex; justify-content:space-between; align-items:center; gap:12px; padding-top:14px; min-height:56px; }
+.brand { font-weight:850; font-stretch:112%; font-size:1.1rem; text-decoration:none; }
+.proto { font-size:.8rem; }
+nav { position:fixed; z-index:5; inset:auto 0 0 0; display:grid; grid-template-columns:repeat(5,1fr); background:var(--bg); border-top:1px solid var(--line); padding-bottom:env(safe-area-inset-bottom); }
+header nav a { display:flex; align-items:center; justify-content:center; min-height:58px; color:var(--mute); text-decoration:none; font-size:.8rem; font-stretch:88%; font-weight:600; border-top:4px solid transparent; }
+header nav :focus-visible { outline-color:var(--link); outline-offset:-4px; }
+header nav a[aria-current] { color:var(--ink); border-top-color:var(--ink); font-weight:800; }
+.crumbs { display:flex; flex-wrap:wrap; gap:0 8px; list-style:none; padding:0; margin-top:10px; font-size:.9rem; }
+.crumbs li + li::before { content:"/"; margin-right:8px; opacity:.6; }
+.crumbs a { display:inline-block; padding:8px 0; }
+h1 { font-size:clamp(1.35rem,5vw,1.9rem); line-height:1.2; font-weight:650; margin-top:14px; max-width:28ch; }
+.big { font-size:clamp(3rem,14vw,6.2rem); font-weight:800; font-stretch:72%; line-height:1; margin-top:8px; }
+.lede { margin-top:12px; max-width:60ch; }
+.facts { display:flex; flex-wrap:wrap; gap:6px 26px; margin-top:14px; font-size:.95rem; }
+.facts b { font-weight:800; }
+
+main { padding-bottom:100px; }
+section { margin-top:36px; }
+h2 { font-size:1.3rem; font-weight:800; font-stretch:108%; margin-bottom:6px; }
+.note { color:var(--mute); font-size:.92rem; max-width:65ch; }
+.num { white-space:nowrap; font-variant-numeric:tabular-nums; }
+
+/* The money map: area is value. */
+.map { position:relative; height:460px; margin:14px -2px 0; }
+.map a { position:absolute; display:block; padding:2px; color:#fff; text-decoration:none; }
+.map span { display:flex; flex-direction:column; justify-content:space-between; height:100%; overflow:hidden; background:var(--c); border-radius:6px; padding:9px 10px; transition:filter .15s; }
+.map span.resto { background:var(--mute); }
+.map a:hover span, .map a:focus-visible span { filter:brightness(1.3); }
+.map em { font-style:normal; font-size:.86rem; font-weight:600; font-stretch:88%; line-height:1.2; }
+.map b { font-size:clamp(.92rem,3.8vw,1.15rem); font-weight:800; font-stretch:78%; white-space:nowrap; }
+
+.list { list-style:none; padding:0; margin-top:10px; }
+.list li { border-top:1px solid var(--line); }
+.list a, .list div.it { display:grid; grid-template-columns:minmax(0,1fr) auto 10px; gap:4px 12px; align-items:baseline; padding:14px 0; color:inherit; text-decoration:none; }
+.list a:hover { background:var(--tint); }
+.list a::after { content:""; grid-column:3; grid-row:1; width:8px; height:8px; border:solid var(--mute); border-width:2px 2px 0 0; transform:rotate(45deg); align-self:center; }
+.list .n { font-weight:650; }
+.list .v { font-weight:800; font-stretch:82%; font-size:1.1rem; white-space:nowrap; font-variant-numeric:tabular-nums; }
+.list .s { grid-column:1 / 3; color:var(--mute); font-size:.85rem; }
+.list i { grid-column:1 / 3; height:6px; background:var(--tint); border-radius:3px; overflow:hidden; }
+.list i u { display:block; height:100%; background:var(--c); }
+.list [aria-current] .n::after { content:" (item atual)"; font-weight:400; color:var(--mute); }
+
+.bars { display:flex; flex-direction:column; gap:14px; margin-top:16px; }
+.bars .row { display:flex; justify-content:space-between; gap:12px; font-weight:650; }
+.bars .row b { font-weight:850; font-stretch:80%; font-size:1.35rem; line-height:1.1; white-space:nowrap; }
+.track { display:flex; height:18px; margin-top:4px; }
+.track i { display:block; height:100%; border-radius:3px; background:var(--c); }
+
+input[type=search] { width:100%; margin-top:10px; font:inherit; color:inherit; background:var(--tint); border:2px solid transparent; border-radius:8px; padding:13px 14px; }
+input[type=search]:focus { border-color:var(--link); outline:none; }
+.doors { list-style:none; padding:0; }
+.doors a { display:block; padding:18px 0; border-top:1px solid var(--line); color:inherit; text-decoration:none; }
+.doors b { display:block; font-size:1.15rem; font-weight:800; color:var(--c); }
+@media (prefers-color-scheme:dark) { .doors b { color:var(--link); } .list i u, .track i { filter:brightness(1.7); } }
+
+svg.chart { display:block; width:100%; touch-action:pan-y; margin-top:12px; }
+svg.chart text { fill:var(--mute); font-size:13px; }
+svg.chart text.end { fill:var(--ink); font-weight:800; }
+.key i { display:inline-block; width:14px; height:4px; margin:0 6px 0 0; vertical-align:middle; }
+.key i + i { margin-left:16px; }
+table { width:100%; border-collapse:collapse; font-size:.92rem; font-variant-numeric:tabular-nums; }
+td,th { text-align:right; padding:7px 0 7px 10px; border-bottom:1px solid var(--line); }
+td:first-child,th:first-child { text-align:left; padding-left:0; }
+summary { cursor:pointer; padding:10px 0; font-weight:700; color:var(--link); }
+footer { margin-top:40px; padding-top:16px; border-top:1px solid var(--line); color:var(--mute); font-size:.88rem; }
+
+/* Scoreboard: one figure, one gauge, one line each. */
+.board { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:2px; margin:24px -20px 0; background:var(--line); border-block:2px solid var(--line); }
+.board > a { display:flex; flex-direction:column; gap:6px; background:var(--bg); padding:16px 14px; color:inherit; text-decoration:none; }
+.board > a:hover { background:var(--tint); }
+.board .t { font-weight:750; line-height:1.25; }
+.board .f { font-size:clamp(2.1rem,10vw,3.3rem); font-weight:850; font-stretch:68%; line-height:1; margin-top:auto; }
+.board .palavra { font-size:clamp(1.55rem,7.4vw,2.6rem); }
+.board .c { font-size:.85rem; color:var(--mute); line-height:1.3; }
+.meter { position:relative; height:12px; background:var(--tint); border-radius:3px; }
+.meter i { display:block; height:100%; border-radius:3px; background:var(--c); }
+.meter u { position:absolute; top:-4px; bottom:-4px; width:3px; margin-left:-1.5px; background:var(--ink); }
+.tag { white-space:nowrap; align-self:flex-start; font-size:.8rem; font-weight:800; color:#fff; background:var(--c); border-radius:4px; padding:2px 8px; }
+.waffle { display:grid; grid-template-columns:repeat(10,1fr); gap:3px; max-width:420px; margin-top:12px; }
+.waffle i { aspect-ratio:1; border-radius:3px; background:var(--c,var(--tint)); }
+.legend { list-style:none; padding:0; margin-top:12px; max-width:420px; }
+.legend li { display:grid; grid-template-columns:14px 1fr auto; gap:10px; align-items:center; padding:5px 0; }
+.legend i { width:14px; height:14px; border-radius:3px; background:var(--c); }
+.legend b { font-weight:850; font-stretch:80%; font-size:1.2rem; }
+.tally { display:grid; grid-template-columns:repeat(3,1fr); gap:2px; margin-top:12px; }
+.tally div { background:var(--c); color:#fff; padding:12px; border-radius:6px; line-height:1.2; font-size:.85rem; }
+.tally b { display:block; font-size:3rem; font-weight:850; font-stretch:70%; line-height:1; }
+.goals { list-style:none; padding:0; margin-top:8px; }
+.goals li { border-top:1px solid var(--line); padding:16px 0; }
+.goals .t { display:flex; justify-content:space-between; gap:10px; align-items:flex-start; font-weight:700; line-height:1.3; }
+.goals .f { font-size:2.3rem; font-weight:850; font-stretch:70%; line-height:1.1; margin:6px 0 8px; }
+.goals .f small { font-size:1rem; font-weight:600; font-stretch:90%; color:var(--mute); }
+.goals p { margin-top:8px; }
+
+@media (min-width:860px) {
+  .board { grid-template-columns:repeat(3,minmax(0,1fr)); margin-inline:0; border-inline:2px solid var(--line); }
+  nav { position:static; display:flex; gap:4px; background:none; border:0; padding:0; }
+  header nav a, header nav a[aria-current] { color:#fff; min-height:44px; padding:0 12px; font-size:.95rem; font-stretch:100%; border-top:0; border-bottom:3px solid transparent; }
+  header nav a[aria-current] { border-bottom-color:#fff; }
+  header nav :focus-visible { outline-color:#fff; }
+  .proto { display:none; }
+  .map { height:500px; }
+  main { padding-bottom:40px; }
+}
+</style>
+</head>
+<body>
+<header id="topo">
+  <div class="wrap">
+    <div class="top">
+      <a class="brand" href="#inicio">DREBrasil</a>
+      <nav id="nav" aria-label="Seções"></nav>
+      <span class="proto">Protótipo não oficial</span>
+    </div>
+    <div id="cabeca"></div>
+  </div>
+</header>
+<main class="wrap" id="corpo"></main>
+
+<script src="dados.js"></script>
+<script src="saude.js"></script>
+<script>
+const FAZENDA = "https://www.gov.br/fazenda/pt-br/assuntos/noticias/2026/janeiro/governo-central-cumpre-com-folga-a-meta-fiscal-estabelecida-para-2025-aponta-relatorio-do-tesouro";
+const RTN = "https://www.tesourotransparente.gov.br/ckan/dataset/resultado-do-tesouro-nacional";
+const SICONFI = "https://apidatalake.tesouro.gov.br/docs/siconfi/";
+const BCB = "https://dadosabertos.bcb.gov.br";
+const IMPRENSA = "https://www.cartacapital.com.br/economia/entre-excecoes-e-antecipacoes-governo-fecha-2025-dentro-da-meta-fiscal/";
+const MESES = "jan fev mar abr mai jun jul ago set out nov dez".split(" ");
+
+const n = (v, d = 1) => v.toLocaleString("pt-BR", { maximumFractionDigits: d });
+// Values are in R$ billions.
+function rs(v, extenso) {
+  const a = Math.abs(v), sinal = v < 0 ? "−" : "";
+  if (a >= 1000) return `${sinal}R$ ${n(a / 1000, 2)} ${extenso ? (a >= 2000 ? "trilhões" : "trilhão") : "tri"}`;
+  return `${sinal}R$ ${n(a)} ${extenso ? (a >= 2 ? "bilhões" : "bilhão") : "bi"}`;
+}
+const pct = (v, t) => { const p = v / t * 100; return p !== 0 && Math.abs(p) < 0.1 ? "menos de 0,1%" : n(p) + "%"; };
+const soma = l => l.reduce((t, x) => t + x, 0);
+const slug = t => t.normalize("NFD").replace(/[\u0300-\u036f]/g, "").toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "");
+const fonte = (url, nome) => `<p class="note">Fonte: <a href="${url}" target="_blank" rel="noopener">${nome}</a>.</p>`;
+
+// One tree per section; every node has its own address.
+const no = (nome, v, antes, por, filhos = [], extra = {}) => ({ nome, v, antes, por, filhos, ...extra });
+const doRtn = lista => lista.map(g => no(g.nome, g.v[0], g.v[1], g.por,
+  g.itens.length > 1 ? g.itens.map(([nome, v, por]) => no(nome, v[0], v[1], por)) : [],
+  { detalhe: g.itens.length === 1 ? g.itens[0][2] : "" }));
+const total = (lista, k) => soma(lista.map(g => g.v[k]));
+const entrou = total(D.origem, 0), saiu = total(D.gasto, 0), faltou = D.emprestimo[0];
+const TESOURO = "Tesouro Nacional, Resultado do Tesouro Nacional";
+
+const ARVORES = {
+  despesas: no("Despesas", saiu, total(D.gasto, 1), "", doRtn(D.gasto), { cor: "out", todo: "das despesas", titulo: "Para onde foi o dinheiro em 2025", url: RTN, fonte: TESOURO }),
+  receitas: no("Receitas", entrou, total(D.origem, 1), "", doRtn(D.origem), { cor: "in", todo: "das receitas", titulo: "De onde veio o dinheiro em 2025", url: RTN, fonte: TESOURO }),
+  orcamento: no("Orçamento", soma(D.orcamento.map(f => f.d)), null, "",
+    D.orcamento.map(f => no(f.nome, f.d, null, "", f.sub.map(([nome, d, l]) => no(nome, d, null, "", [], { exec: l })), { exec: f.l })),
+    { cor: "area", todo: "do orçamento", titulo: "Orçamento de 2025 por área", url: SICONFI, fonte: "Tesouro Nacional, Siconfi (RREO, anexo 2)", exec: soma(D.orcamento.map(f => f.l)) })
+};
+function enderecar(t, caminho) {
+  t.href = "#" + caminho;
+  t.filhos.sort((a, b) => (a.nome === "Demais despesas") - (b.nome === "Demais despesas") || b.v - a.v);
+  t.filhos.forEach(f => enderecar(f, `${caminho}/${slug(f.nome)}`));
+}
+const todos = [];
+function juntar(t, secao, pai) { if (pai) todos.push({ t, secao, pai }); t.filhos.forEach(f => juntar(f, secao, t)); }
+for (const [k, a] of Object.entries(ARVORES)) { enderecar(a, k); juntar(a, a, null); }
+
+// Squarified treemap: rows of near-square blocks, largest first.
+function mapa(nos, W, H) {
+  const tudo = soma(nos.map(t => t.v)), itens = [...nos].sort((a, b) => b.v - a.v).map(t => ({ t, a: t.v / tudo * W * H }));
+  const saida = []; let x = 0, y = 0, w = W, h = H;
+  const pior = (l, lado) => { const s = soma(l.map(i => i.a)); return Math.max(...l.map(i => Math.max(lado * lado * i.a / (s * s), s * s / (lado * lado * i.a)))); };
+  while (itens.length) {
+    const lado = Math.min(w, h), linha = [itens.shift()];
+    while (itens.length && pior([...linha, itens[0]], lado) <= pior(linha, lado)) linha.push(itens.shift());
+    const esp = soma(linha.map(i => i.a)) / lado; let p = 0;
+    for (const i of linha) {
+      const c = i.a / esp;
+      saida.push(w >= h ? { t: i.t, x, y: y + p, w: esp, h: c } : { t: i.t, x: x + p, y, w: c, h: esp });
+      p += c;
+    }
+    if (w >= h) { x += esp; w -= esp; } else { y += esp; h -= esp; }
+  }
+  return saida;
+}
+function desenharMapa() {
+  const el = document.querySelector(".map"); if (!el) return;
+  const W = el.clientWidth, H = el.clientHeight;
+  // Blocks too small to carry a name are merged into one, which leads to the full list.
+  const nos = el.no.filhos.filter(f => f.v > 0), tudo = soma(nos.map(f => f.v));
+  const pequenos = nos.filter(f => f.v / tudo * W * H < 6500);
+  const resto = pequenos.length > 1 ? { nome: `Mais ${pequenos.length} itens`, v: soma(pequenos.map(f => f.v)), href: "#lista" } : null;
+  el.innerHTML = mapa(resto ? [...nos.filter(f => !pequenos.includes(f)), resto] : nos, W, H).map(({ t, x, y, w, h }) =>
+    `<a href="${t.href}" aria-label="${t.nome}: ${rs(t.v, true)}" style="left:${x / W * 100}%;top:${y}px;width:${w / W * 100}%;height:${h}px">
+      <span ${t === resto ? 'class="resto"' : ""}>${w >= 64 && h >= 52 ? `<em>${t.nome}</em><b>${rs(t.v)}</b>` : ""}</span></a>`).join("");
+  el.querySelector('a[href="#lista"]')?.addEventListener("click", e => { e.preventDefault(); document.getElementById("lista").scrollIntoView(); });
+  // A label that does not fit is dropped; the list below the map always has it.
+  el.querySelectorAll("span").forEach(s => {
+    const cabe = () => s.scrollHeight <= s.clientHeight + 1 && s.scrollWidth <= s.clientWidth + 1;
+    if (!cabe()) s.querySelector("em")?.remove();
+    if (!cabe()) s.textContent = "";
+  });
+}
+
+const comparar = t => {
+  if (t.antes == null || t.antes <= 0.05 || t.v <= 0) return "";
+  const d = (t.v / t.antes - 1) * 100;
+  return Math.abs(d) < 0.5 ? "estável em relação a 2024" : `${n(Math.abs(d), 0)}% ${d > 0 ? "acima" : "abaixo"} de 2024`;
+};
+function lista(pai, atual) {
+  const max = Math.max(...pai.filhos.map(f => Math.abs(f.v)));
+  return `<ul class="list">${pai.filhos.map(f => {
+    const sub = f.exec != null ? `${f.v ? n(f.exec / f.v * 100, 0) : 0}% já executado` : [pct(f.v, pai.v) + " do total", comparar(f)].filter(Boolean).join(", ");
+    return `<li><a href="${f.href}" ${f === atual ? 'aria-current="true"' : ""}><span class="n">${f.nome}</span><span class="v">${rs(f.v)}</span>
+      <i aria-hidden="true"><u style="width:${Math.max(0, f.v) / max * 100}%"></u></i><span class="s">${sub}</span></a></li>`;
+  }).join("")}</ul>`;
+}
+// Bars in one block share a scale; "antes" offsets a bar so it reads as the remainder.
+const barras = (linhas, max) => `<div class="bars">${linhas.map(([nome, v, cor, antes = 0]) => `<div><div class="row"><span>${nome}</span><b>${rs(v)}</b></div>
+  <div class="track" aria-hidden="true" style="--c:var(--${cor})">${antes ? `<i style="width:${antes / max * 100}%;visibility:hidden"></i>` : ""}<i style="width:${v / max * 100}%"></i></div></div>`).join("")}</div>`;
+
+// A page for one node of a tree.
+function explorar(secao, caminho) {
+  const raiz = ARVORES[secao], trilha = [raiz];
+  for (const parte of caminho) { const f = trilha.at(-1).filhos.find(x => slug(x.nome) === parte); if (!f) break; trilha.push(f); }
+  const t = trilha.at(-1), pai = trilha.at(-2), folha = !t.filhos.length, orc = secao === "orcamento";
+  const cabeca = `${pai ? `<ol class="crumbs" aria-label="Você está em">${trilha.slice(0, -1).map(x => `<li><a href="${x.href}">${x.nome}</a></li>`).join("")}</ol>` : ""}
+    <h1 id="titulo" tabindex="-1">${pai ? t.nome : t.titulo}</h1><p class="big">${rs(t.v, !pai && innerWidth > 600)}</p>
+    <div class="facts">${pai ? `<span><b>${pct(t.v, raiz.v)}</b> ${raiz.todo}</span>` : ""}${comparar(t) ? `<span>${comparar(t)}</span>` : ""}
+      ${orc ? `<span>autorizado para o ano; <b>${n(t.exec / t.v * 100, 0)}%</b> já executado (${rs(t.exec)})</span>` : ""}</div>
+    ${t.por || t.detalhe ? `<p class="lede">${[t.por, t.detalhe].filter(Boolean).join(" ")}</p>` : ""}`;
+  let corpo = t.nome === "Saúde" ? `<section><h2><a href="#saude">Ficha da Saúde: metas e resultados</a></h2></section>` : "";
+  if (!folha) {
+    corpo += `<section><h2>${pai ? "Como se divide" : "Mapa dos valores"}</h2><p class="note">A área de cada bloco corresponde ao valor. Toque em um bloco ou em um item da lista para ver os detalhes.</p>
+      <div class="map" style="--c:var(--${raiz.cor})"></div></section>
+      <section style="--c:var(--${raiz.cor})" id="lista"><h2>Lista completa</h2>${lista(t)}</section>`;
+  } else if (!orc && t.antes > 0.05 && t.v > 0) {
+    corpo += `<section><h2>Comparação com o ano anterior</h2>${barras([["2025", t.v, raiz.cor], ["2024", t.antes, raiz.cor]], Math.max(t.v, t.antes))}<p class="note" style="margin-top:12px">Valores sem correção pela inflação.</p></section>`;
+  }
+  if (folha && pai) corpo += `<section style="--c:var(--${raiz.cor})"><h2>Outros itens de ${pai.nome}</h2>${lista(pai, t)}</section>`;
+  const aviso = orc ? "O orçamento usa um critério contábil diferente do das despesas pagas e inclui, por exemplo, salários em cada área. Por isso os valores não coincidem com os da seção Despesas. Executado é o bem já entregue ou o serviço já prestado. Em Encargos Especiais estão principalmente a dívida e as transferências."
+    : secao === "despesas" ? "Inclui juros apurados e ainda não pagos, além das transferências a estados e municípios. Comparações sem correção pela inflação."
+    : "Não inclui o dinheiro obtido com o aumento da dívida. Comparações sem correção pela inflação.";
+  return { cabeca, cor: raiz.cor, corpo: corpo + `<footer><p>${aviso}</p>${fonte(raiz.url, raiz.fonte)}</footer>`, no: folha ? null : t, titulo: t.nome };
+}
+
+// Squares: each one is 1% of a total; largest remainders keep the sum at 100.
+function quadrados(partes) {
+  const t = soma(partes.map(p => p[1])), q = partes.map(p => p[1] / t * 100), inteiros = q.map(Math.floor);
+  q.map((v, i) => [v - inteiros[i], i]).sort((a, b) => b[0] - a[0]).slice(0, 100 - soma(inteiros)).forEach(([, i]) => inteiros[i]++);
+  return `<div class="waffle" aria-hidden="true">${partes.map((p, i) => `<i style="--c:${p[2]}"></i>`.repeat(inteiros[i])).join("")}</div>
+    <ul class="legend">${partes.map((p, i) => `<li><i style="--c:${p[2]}"></i><span>${p[0]}</span><b>${n(q[i], 0)}%</b></li>`).join("")}</ul>`;
+}
+const medidor = (v, max, cor, marca) => `<div class="meter" style="--c:var(--${cor})" aria-hidden="true"><i style="width:${Math.min(100, v / max * 100)}%"></i>${marca != null ? `<u style="left:${marca / max * 100}%"></u>` : ""}</div>`;
+const situacao = ([, , , meta, feito, menor]) => {
+  const alcance = menor ? meta / feito : feito / meta;
+  return alcance >= 1 ? ["ok", "✓ Cumprida"] : alcance >= 0.95 ? ["near", "≈ Quase"] : ["no", "✕ Não cumprida"];
+};
+const contar = k => SAUDE.metas.filter(m => situacao(m)[0] === k).length;
+const TCU = "https://portal.tcu.gov.br/imprensa/noticias/tcu-aprova-com-ressalvas-as-contas-do-presidente-da-republica-de-2025";
+const MINIMOS = "https://www.gov.br/fazenda/pt-br/assuntos/noticias/2026/janeiro/gasto-da-uniao-com-manutencao-e-desenvolvimento-do-ensino-atinge-106-4-do-minimo-constitucional";
+const PPA = "https://www.gov.br/planejamento/pt-br/assuntos/noticias/2025/governo-federal-conclui-revisao-ordinaria-do-plano-plurianual-ppa-2024-2027-aprimorando-politicas-publicas-e-fortalecendo-o-planejamento";
+const OBRAS = "https://espacodopovo.com.br/obras-paralisadas-tcu-4215/";
+
+function inicio() {
+  const cabeca = `<h1 id="titulo" tabindex="-1">O governo federal cumpriu o que devia?</h1><p class="lede">Placar de 2025, com medidas oficiais. Toque para ver a origem de cada número.</p>`;
+  const item = (href, titulo, numero, visual, legenda) => `<a href="${href}" ${href.startsWith("#") ? "" : 'target="_blank" rel="noopener"'}><span class="t">${titulo}</span><span class="f">${numero}</span>${visual}<span class="c">${legenda}</span></a>`;
+  const tag = (cor, texto) => `<span class="tag" style="--c:var(--${cor})">${texto}</span>`;
+  const maiores = [...ARVORES.despesas.filhos].filter(f => f.nome !== "Demais despesas").slice(0, 5);
+  const cores = ["#53338a", "#0a6373", "#8a4b0f", "#2f6bb0", "#a8447f", "#8b93a1"];
+  const partes = [...maiores.map((f, i) => [f.nome, f.v, cores[i]]), ["Todo o restante", saiu - soma(maiores.map(f => f.v)), cores[5]]];
+  return { cabeca, cor: "home", titulo: "Placar", corpo: `
+    <div class="board">
+      ${item("#saude", "Mínimo da saúde", "103%", medidor(103, 115, "ok", 100), tag("ok", "✓ Cumprido") + " R$ 234,5 bi aplicados")}
+      ${item(MINIMOS, "Mínimo da educação", "106%", medidor(106.4, 115, "ok", 100), tag("ok", "✓ Cumprido") + " R$ 129,9 bi aplicados")}
+      ${item("#divida", "Meta das contas", `<span class="palavra">Cumprida</span>`, "", tag("ok", "✓ Dentro da regra") + " com R$ 48,7 bi fora da conta")}
+      ${item(TCU, "Contas julgadas pelo TCU", `<span class="palavra">Aprovadas</span>`, "", tag("near", "≈ Com ressalvas") + " falta o voto do Congresso")}
+      ${item(PPA, "Objetivos do plano do governo", "74%", medidor(74, 100, "near"), "passaram de 80% da meta em 2024")}
+      ${item(OBRAS, "Obras federais paradas", "4.215", medidor(4215, 22414, "no"), "de 22.414 acompanhadas, em abril de 2026")}
+    </div>
+    <section><h2>Para onde foi cada parte</h2><p class="note">Cada quadrado é 1% de ${rs(saiu, true)} gastos em 2025.</p>${quadrados(partes)}<p><a href="#despesas">Explorar as despesas</a></p></section>
+    <section><h2>Entrou e saiu</h2>${barras([["Arrecadou", entrou, "in"], ["Gastou", saiu, "out"], ["Diferença", faltou, "debt", entrou]], saiu)}
+      <p class="note" style="margin-top:12px">A diferença aumentou a dívida. <a href="#divida">Ver a dívida</a></p></section>
+    <section><h2>Procurar um assunto</h2><input type="search" id="busca" placeholder="Ex.: Bolsa Família, defesa" aria-label="Procurar um assunto"><ul class="list" id="achados" aria-live="polite"></ul></section>
+    <footer><p>Mínimos: <a href="${MINIMOS}">Ministério da Fazenda</a>. Meta e contas: <a href="${TCU}">TCU</a>. Plano: <a href="${PPA}">Ministério do Planejamento</a> (metas definidas pelo próprio governo). Obras: levantamento do TCU <a href="${OBRAS}">noticiado pela imprensa</a>; o método mudou, então não compare com anos anteriores. Gastos e receitas: Tesouro Nacional.</p></footer>` };
+}
+
+function saude() {
+  const f = D.orcamento.find(x => x.nome === "Saúde"), doTotal = f.l / ARVORES.orcamento.exec * 100;
+  const sub = [...f.sub].sort((a, b) => b[2] - a[2]);
+  const principais = sub.slice(0, 4), outros = ["Outras ações", f.l - soma(principais.map(x => x[2]))];
+  const fmt = (v, u) => n(v, u ? 2 : 0) + u;
+  const cabeca = `<h1 id="titulo" tabindex="-1">Saúde em 2025</h1><p class="big">${rs(f.l)}</p>
+    <div class="facts"><span>executados de <b>${rs(f.d)}</b> autorizados</span><span><b>${n(doTotal)}%</b> do orçamento executado</span></div>`;
+  return { cabeca, cor: "out", titulo: "Ficha da Saúde", corpo: `
+    <section><h2>O dinheiro</h2><div class="bars">
+      <div><div class="row"><span>Do autorizado, foi usado</span><b>${n(f.l / f.d * 100, 0)}%</b></div>${medidor(f.l, f.d, "out")}</div>
+      <div><div class="row"><span>Do mínimo exigido por lei, foi aplicado</span><b>103%</b></div>${medidor(103, 115, "ok", 100)}</div>
+    </div><p class="note" style="margin-top:12px">Mínimo: R$ 227,7 bi. Aplicado: R$ 234,5 bi, contra R$ 215,9 bi em 2024. A conta do mínimo segue regra própria, por isso difere do orçamento. <a href="${MINIMOS}" target="_blank" rel="noopener">Fonte</a></p></section>
+    <section><h2>Em que foi usado</h2>${quadrados([...principais.map((x, i) => [x[0], x[2], ["#53338a", "#0a6373", "#8a4b0f", "#2f6bb0"][i]]), [...outros, "#8b93a1"]])}
+      <p><a href="#orcamento/saude">Ver todos os itens</a></p></section>
+    <section><h2>Prometido e entregue</h2>
+      <div class="tally">${[["ok", "cumpridas"], ["near", "quase (95% ou mais)"], ["no", "não cumpridas"]].map(([k, t]) => `<div style="--c:var(--${k})"><b>${contar(k)}</b>${t}</div>`).join("")}</div>
+      <p class="note" style="margin-top:10px">${SAUDE.metas.length} metas de 2025 selecionadas por nós, de um relatório com muitas outras. O traço na barra marca a meta.</p>
+      <ul class="goals">${SAUDE.metas.map(m => {
+        const [nome, u, antes, meta, feito, menor, nota] = m, [cor, rotulo] = situacao(m), max = Math.max(meta, feito) * 1.12;
+        return `<li><div class="t"><span>${nome}</span><span class="tag" style="--c:var(--${cor})">${rotulo}</span></div>
+          <div class="f">${fmt(feito, u)} <small>meta: ${menor ? "no máximo " : ""}${fmt(meta, u)}</small></div>${medidor(feito, max, cor, meta)}
+          <p class="note">Em 2024: ${fmt(antes, u)}.${nota ? " " + nota : ""}</p></li>`;
+      }).join("")}</ul>${fonte(SAUDE.fonte, SAUDE.nome)}</section>
+    <section><h2>Obras de saúde paradas</h2><div class="big" style="color:var(--ink)">1.226</div><p>em abril de 2026, segundo levantamento do TCU <a href="${OBRAS}" target="_blank" rel="noopener">noticiado pela imprensa</a>. O TCU avisa que mudanças no sistema podem explicar parte das paralisações registradas.</p></section>` };
+}
+function buscar(texto) {
+  const q = slug(texto), achou = q.length < 2 ? [] : todos.filter(x => slug(x.t.nome).includes(q)).slice(0, 12);
+  document.getElementById("achados").innerHTML = achou.map(({ t, secao, pai }) => `<li><a href="${t.href}"><span class="n">${t.nome}</span><span class="v">${rs(t.v)}</span>
+    <span class="s">${secao.nome}${pai !== secao ? ", em " + pai.nome : ""}</span></a></li>`).join("") || (q.length >= 2 ? `<li><div class="it"><span class="n">Nada encontrado. Tente outra palavra.</span></div></li>` : "");
+}
+
+function divida() {
+  const agora = D.divida.at(-1), dez = D.divida.find(d => d[0] === "12/2025");
+  const p25 = D.primario["2025"], p26 = D.primario["2026"], u = p26.length - 1;
+  const cabeca = `<h1 id="titulo" tabindex="-1">A dívida pública equivale a</h1><p class="big">${n(agora[1])}% do PIB</p>
+    <p class="lede">Posição em ${agora[0]}; em 12/2025 era de ${n(dez[1])}%. Soma as dívidas da União, dos estados e dos municípios. O PIB é o valor de tudo o que o país produz em um ano.</p>`;
+  return { cabeca, cor: "debt", titulo: "Dívida e meta", corpo: `
+    <section><h2>Evolução da dívida</h2><svg class="chart" id="g-divida"></svg><p class="note" id="r-divida" aria-live="polite">Toque no gráfico para ver um mês. A escala não começa em zero.</p>
+      <details><summary>Ver em tabela</summary><table><tr><th>Mês</th><th>% do PIB</th></tr>${[...D.divida].reverse().map(d => `<tr><td>${d[0]}</td><td>${n(d[1])}%</td></tr>`).join("")}</table></details>${fonte(BCB, "Banco Central, série 13762")}</section>
+    <section><h2>Juros da dívida do governo federal</h2>${barras([["2025", D.juros[2025], "debt"], ["2024", D.juros[2024], "debt"]], Math.max(D.juros[2024], D.juros[2025]))}
+      <p class="note" style="margin-top:12px">Valores apurados pelo Banco Central, incluindo juros ainda não pagos, sem correção pela inflação.</p></section>
+    <section><h2>A meta de 2025 foi cumprida</h2>
+      <p>A meta era encerrar o ano sem déficit, desconsiderados os juros, com tolerância de R$ 31 bilhões para mais ou para menos.</p>
+      ${barras([["Déficit sem juros (TCU)", 58.7, "debt"], ["Déficit considerado para a meta (TCU)", 10, "debt"], ["Limite de tolerância", 31, "area"]], 58.7)}
+      <p class="note" style="margin-top:12px">A lei permite excluir da meta R$ 48,7 bilhões em despesas. Há duas medições oficiais: o Tesouro calcula déficit de R$ 61,7 bilhões, e R$ 13 bilhões para a meta.</p>
+      <p class="note"><a href="${TCU}" target="_blank" rel="noopener">TCU</a>. <a href="${FAZENDA}" target="_blank" rel="noopener">Ministério da Fazenda</a>. Tolerância: <a href="${IMPRENSA}" target="_blank" rel="noopener">CartaCapital</a>.</p></section>
+    <section><h2>Como está 2026</h2>
+      <p>De janeiro a ${["janeiro","fevereiro","março","abril","maio","junho","julho","agosto","setembro","outubro","novembro","dezembro"][u]}, o resultado sem juros foi de <b class="num">${rs(p26[u])}</b>. No mesmo período de 2025, foi de <span class="num">${rs(p25[u])}</span>. Valores negativos indicam déficit.</p>
+      <p class="key"><i style="background:var(--link)"></i>2026<i style="background:var(--mute)"></i>2025</p>
+      <svg class="chart" id="g-ano"></svg><p class="note" id="r-ano" aria-live="polite">Acumulado mês a mês, em bilhões de reais. Toque para ver um mês.</p>
+      <details><summary>Ver em tabela</summary><table><tr><th>Até</th><th>2026</th><th>2025</th></tr>${MESES.map((m, i) => `<tr><td>${m}</td><td>${i < p26.length ? n(p26[i]) : "–"}</td><td>${n(p25[i])}</td></tr>`).join("")}</table></details>
+      ${fonte(RTN, "Tesouro Nacional")}</section>` };
+}
+
+// Charts are drawn at their real pixel width so the text stays readable on a phone.
+function grafico(id, series, rotulos, passo, sufixo) {
+  const svg = document.getElementById("g-" + id), saida = document.getElementById("r-" + id);
+  if (!svg || !svg.clientWidth) return;
+  const W = svg.clientWidth, H = 230, L = 42, R = 52;
+  const vs = series.flatMap(s => s.v), lo = Math.floor(Math.min(...vs) / passo) * passo, hi = Math.ceil(Math.max(...vs) / passo) * passo;
+  const x = i => L + i * (W - L - R) / (rotulos.length - 1), y = v => 10 + (hi - v) * (H - 38) / (hi - lo);
+  let g = "";
+  for (let v = lo; v <= hi; v += passo) g += `<line x1="${L}" x2="${W - R}" y1="${y(v)}" y2="${y(v)}" stroke="var(--line)"/><text x="0" y="${y(v) + 4}">${n(v)}${sufixo}</text>`;
+  const cada = Math.ceil(rotulos.length / Math.max(2, Math.floor((W - L - R) / 62)));
+  rotulos.forEach((t, i) => { if ((rotulos.length - 1 - i) % cada === 0) g += `<text x="${x(i)}" y="${H - 6}" text-anchor="middle">${t}</text>`; });
+  for (const s of series) {
+    const u = s.v.length - 1;
+    g += `<path fill="none" stroke="var(--${s.cor})" stroke-width="2.5" stroke-linejoin="round" d="${s.v.map((v, i) => `${i ? "L" : "M"}${x(i)},${y(v)}`).join("")}"/>
+      <circle cx="${x(u)}" cy="${y(s.v[u])}" r="5" fill="var(--${s.cor})" stroke="var(--bg)" stroke-width="2"/><text class="end" x="${x(u) + 8}" y="${y(s.v[u]) + 4}">${n(s.v[u])}${sufixo}</text>`;
+  }
+  svg.setAttribute("viewBox", `0 0 ${W} ${H}`); svg.setAttribute("height", H); svg.setAttribute("aria-hidden", "true");
+  svg.innerHTML = g + `<line y1="10" y2="${H - 28}" stroke="var(--mute)" visibility="hidden"/>`;
+  svg.onpointermove = svg.onpointerdown = e => {
+    const i = Math.max(0, Math.min(rotulos.length - 1, Math.round((e.clientX - svg.getBoundingClientRect().left - L) / (W - L - R) * (rotulos.length - 1))));
+    const c = svg.lastElementChild; c.setAttribute("x1", x(i)); c.setAttribute("x2", x(i)); c.setAttribute("visibility", "visible");
+    saida.textContent = `${rotulos[i]}: ` + series.filter(s => i < s.v.length).map(s => `${s.nome}${n(s.v[i])}${sufixo}`).join("; ");
+  };
+}
+function desenhar() {
+  desenharMapa();
+  grafico("divida", [{ v: D.divida.map(d => d[1]), cor: "link", nome: "" }], D.divida.map(d => `${MESES[+d[0].slice(0, 2) - 1]}/${d[0].slice(5)}`), 2, "%");
+  grafico("ano", [{ v: D.primario["2025"], cor: "mute", nome: "2025: " }, { v: D.primario["2026"], cor: "link", nome: "2026: " }], MESES, 50, "");
+}
+
+const SECOES = [["inicio", "Placar"], ["despesas", "Despesas"], ["receitas", "Receitas"], ["orcamento", "Orçamento"], ["divida", "Dívida"]];
+document.getElementById("nav").innerHTML = SECOES.map(([k, t]) => `<a href="#${k}">${t}</a>`).join("");
+
+function rota(foco) {
+  const [secao, ...caminho] = location.hash.slice(1).split("/");
+  const pagina = ARVORES[secao] ? explorar(secao, caminho) : secao === "divida" ? divida() : secao === "saude" ? saude() : inicio();
+  const atual = ARVORES[secao] || secao === "divida" ? secao : "inicio";  // the health sheet sits under the scoreboard
+  document.getElementById("topo").style.setProperty("--c", `var(--${pagina.cor})`);
+  document.getElementById("cabeca").innerHTML = pagina.cabeca;
+  const corpo = document.getElementById("corpo");
+  corpo.innerHTML = pagina.corpo;
+  if (pagina.no) corpo.querySelector(".map").no = pagina.no;
+  document.title = `${pagina.titulo} · DREBrasil`;
+  document.querySelectorAll("#nav a").forEach(a => a.toggleAttribute("aria-current", a.hash === "#" + atual));
+  desenhar();
+  const busca = document.getElementById("busca");
+  if (busca) busca.oninput = () => buscar(busca.value);
+  if (foco) { scrollTo(0, 0); document.getElementById("titulo").focus({ preventScroll: true }); }
+}
+addEventListener("hashchange", () => rota(true));
+let largura = innerWidth;
+addEventListener("resize", () => { if (innerWidth !== largura) { largura = innerWidth; desenhar(); } });
+rota(false);
+document.fonts.ready.then(desenharMapa);
+</script>
+</body>
+</html>

@@ -1,0 +1,14 @@
+@font-face { font-family:"Figtree"; font-weight:300 900; font-display:swap; src:url("../assets/fonts/figtree-latin.woff2") format("woff2"); }
+:root { color-scheme:light dark; --brand:#2b1db8; --bg:#f2f1f9; --card:#fff; --ink:#17123d; --mute:#5d5983; --line:#d9d6ec; --in:#5642e8; --out:#ee6320; --debt:#17123d; }
+@media (prefers-color-scheme:dark) { :root { --brand:#241a8c; --bg:#0d0b1a; --card:#17142b; --ink:#f2f1fb; --mute:#a9a5cc; --line:#37325c; --in:#8b7bff; --out:#ff8547; --debt:#f2f1fb; } }
+* { box-sizing:border-box; }
+body { margin:0; background:var(--bg); color:var(--ink); font:16px/1.45 "Figtree",system-ui,sans-serif; }
+header { background:var(--brand); color:#fff; padding:18px 18px 44px; }
+header > div, main { max-width:520px; margin:0 auto; }
+header small { display:block; color:#cbc6ff; font-size:.85rem; }
+h1 { margin:14px 0 6px; font-size:1.15rem; font-weight:600; color:#cbc6ff; }
+h1 b { display:block; color:#fff; font-size:clamp(2.8rem,14vw,4.2rem); font-weight:900; letter-spacing:-.035em; line-height:1.05; }
+header p { margin:6px 0 0; color:#e4e1ff; }
+main { margin-top:-24px; padding:0 14px 28px; position:relative; }
+.card { background:var(--card); border-radius:24px; padding:18px; margin-bottom:14px; box-shadow:0 12px 32px #1b104a14; }
+.nota { color:var(--mute); font-size:.85rem; margin:10px 0 0; }
