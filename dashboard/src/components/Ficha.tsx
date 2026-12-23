@@ -51,7 +51,7 @@ export function Ficha(props: { lado: Lado; tema: Tema; lugar: number; anos: numb
           <p class="mt-1 text-muted-foreground">
             {unidade() === "cem"
               ? `de cada R$ 100 que ${props.lado === "foi" ? "o governo gastou" : "entraram"} em 2025. No total, ${moeda(t.valor)}.`
-              : `${unidade() === "total" ? "em 2025" : "por brasileiro, por mês"}. São ${quantia(t.valor, "cem", props.total)} de cada R$ 100.`}
+              : `em 2025. São ${quantia(t.valor, "cem", props.total)} de cada R$ 100.`}
           </p>
         </div>
         <Unidades valor={unidade()} mudar={setUnidade} />

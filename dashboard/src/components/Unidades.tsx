@@ -1,11 +1,11 @@
 import { createSignal, For, onMount } from "solid-js";
 import type { Unidade } from "@/lib/formato";
 
-const OPCOES: [Unidade, string][] = [["cem", "De cada R$\u00a0100"], ["total", "Total"], ["pessoa", "Por pessoa"]];
+const OPCOES: [Unidade, string][] = [["total", "Total"], ["cem", "De cada R$\u00a0100"]];
 
 /** A medida escolhida vale para todas as telas e fica guardada neste aparelho. */
 export function usarUnidade() {
-  const [unidade, setUnidade] = createSignal<Unidade>("cem");
+  const [unidade, setUnidade] = createSignal<Unidade>("total");
   onMount(() => {
     const guardada = localStorage.getItem("unidade");
     if (OPCOES.some(([id]) => id === guardada)) setUnidade(guardada as Unidade);

@@ -71,7 +71,7 @@ export function Painel(props: { lado: Lado; titulo: string; apoio: string; temas
       <div class="mt-5"><Cedula pedacos={pedacos()} aoTocar={abrir} descricao="O dinheiro do ano, dividido" /></div>
 
       <div class="mt-7 mb-3 flex flex-wrap items-center justify-between gap-3">
-        <p class="text-sm text-muted-foreground"><span class="numero text-2xl font-bold text-foreground">{unidade() === "pessoa" ? quantia(props.total, "pessoa", props.total) : moeda(props.total)}</span> {{ cem: "em 2025, como se fossem R$ 100", total: "em 2025", pessoa: "por brasileiro, por mês" }[unidade()]}</p>
+        <p class="text-sm text-muted-foreground"><span class="numero text-2xl font-bold text-foreground">{moeda(props.total)}</span> {unidade() === "cem" ? "em 2025, como se fossem R$ 100" : "em 2025"}</p>
         <Unidades valor={unidade()} mudar={setUnidade} />
       </div>
 
