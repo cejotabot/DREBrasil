@@ -2,6 +2,7 @@
 import Base from "../../layouts/Base.astro";
 import { Bloco, Indicador } from "../../components/Cartoes";
 import { Metas } from "../../components/Metas";
+import { Rosca } from "../../components/Graficos";
 import { comFicha, ficha, metasDe, placar, ppa } from "../../lib/alertas";
 import { ref } from "../../lib/painel";
 import { moeda, num, pct, sinal } from "../../lib/formato";
@@ -17,6 +18,9 @@ const p = placar(metas);
 const saude = orgao === "36000";
 const responsavel = (ref.responsaveis as Record<string, { texto: string; url: string }>)[orgao];
 const maior = d.destinos[0]?.pago || 1;
+const cinco = d.destinos.slice(0, 5).map((x) => ({ nome: x.nome, valor: Math.max(0, x.pago) }));
+const fatias = [...cinco, { nome: "Outros", valor: Math.max(0, d.pago - cinco.reduce((t, x) => t + x.valor, 0)) }];
+const situacoes = [["Cumpriu", p.cumpridas, "bg-bom"], ["Quase", p.quase, "bg-alerta"], ["Não cumpriu", p.nao, "bg-critico"], ["Sem como julgar", p.fora, "bg-resto"]] as const;
 ---
 <Base titulo={d.nome}>
   <div class="space-y-8">
@@ -44,12 +48,30 @@ const maior = d.destinos[0]?.pago || 1;
         : <Indicador titulo="Reservado e não pago" valor={moeda(d.empenhado - d.pago)} legenda="Empenhado em 2025 e não pago no ano." />}
     </div>
 
+    <div class="grid gap-4 lg:grid-cols-2">
+      <Bloco titulo="Destino do dinheiro" nota="Maiores destinos, 2025.">
+        <Rosca fatias={fatias} centro={moeda(d.pago)} sub="pago" />
+      </Bloco>
+      {metas.length > 0 && (
+        <Bloco titulo={`Metas de ${ppa.ano}`} nota="Quantas em cada situação.">
+          <ul class="space-y-3">
+            {situacoes.map(([nome, n, cor]) => (
+              <li>
+                <div class="flex justify-between text-sm"><span>{nome}</span><span class="font-semibold tabular-nums">{n}</span></div>
+                <div class="mt-1 h-3 rounded bg-muted" aria-hidden="true"><div class={`h-full rounded ${cor}`} style={`width:${(n / metas.length) * 100}%`} /></div>
+              </li>
+            ))}
+          </ul>
+        </Bloco>
+      )}
+    </div>
+
     <section aria-labelledby="metas">
       <h2 id="metas" class="text-lg font-semibold">Prometido e entregue em {ppa.ano}</h2>
       <p class="mb-3 text-sm text-muted-foreground">
         Metas do plano de quatro anos (PPA), com o resultado informado pelo próprio governo no{" "}
         <a class="underline" href={ppa.url} target="_blank" rel="noopener">relatório de monitoramento</a>.
-        São de {ppa.ano}; o dinheiro acima é de 2025. “Não verificável” é quando os números estão distantes demais para comparar.
+        São de {ppa.ano}; o dinheiro acima é de 2025. “Não verificável” é quando os números estão distantes demais, ou a fonte se contradiz.
       </p>
       {metas.length
         ? <Metas client:load metas={metas} />

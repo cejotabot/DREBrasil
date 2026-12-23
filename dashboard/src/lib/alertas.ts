@@ -53,7 +53,7 @@ export function metasDe(orgao: string) {
     const alvo = (m.menorMelhor ? "no máximo " : "") + escreve(m.alvo, m.percentual);
     const feito = escreve(m.feito, m.percentual);
     return {
-      nome: m.meta, indicador: m.indicador, situacao: m.situacao as Situacao, alvo, feito,
+      nome: m.meta, indicador: m.indicador, zero: m.feito === 0 && m.situacao === "nao", situacao: m.situacao as Situacao, alvo, feito,
       motivo: /^(n[aã]o h[aá] restri|outras$)/i.test(m.motivo) ? "" : m.motivo,
       pergunta: pedido(
         `No monitoramento do PPA ${ppa.ano}, ${o.nome} tinha a meta "${m.meta}" (indicador: ${m.indicador}). Previsto para ${ppa.ano}: ${alvo}. Alcançado: ${feito}.`,

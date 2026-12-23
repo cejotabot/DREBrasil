@@ -18,18 +18,19 @@ export function Metas(props: { metas: MetaTela[] }) {
     <Card class="gap-0 py-0">
       <ul class="divide-y">
         <For each={todas() ? ordenadas() : ordenadas().slice(0, LIMITE)}>{(m) => (
-          <li class="grid gap-3 p-4 md:grid-cols-[1fr_8rem_14rem_6rem] md:items-center">
-            <div>
+          <li class="grid gap-x-3 gap-y-2 p-4 grid-cols-[1fr_auto] items-center md:grid-cols-[1fr_8rem_14rem_6rem]">
+            <div class="col-span-2 md:col-span-1">
               <h3 class="text-sm font-medium">{m.nome}</h3>
-              <p class="mt-1 text-xs text-muted-foreground">Medido por: {m.indicador}</p>
+              <p class="mt-1 line-clamp-2 text-xs text-muted-foreground md:line-clamp-none">Medido por: {m.indicador}</p>
+              <Show when={m.zero}><p class="mt-1 text-xs">O relatório informa zero. Pode ser falta de apuração.</p></Show>
               <Show when={m.motivo}><p class="mt-1 text-xs"><span class="font-medium">Motivo declarado:</span> {m.motivo}</p></Show>
             </div>
-            <div><Selo tom={SITUACAO[m.situacao][0]}>{SITUACAO[m.situacao][1]}</Selo></div>
-            <dl class="grid grid-cols-2 gap-2 text-right text-sm tabular-nums">
+            <div class="col-span-2 md:col-span-1"><Selo tom={SITUACAO[m.situacao][0]}>{SITUACAO[m.situacao][1]}</Selo></div>
+            <dl class="flex gap-5 text-sm tabular-nums md:grid md:grid-cols-2 md:gap-2 md:text-right">
               <div><dt class="text-xs text-muted-foreground">Previsto</dt><dd>{m.alvo}</dd></div>
               <div><dt class="text-xs text-muted-foreground">Alcançado</dt><dd class="text-base font-semibold">{m.feito}</dd></div>
             </dl>
-            <div class="md:text-right">
+            <div class="text-right">
               <Show when={m.situacao === "nao" || m.situacao === "quase"}><Cobrar assunto={m.nome} pergunta={m.pergunta} /></Show>
             </div>
           </li>

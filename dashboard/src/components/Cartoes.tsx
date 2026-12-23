@@ -3,7 +3,7 @@ import { Medidor } from "@/components/Medidor";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 
 /** Um indicador: título curto, um número grande, um visual, uma linha. Com `href`, o cartão leva ao detalhe. */
-export function Indicador(props: { titulo: string; valor: string; href?: string; estado?: JSX.Element; visual?: JSX.Element; barra?: { valor: number; max: number; marca?: number }; legenda: string }) {
+export function Indicador(props: { titulo: string; valor: string; href?: string; estado?: JSX.Element; visual?: JSX.Element; barra?: { valor: number; max: number; marca?: number }; legenda: string; children?: JSX.Element }) {
   const cartao = () => (
     <Card class="h-full gap-3 py-4 transition-colors group-hover:border-foreground/30">
       <CardHeader class="gap-2 px-4">
@@ -12,6 +12,7 @@ export function Indicador(props: { titulo: string; valor: string; href?: string;
         {props.estado}
       </CardHeader>
       <CardContent class="mt-auto space-y-2 px-4">
+        {props.children}
         {props.visual}
         {props.barra && <Medidor {...props.barra} />}
         <p class="text-xs text-muted-foreground">{props.legenda}</p>
@@ -28,7 +29,7 @@ export function Indicador(props: { titulo: string; valor: string; href?: string;
 
 export function Bloco(props: { titulo: string; nota?: string; class?: string; children: JSX.Element }) {
   return (
-    <Card class={`gap-4 py-5 ${props.class ?? ""}`}>
+    <Card class={`min-w-0 gap-4 py-5 ${props.class ?? ""}`}>
       <CardHeader class="px-4 sm:px-5">
         <CardTitle class="text-base font-semibold">{props.titulo}</CardTitle>
         {props.nota && <p class="text-xs text-muted-foreground">{props.nota}</p>}

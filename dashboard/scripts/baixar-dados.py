@@ -2,7 +2,7 @@
 import pathlib, urllib.request
 
 BASE = "https://orcamentobrasileiro.com.br/data/"
-ARQUIVOS = ["explorer/anos.json", "explorer/2025.json", "explorer/2024.json", "federal/contas.json",
+ARQUIVOS = ["explorer/anos.json", "explorer/2025.json", "explorer/2024.json", *[f"explorer/{a}.json" for a in range(2014, 2024)], "federal/contas.json",
             "federal/fluxo-2025.json", "federal/regra-fiscal.json", "federal/divida.json", "receitas/uniao.json"]
 DESTINO = pathlib.Path(__file__).resolve().parent.parent / "public" / "data"
 

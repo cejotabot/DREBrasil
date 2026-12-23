@@ -1,11 +1,19 @@
 ---
 import "../styles/global.css";
 const { titulo } = Astro.props;
-const MENU: [grupo: string, itens: [href: string | null, nome: string][]][] = [
-  ["", [["/", "Início"]]],
-  ["Caixa", [["/numeros", "Resumo do ano"], ["/arrecadacao", "Arrecadação"], ["/gastos", "Gastos"]]],
-  ["Equipes", [["/#equipes", "Todas as fichas"], ["/equipe/36000", "Saúde"], ["/equipe/26000", "Educação"]]],
-  ["Em breve", [[null, "Pendências"], [null, "Auditoria"]]],
+const ICONES = {
+  inicio: "M3 3h7v9H3zM14 3h7v5h-7zM14 12h7v9h-7zM3 16h7v5H3z",
+  resumo: "M4 20V10M10 20V4M16 20v-7M2 20h20",
+  entra: "M12 3v12m0 0 5-5m-5 5-5-5M4 21h16",
+  sai: "M12 15V3m0 0 5 5m-5-5L7 8M4 21h16",
+  equipes: "M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2M9 11a4 4 0 1 0 0-8 4 4 0 0 0 0 8M22 21v-2a4 4 0 0 0-3-3.9M16 3.1a4 4 0 0 1 0 7.8",
+  saude: "M22 12h-4l-3 9L9 3l-3 9H2",
+  educacao: "M22 10 12 5 2 10l10 5 10-5zM6 12v5c0 1.5 3 3 6 3s6-1.500 6-3v-5",
+};
+const MENU: [grupo: string, itens: [href: string, nome: string, icone: keyof typeof ICONES][]][] = [
+  ["Painel", [["/", "Início", "inicio"]]],
+  ["Caixa", [["/numeros", "Resumo do ano", "resumo"], ["/arrecadacao", "Arrecadação", "entra"], ["/gastos", "Gastos", "sai"]]],
+  ["Equipes", [["/#equipes", "Todas as fichas", "equipes"], ["/equipe/36000", "Saúde", "saude"], ["/equipe/26000", "Educação", "educacao"]]],
 ];
 const atual = Astro.url.pathname.replace(/\/$/, "") || "/";
 ---
@@ -18,49 +26,75 @@ const atual = Astro.url.pathname.replace(/\/$/, "") || "/";
     <script is:inline>
       const guardado = localStorage.getItem("tema");
       document.documentElement.dataset.kbTheme = guardado || (matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light");
+      if (localStorage.getItem("menu") === "fechado") document.documentElement.dataset.menu = "fechado";
     </script>
   </head>
   <body>
     <div class="lg:flex">
-    <header class="border-b bg-card lg:sticky lg:top-0 lg:h-dvh lg:w-60 lg:shrink-0 lg:overflow-y-auto lg:border-r lg:border-b-0">
-      <div class="flex items-center justify-between gap-3 px-4 pt-4 pb-2">
-        <div>
-          <p class="font-semibold tracking-tight">Painel do Brasil</p>
-          <p class="text-xs text-muted-foreground">Protótipo não oficial · 2025</p>
-        </div>
-        <button id="tema" type="button" class="min-h-11 rounded-md border px-3 text-sm font-medium whitespace-nowrap hover:bg-accent">Tema</button>
-      </div>
-      <nav aria-label="Telas" class="flex flex-wrap gap-1 px-2 pb-2 lg:block lg:pt-2">
-        {MENU.map(([grupo, itens]) => (
-          <div class="contents lg:mb-4 lg:block">
-            {grupo && <p class="hidden px-2 pb-1 text-xs font-medium text-muted-foreground lg:block">{grupo}</p>}
-            {itens.map(([href, nome]) => href ? (
-              <a href={href} aria-current={atual === href ? "page" : undefined}
-                class="flex min-h-11 items-center rounded-md px-3 text-sm font-medium whitespace-nowrap text-muted-foreground hover:bg-accent aria-[current]:bg-muted aria-[current]:text-foreground lg:min-h-10">{nome}</a>
-            ) : (
-              <span class="hidden min-h-9 items-center px-3 text-sm text-muted-foreground/70 lg:flex">{nome}</span>
-            ))}
+      <div id="fundo" class="fixed inset-0 z-30 hidden bg-black/50 lg:!hidden"></div>
+      <aside id="lateral" class="lateral fixed inset-y-0 left-0 z-40 flex w-64 -translate-x-full flex-col overflow-y-auto bg-[#111827] text-slate-200 transition-transform max-lg:invisible lg:sticky lg:top-0 lg:h-dvh lg:shrink-0 lg:translate-x-0">
+        <div class="flex h-16 items-center gap-3 border-b border-white/10 px-4">
+          <span class="grid size-9 shrink-0 place-content-center rounded-lg bg-[#257de0] text-sm font-bold text-white" aria-hidden="true">BR</span>
+          <div class="rotulo min-w-0">
+            <p class="truncate font-semibold text-white">Painel do Brasil</p>
+            <p class="truncate text-xs text-slate-400">Você é o chefe</p>
           </div>
-        ))}
-      </nav>
-      <p class="hidden px-4 pb-4 text-xs text-muted-foreground lg:block">Protótipo não oficial.</p>
-    </header>
-    <div class="min-w-0 flex-1">
-    <main class="mx-auto max-w-6xl px-4 py-6">
-      <h1 class="sr-only">{titulo}</h1>
-      <slot />
-      <footer class="mt-8 border-t pt-4 text-xs text-muted-foreground">
-        Dados publicados pelo <a class="underline" href="https://orcamentobrasileiro.com.br/dados">Orçamento Brasileiro</a>,
-        a partir do Portal da Transparência e de outras fontes oficiais. <slot name="nota" />
-      </footer>
-    </main>
-    </div>
+        </div>
+        <nav aria-label="Telas" class="flex-1 space-y-4 p-3">
+          {MENU.map(([grupo, itens]) => (
+            <div>
+              <p class="rotulo px-3 pb-1 text-[11px] font-semibold tracking-wider text-slate-500 uppercase">{grupo}</p>
+              {itens.map(([href, nome, icone]) => (
+                <a href={href} title={nome} aria-current={atual === href ? "page" : undefined}
+                  class="flex min-h-11 items-center gap-3 rounded-lg px-3 text-sm font-medium text-slate-300 hover:bg-white/10 aria-[current]:bg-[#257de0] aria-[current]:text-white">
+                  <svg viewBox="0 0 24 24" class="size-5 shrink-0" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d={ICONES[icone]} /></svg>
+                  <span class="rotulo whitespace-nowrap">{nome}</span>
+                </a>
+              ))}
+            </div>
+          ))}
+        </nav>
+        <p class="rotulo border-t border-white/10 p-4 text-xs text-slate-400">Protótipo não oficial.</p>
+      </aside>
+      <div class="min-w-0 flex-1">
+        <header class="sticky top-0 z-20 flex h-16 items-center gap-3 border-b bg-card px-3 sm:px-5">
+          <button id="menu" type="button" class="grid size-11 place-content-center rounded-md border hover:bg-accent" aria-label="Abrir ou fechar o menu" aria-controls="lateral">
+            <svg viewBox="0 0 24 24" class="size-5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="M4 6h16M4 12h16M4 18h16" /></svg>
+          </button>
+          <div class="min-w-0 flex-1">
+            <h1 class="truncate text-base font-semibold">{titulo}</h1>
+            <p class="truncate text-xs text-muted-foreground">Protótipo não oficial · 2025</p>
+          </div>
+          <button id="tema" type="button" class="min-h-11 rounded-md border px-3 text-sm font-medium hover:bg-accent">Tema</button>
+        </header>
+        <main class="mx-auto max-w-7xl p-3 sm:p-5">
+          <slot />
+          <footer class="mt-8 border-t pt-4 text-xs text-muted-foreground">
+            Dados publicados pelo <a class="underline" href="https://orcamentobrasileiro.com.br/dados">Orçamento Brasileiro</a>,
+            a partir do Portal da Transparência e de outras fontes oficiais. <slot name="nota" />
+          </footer>
+        </main>
+      </div>
     </div>
     <script is:inline>
+      const raiz = document.documentElement.dataset, lateral = document.getElementById("lateral"), fundo = document.getElementById("fundo");
+      const gaveta = (aberta) => {
+        lateral.classList.toggle("-translate-x-full", !aberta);
+        lateral.classList.toggle("max-lg:invisible", !aberta);
+        fundo.classList.toggle("hidden", !aberta);
+      };
+      document.getElementById("menu").onclick = () => {
+        if (matchMedia("(min-width: 1024px)").matches) {
+          raiz.menu = raiz.menu === "fechado" ? "aberto" : "fechado";
+          localStorage.setItem("menu", raiz.menu);
+        } else gaveta(lateral.classList.contains("-translate-x-full"));
+      };
+      fundo.onclick = () => gaveta(false);
+      lateral.addEventListener("click", (e) => e.target.closest("a") && gaveta(false));
+      addEventListener("keydown", (e) => e.key === "Escape" && gaveta(false));
       document.getElementById("tema").onclick = () => {
-        const d = document.documentElement.dataset;
-        d.kbTheme = d.kbTheme === "dark" ? "light" : "dark";
-        localStorage.setItem("tema", d.kbTheme);
+        raiz.kbTheme = raiz.kbTheme === "dark" ? "light" : "dark";
+        localStorage.setItem("tema", raiz.kbTheme);
       };
     </script>
   </body>

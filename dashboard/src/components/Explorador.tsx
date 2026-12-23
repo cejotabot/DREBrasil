@@ -1,5 +1,6 @@
 import { createMemo, createResource, createSignal, For, type JSX, onCleanup, onMount, Show } from "solid-js";
 import { Bloco } from "@/components/Cartoes";
+import { Mapa } from "@/components/Mapa";
 import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from "@/components/ui/table";
 import { Tabs, TabsIndicator, TabsList, TabsTrigger } from "@/components/ui/tabs";
 import { moeda, pct, sinal } from "@/lib/formato";
@@ -59,7 +60,7 @@ export function Explorador(props: {
         return (
           <div class="space-y-4">
             <nav aria-label="Caminho" class="flex flex-wrap items-center gap-x-2 text-sm">
-              <button type="button" class="min-h-11 font-medium underline-offset-4 hover:underline" onClick={() => ir(visao().id, [])}>Tudo</button>
+              <button type="button" class="min-h-11 min-w-11 text-left font-medium underline-offset-4 hover:underline" onClick={() => ir(visao().id, [])}>Tudo</button>
               <For each={trilha()}>{(nome, i) => (
                 <>
                   <span class="text-muted-foreground" aria-hidden="true">›</span>
@@ -75,12 +76,16 @@ export function Explorador(props: {
             <Tabs value={visao().id} onChange={(id) => id !== visao().id && ir(id, [])}>
               <div class="flex flex-wrap items-center gap-2">
                 <span class="text-sm text-muted-foreground">Ver por</span>
-                <TabsList>
-                  <For each={props.visoes}>{(v) => <TabsTrigger value={v.id} class="px-3">{v.nome}</TabsTrigger>}</For>
+                <TabsList class="h-12">
+                  <For each={props.visoes}>{(v) => <TabsTrigger value={v.id} class="min-h-11 px-3">{v.nome}</TabsTrigger>}</For>
                   <TabsIndicator />
                 </TabsList>
               </div>
             </Tabs>
+
+            <Bloco titulo="Mapa" nota="A área de cada bloco é o valor. Toque em um bloco para abrir.">
+              <Mapa itens={itens()} abrir={filtros().length < visao().niveis.length - 1 ? (cod) => ir(visao().id, [...estado().cods, cod]) : undefined} />
+            </Bloco>
 
             <Bloco titulo={`Por ${visao().niveis[nivel()][1].toLowerCase()}`}
               nota={`${props.valor} em ${ANO}. A variação compara com ${ANO - 1}, já descontada a inflação.${ultimo() ? "" : " Toque em uma linha para abrir."}`}>
@@ -101,7 +106,7 @@ export function Explorador(props: {
                       <TableRow class={abre() ? "cursor-pointer" : ""} onClick={() => abre() && ir(visao().id, [...estado().cods, item.cod])}>
                         <TableCell class="w-full min-w-36 py-3 pl-0 whitespace-normal">
                           <Show when={abre()} fallback={<span class="font-medium">{item.nome}</span>}>
-                            <button type="button" class="text-left font-medium underline-offset-4 hover:underline">{item.nome} <span class="text-muted-foreground" aria-hidden="true">›</span></button>
+                            <button type="button" class="min-h-11 text-left font-medium underline-offset-4 hover:underline">{item.nome} <span class="text-muted-foreground" aria-hidden="true">›</span></button>
                           </Show>
                           <div class="mt-1.5 h-2 rounded-full bg-muted" aria-hidden="true">
                             <div class="h-full rounded-full bg-serie" style={{ width: `${Math.max(0, (item.v / maior()) * 100)}%` }} />
@@ -110,7 +115,7 @@ export function Explorador(props: {
                         <TableCell class="text-right align-top tabular-nums">
                           <div class="pt-1 font-semibold">{moeda(item.v)}</div>
                           <div class="text-xs text-muted-foreground sm:hidden">{total().v > 0 ? pct(item.v / total().v) : ""}</div>
-                          <div class="text-xs text-muted-foreground sm:hidden">{item.variacao === null ? "" : sinal(item.variacao)}</div>
+                          <div class="text-xs text-muted-foreground sm:hidden">{item.variacao === null ? "" : `${sinal(item.variacao)} no ano`}</div>
                         </TableCell>
                         <TableCell class="hidden pt-4 text-right align-top text-muted-foreground tabular-nums sm:table-cell">{total().v > 0 ? pct(item.v / total().v) : "—"}</TableCell>
                         <TableCell class="hidden pt-4 text-right align-top tabular-nums sm:table-cell">{item.variacao === null ? "—" : sinal(item.variacao)}</TableCell>

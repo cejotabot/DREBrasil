@@ -1,34 +1,85 @@
 ---
 import Base from "../layouts/Base.astro";
-import { Alertas } from "../components/Alertas";
+import { Cobrar } from "../components/Cobrar";
 import { Equipes } from "../components/Equipes";
-import { Indicador } from "../components/Cartoes";
-import { alertas, emOrdem, equipes } from "../lib/alertas";
-import { despesa, receita } from "../lib/painel";
-import { moeda, pct } from "../lib/formato";
+import { Bloco, Indicador } from "../components/Cartoes";
+import { Arco, Faisca, Linhas, Rosca } from "../components/Graficos";
+import { Placar } from "../components/Placar";
+import { alertas, emOrdem, equipes, metasDe, placar, ppa } from "../lib/alertas";
+import { ANOS, arrecadado, deOndeVeio, dividaAnual, emprestado, pago, paraOndeFoi, razao } from "../lib/graficos";
+import { bruta, despesa, limite, meta, receita, ref } from "../lib/painel";
+import { moeda, num, sinal } from "../lib/formato";
+
+const variou = (s: number[]) => `${sinal(razao(s))} sobre 2024`;
+const linhas = Object.entries(ppa.orgaos)
+  .map(([cod, o]) => ({ cod, nome: o.nome, ...placar(metasDe(cod)) }))
+  .sort((a, b) => (b.avaliadas + b.fora) - (a.avaliadas + a.fora));
 ---
-<Base titulo="Início">
-  <div class="space-y-8">
-    <section aria-labelledby="caixa">
-      <h2 id="caixa" class="mb-3 text-lg font-semibold">O caixa em 2025</h2>
-      <div class="grid grid-cols-1 gap-3 sm:grid-cols-3">
-        <Indicador titulo="Arrecadado" valor={moeda(receita.total)} href="/arrecadacao" legenda="Sem empréstimos." />
-        <Indicador titulo="Pago" valor={moeda(despesa)} href="/gastos" legenda="Sem a rolagem da dívida." />
-        <Indicador titulo="Dívida nova" valor={moeda(receita.divida)} href="/arrecadacao#tipo/credito" legenda={`${pct(receita.divida / (receita.total + receita.divida), 0)} de tudo o que entrou.`} />
-      </div>
-    </section>
+<Base titulo="Visão do chefe">
+  <div class="space-y-4">
+    <div class="grid grid-cols-2 gap-3 xl:grid-cols-4">
+      <Indicador titulo="Arrecadado" valor={moeda(receita.total)} href="/arrecadacao" legenda={`${variou(arrecadado)}. Sem empréstimos.`}>
+        <Faisca valores={arrecadado} />
+      </Indicador>
+      <Indicador titulo="Pago" valor={moeda(despesa)} href="/gastos" legenda={`${variou(pago)}. Sem a rolagem da dívida.`}>
+        <Faisca valores={pago} />
+      </Indicador>
+      <Indicador titulo="Dívida nova" valor={moeda(receita.divida)} href="/arrecadacao#tipo/credito" legenda={variou(emprestado)}>
+        <Faisca valores={emprestado} />
+      </Indicador>
+      <Indicador titulo="Dívida sobre o PIB" valor={`${num(bruta.dezembro)}%`} href="/numeros" legenda={`Em dezembro de 2025. Hoje: ${num(bruta.ultimo)}%.`}>
+        <Faisca valores={dividaAnual} />
+      </Indicador>
+    </div>
 
-    <section aria-labelledby="atencao">
-      <h2 id="atencao" class="text-lg font-semibold">Precisa da sua atenção ({alertas.length})</h2>
-      <p class="mb-3 text-sm text-muted-foreground">Cada alerta segue uma regra escrita. Ele pede explicação, não é uma acusação.</p>
-      <Alertas client:load alertas={alertas} />
-      <p class="mt-3 flex flex-wrap gap-x-5 gap-y-1 text-sm">
-        <span class="font-semibold text-ok">✓ Em ordem:</span>
-        {emOrdem.map((o) => <span><span class="font-medium">{o.titulo}</span> <span class="text-muted-foreground">({o.detalhe})</span></span>)}
-      </p>
-    </section>
+    <div class="grid gap-4 xl:grid-cols-3">
+      <Bloco titulo="Entrou e saiu desde 2014" nota="Em reais de 2025, já corrigidos pela inflação. A diferença entre as linhas não é o déficit oficial." class="min-w-0 xl:col-span-2">
+        <Linhas client:load anos={ANOS} series={[{ nome: "Arrecadado", valores: arrecadado }, { nome: "Pago", valores: pago }]} />
+      </Bloco>
+      <Bloco titulo={`Precisa da sua atenção (${alertas.length})`} nota="Cada alerta segue uma regra. Toque no número para ver.">
+        <ul class="divide-y">
+          {alertas.map((a) => (
+            <li class="flex items-center gap-3 py-3 first:pt-0">
+              <span class="grid size-6 shrink-0 place-content-center rounded-full bg-atencao/15 text-sm font-bold text-atencao" aria-hidden="true">!</span>
+              <div class="min-w-0 flex-1">
+                <p class="text-sm leading-tight font-medium" title={a.regra}>{a.titulo}</p>
+                <p class="mt-0.5 text-sm">
+                  <a class="font-semibold underline underline-offset-4" href={a.ver ?? a.fonte.url} title={a.regra}>{a.numero}</a>
+                </p>
+              </div>
+              <Cobrar client:load assunto={a.titulo} pergunta={a.pergunta} />
+            </li>
+          ))}
+        </ul>
+      </Bloco>
+    </div>
 
-    <section aria-labelledby="equipes" class="scroll-mt-4">
+    <div class="grid gap-4 md:grid-cols-2 xl:grid-cols-3">
+      <Bloco titulo="De onde veio" nota="2025, com empréstimos.">
+        <Rosca fatias={deOndeVeio} centro={moeda(receita.total + receita.divida)} sub="entrou" />
+      </Bloco>
+      <Bloco titulo="Para onde foi" nota="2025, por área.">
+        <Rosca fatias={paraOndeFoi} centro={moeda(despesa)} sub="pago" />
+      </Bloco>
+      <Bloco titulo="Regras de 2025" nota={`${emOrdem.length} de 4 em ordem. O traço marca 100%.`} class="md:col-span-2 xl:col-span-1">
+        <div class="grid grid-cols-2 gap-x-3 gap-y-6">
+          <Arco titulo="Saúde" valor={ref.minimos.saude.percentual} max={120} ok={ref.minimos.saude.percentual >= 100} detalhe="do mínimo" />
+          <Arco titulo="Educação" valor={ref.minimos.educacao.percentual} max={120} ok={ref.minimos.educacao.percentual >= 100} detalhe="do mínimo" />
+          <Arco titulo="Limite de gastos" valor={limite.uso * 100} max={120} ok={limite.uso <= 1} detalhe="do teto usado" />
+          <div class="content-center text-center">
+            <p class="text-2xl font-semibold">{moeda(meta.valor)}</p>
+            <p class="mt-1 text-sm font-medium">Meta fiscal</p>
+            <p class="text-xs text-muted-foreground"><span class={meta.cumprida ? "text-ok" : "text-atencao"}>{meta.cumprida ? "✓ " : "! "}</span>piso de {moeda(meta.piso)}</p>
+          </div>
+        </div>
+      </Bloco>
+    </div>
+
+    <Bloco titulo={`Metas de ${ppa.ano} por ministério`} nota="Resultado informado pelo governo no monitoramento do PPA. Cada meta conta como uma, seja grande ou pequena.">
+      <Placar client:load linhas={linhas} />
+    </Bloco>
+
+    <section aria-labelledby="equipes" class="scroll-mt-20">
       <h2 id="equipes" class="text-lg font-semibold">Sua equipe: ministérios e órgãos</h2>
       <p class="mb-3 text-sm text-muted-foreground">Com ao menos R$ 1 bilhão autorizado. A Fazenda inclui juros, amortização e repasses a estados.</p>
       <Equipes client:load equipes={equipes} />

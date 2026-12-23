@@ -1398,7 +1398,7 @@
      "alvo": 10.0,
      "feito": -14.3,
      "menorMelhor": false,
-     "situacao": "nao",
+     "situacao": "duvidosa",
      "motivo": "Outras"
     },
     {
@@ -1558,7 +1558,7 @@
      "alvo": 4.0,
      "feito": 1.0,
      "menorMelhor": false,
-     "situacao": "nao",
+     "situacao": "duvidosa",
      "motivo": "Outras"
     }
    ]

@@ -85,7 +85,9 @@ def main():
         nome = limpo(r["Denominação"])
         orgaos[orgao].append({
             "meta": titulo, "indicador": nome, "percentual": nome.lower().startswith(("percentual", "proporção")),
-            "alvo": alvo, "feito": feito, "menorMelhor": menor, "situacao": situacao(alvo, feito, menor),
+            "alvo": alvo, "feito": feito, "menorMelhor": menor,
+            # A meta manda reduzir, mas a fonte diz "quanto maior melhor": contradição, não dá para julgar.
+            "situacao": "duvidosa" if titulo.startswith(("Reduzir", "Diminuir")) and not menor and feito is not None else situacao(alvo, feito, menor),
             "motivo": limpo(restricao.group(1))[:400] if restricao else "",
         })
 

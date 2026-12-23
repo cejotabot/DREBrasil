@@ -32,7 +32,7 @@ export function Equipes(props: { equipes: Equipe[] }) {
           <For each={lista()}>{(e) => (
             <TableRow>
               <TableCell class="w-full min-w-36 py-3 pl-4 font-medium whitespace-normal">
-                <a class="underline underline-offset-4" href={`/equipe/${e.cod}`}>{e.nome} ›</a>
+                <a class="block min-h-11 content-center underline underline-offset-4" href={`/equipe/${e.cod}`}>{e.nome} ›</a>
                 <div class="mt-1 text-xs font-normal text-muted-foreground sm:hidden">{e.metas.avaliadas ? `Metas 2024: ${e.metas.cumpridas} de ${e.metas.avaliadas}` : ""}</div>
               </TableCell>
               <TableCell class="text-right tabular-nums">

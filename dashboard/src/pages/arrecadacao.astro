@@ -1,8 +1,16 @@
 ---
 import Base from "../layouts/Base.astro";
 import { Arrecadacao } from "../components/Arrecadacao";
+import { Bloco } from "../components/Cartoes";
+import { Linhas } from "../components/Graficos";
+import { ANOS, arrecadado, emprestado } from "../lib/graficos";
 ---
 <Base titulo="Arrecadação">
-  <Arrecadacao client:only="solid-js" />
+  <div class="space-y-4">
+    <Bloco titulo="Arrecadação e dívida nova desde 2014" nota="Em reais de 2025, já corrigidos pela inflação.">
+      <Linhas client:load anos={ANOS} series={[{ nome: "Arrecadado", valores: arrecadado }, { nome: "Emprestado", valores: emprestado }]} />
+    </Bloco>
+    <Arrecadacao client:only="solid-js" />
+  </div>
   <span slot="nota">A soma das receitas no Portal fica cerca de 2% abaixo do relatório oficial do Tesouro (RREO).</span>
 </Base>
