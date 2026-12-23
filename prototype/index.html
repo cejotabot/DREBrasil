@@ -1,0 +1,230 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>DRE Brasil · protótipo</title>
+<style>
+:root { color-scheme: light dark; --bg:#f4f4f2; --card:#fff; --ink:#191919; --mute:#666; --line:#e4e4e1; --in:#257de0; --out:#f47230; }
+@media (prefers-color-scheme: dark) { :root { --bg:#101010; --card:#191919; --ink:#efefef; --mute:#9c9c9c; --line:#2e2e2e; --in:#338ced; --out:#e76624; } }
+* { box-sizing: border-box; }
+body { margin:0; background:var(--bg); color:var(--ink); font:16px/1.45 system-ui, sans-serif; }
+main { max-width:640px; margin:0 auto; padding:16px; }
+h1 { font-size:1.5rem; margin:8px 0 4px; }
+h2 { font-size:1.05rem; margin:0 0 8px; }
+p { margin:6px 0; }
+.mute, small { color:var(--mute); font-size:.85rem; }
+.tag { display:inline-block; border:1px solid var(--line); border-radius:99px; padding:2px 10px; font-size:.75rem; color:var(--mute); }
+nav { display:flex; flex-wrap:wrap; gap:6px; margin:14px 0; }
+nav button, select { font:inherit; color:inherit; background:var(--card); border:1px solid var(--line); border-radius:99px; padding:8px 14px; white-space:nowrap; cursor:pointer; }
+nav button[aria-selected="true"] { background:var(--ink); color:var(--bg); border-color:var(--ink); }
+.card { background:var(--card); border:1px solid var(--line); border-radius:16px; padding:16px; margin-bottom:12px; }
+.big { font-size:2.1rem; font-weight:700; letter-spacing:-.02em; }
+.bar { height:10px; border-radius:4px; margin:6px 0 2px; min-width:3px; }
+.in { background:var(--in); } .out { background:var(--out); }
+.row { display:flex; justify-content:space-between; gap:12px; padding:9px 0; }
+.row b, .row span:last-child { font-variant-numeric:tabular-nums; white-space:nowrap; }
+.total { border-top:2px solid var(--ink); font-weight:700; }
+details { border-top:1px solid var(--line); }
+summary { cursor:pointer; list-style:none; padding:9px 0; }
+summary .row { padding:0; }
+summary .name::after { content:" ▸"; color:var(--mute); }
+details[open] > summary .name::after { content:" ▾"; }
+details .sub { padding-left:14px; }
+details .sub .row { font-size:.9rem; padding:5px 0; }
+svg { width:100%; height:auto; display:block; touch-action:pan-y; }
+svg text { fill:var(--mute); font-size:11px; }
+.key i { display:inline-block; width:10px; height:10px; border-radius:2px; margin:0 5px 0 12px; }
+.key i:first-child { margin-left:0; }
+table { width:100%; border-collapse:collapse; font-size:.85rem; font-variant-numeric:tabular-nums; }
+td, th { text-align:right; padding:6px 0 6px 10px; border-bottom:1px solid var(--line); white-space:nowrap; }
+td:first-child, th:first-child { text-align:left; padding-left:0; white-space:normal; }
+a { color:var(--in); }
+</style>
+</head>
+<body>
+<main>
+  <span class="tag">Protótipo · não é um site oficial</span>
+  <h1>O dinheiro do governo federal</h1>
+  <p class="mute">De onde veio e para onde foi, em palavras simples.</p>
+  <nav role="tablist" id="tabs"></nav>
+  <div id="view"></div>
+  <p class="mute">Somente o governo federal (Tesouro, INSS e Banco Central). Estados e municípios ainda não entram.</p>
+</main>
+
+<script src="data.js"></script>
+<script>
+const RTN_URL = "https://www.tesourotransparente.gov.br/ckan/dataset/resultado-do-tesouro-nacional";
+const BGU_URL = "https://www.tesourotransparente.gov.br/publicacoes/balanco-geral-da-uniao-bgu-anual/2025/114";
+const TABS = ["Entrou e saiu", "Fluxo de caixa", "DRE", "Balanço"];
+let tab = TABS[0], year = "2025";
+
+// Values arrive in R$ millions.
+function money(v) {
+  const a = Math.abs(v), sign = v < 0 ? "−" : "";
+  const f = (n, d) => n.toLocaleString("pt-BR", { maximumFractionDigits: d });
+  if (a >= 1e6) return `${sign}R$ ${f(a / 1e6, 2)} tri`;
+  if (a >= 1e3) return `${sign}R$ ${f(a / 1e3, 1)} bi`;
+  return `${sign}R$ ${f(a, 0)} mi`;
+}
+const row = (name, v, cls = "") => `<div class="row ${cls}"><span>${name}</span><span>${money(v)}</span></div>`;
+const source = (url, text) => `<p><small>Fonte: <a href="${url}" target="_blank" rel="noopener">${text}</a></small></p>`;
+
+function line(name, value, max, color, items = []) {
+  const head = `<div class="row"><span class="${items.length ? "name" : ""}">${name}</span><b>${money(value)}</b></div>
+    <div class="bar ${color}" style="width:${Math.max(0, value / max * 100)}%"></div>`;
+  if (!items.length) return `<div style="border-top:1px solid var(--line)">${head}</div>`;
+  const sub = [...items].sort((a, b) => b[1] - a[1]).map(([n, v]) => row(n, v)).join("");
+  return `<details><summary>${head}</summary><div class="sub">${sub}</div></details>`;
+}
+
+function cash() {
+  const y = RTN.anos[year], i = y.itens, gap = y.primario;
+  const max = Math.max(y.receita, y.despesa);
+  const options = Object.keys(RTN.anos).sort().reverse()
+    .map(k => `<option ${k === year ? "selected" : ""}>${k}</option>`).join("");
+  return `
+  <p><label>Período: <select id="year">${options}</select></label></p>
+  <section class="card">
+    <p>Contando os juros da dívida, faltaram</p>
+    <div class="big">${money(-y.nominal)}</div>
+    <p class="mute">Sem os juros, ${gap < 0 ? "faltaram" : "sobraram"} ${money(Math.abs(gap))}. O que falta é coberto com dívida.</p>
+  </section>
+  <section class="card">
+    <h2>Entrou</h2>
+    <div class="big">${money(y.receita)}</div>
+    <p class="mute">Dinheiro emprestado não conta como receita. Toque numa linha para abrir.</p>
+    ${line("Impostos e tributos federais", y.rfb, max, "in", i.rfb)}
+    ${line("Contribuições ao INSS", y.rgps, max, "in")}
+    ${line("Outras receitas", y.naoRfb, max, "in", i.naoRfb)}
+  </section>
+  <section class="card">
+    <h2>Parte vai para estados e municípios</h2>
+    ${line("Repasses obrigatórios", y.transferencias, max, "out", i.transferencias)}
+    ${row("Fica com o governo federal", y.liquida, "total")}
+  </section>
+  <section class="card">
+    <h2>Saiu (sem os juros)</h2>
+    <div class="big">${money(y.despesa)}</div>
+    ${line("Aposentadorias e pensões do INSS", y.beneficios, max, "out")}
+    ${line("Salários e aposentadorias de servidores", y.pessoal, max, "out")}
+    ${line("Outras despesas obrigatórias", y.outrasObrig, max, "out", i.outrasObrig)}
+    ${line("Programas e funcionamento dos ministérios", y.executivo, max, "out", i.executivo)}
+  </section>
+  <section class="card">
+    <h2>A conta</h2>
+    ${row("Fica com o governo federal", y.liquida)}
+    ${row("menos o que saiu", -y.despesa)}
+    ${row("Resultado antes dos juros (primário)", y.primario, "total")}
+    ${row("Primário medido pelo Banco Central ¹", y.primarioAbaixo)}
+    ${row("Juros da dívida ²", y.juros)}
+    ${row("Resultado com juros (nominal)", y.nominal, "total")}
+    <p><small>¹ O Banco Central mede pela variação da dívida; por isso difere um pouco.<br>
+    ² Juros apurados no período, mesmo os ainda não pagos em dinheiro.</small></p>
+    ${source(RTN_URL, "Tesouro Nacional, Resultado do Tesouro Nacional")}
+  </section>
+  <section class="card" id="trend"></section>`;
+}
+
+function drawTrend() {
+  const d = RTN.tendencia, W = 330, H = 210, L = 34, R = 8, T = 8, B = 22;
+  const values = d.flatMap(r => [r[1], r[2]]);
+  const lo = Math.floor(Math.min(...values) / 5) * 5, hi = Math.ceil(Math.max(...values) / 5) * 5;
+  const x = i => L + i * (W - L - R) / (d.length - 1);
+  const yy = v => T + (hi - v) * (H - T - B) / (hi - lo);
+  const pct = v => v.toLocaleString("pt-BR", { maximumFractionDigits: 1 }) + "%";
+  let grid = "";
+  for (let v = lo; v <= hi; v += 5)
+    grid += `<line x1="${L}" x2="${W - R}" y1="${yy(v)}" y2="${yy(v)}" stroke="var(--line)"/><text x="0" y="${yy(v) + 4}">${v}%</text>`;
+  const path = k => d.map((r, i) => `${i ? "L" : "M"}${x(i)},${yy(r[k])}`).join("");
+  const ticks = [0, 8, 18, d.length - 1].map(i => `<text x="${x(i)}" y="${H - 4}" text-anchor="${i === d.length - 1 ? "end" : "middle"}">${d[i][0]}</text>`).join("");
+  document.getElementById("trend").innerHTML = `
+    <h2>Arrecadação e gastos ao longo do tempo</h2>
+    <p class="mute">Como parte do PIB (tamanho da economia). Antes dos repasses e dos juros.</p>
+    <p class="key"><i class="in"></i>Entrou<i class="out"></i>Saiu</p>
+    <svg viewBox="0 0 ${W} ${H}" role="img" aria-label="Receita e despesa em percentual do PIB, anos completos">
+      ${grid}${ticks}
+      <path d="${path(1)}" fill="none" stroke="var(--in)" stroke-width="2"/>
+      <path d="${path(2)}" fill="none" stroke="var(--out)" stroke-width="2"/>
+      <line id="cursor" y1="${T}" y2="${H - B}" stroke="var(--mute)" visibility="hidden"/>
+    </svg>
+    <p class="mute" id="readout" aria-live="polite">Toque no gráfico para ver um ano.</p>
+    <details><summary><span class="name">Ver em tabela</span></summary>
+      <table><tr><th>Ano</th><th>Entrou</th><th>Saiu</th></tr>
+      ${[...d].reverse().map(r => `<tr><td>${r[0]}</td><td>${pct(r[1])}</td><td>${pct(r[2])}</td></tr>`).join("")}</table></details>`;
+  const svg = document.querySelector("#trend svg");
+  const move = e => {
+    const box = svg.getBoundingClientRect();
+    const px = (e.clientX - box.left) / box.width * W;
+    const i = Math.max(0, Math.min(d.length - 1, Math.round((px - L) / (W - L - R) * (d.length - 1))));
+    const c = document.getElementById("cursor");
+    c.setAttribute("x1", x(i)); c.setAttribute("x2", x(i)); c.setAttribute("visibility", "visible");
+    document.getElementById("readout").textContent = `${d[i][0]}: entrou ${pct(d[i][1])} · saiu ${pct(d[i][2])}`;
+  };
+  svg.addEventListener("pointermove", move);
+  svg.addEventListener("pointerdown", move);
+}
+
+// Federal consolidated statements, BGU 2025, R$ millions: [label, 2025, 2024].
+const draft = `<p><span class="tag">Tela em rascunho · números oficiais de 2025</span></p>`;
+function statement(title, intro, groups, note) {
+  const body = groups.map(([heading, lines, total]) => `
+    <section class="card"><h2>${heading}</h2>
+    <table><tr><th></th><th>2025</th><th>2024</th></tr>
+    ${lines.map(([n, a, b]) => `<tr><td>${n}</td><td>${money(a)}</td><td>${money(b)}</td></tr>`).join("")}
+    ${total ? `<tr><th>${total[0]}</th><th>${money(total[1])}</th><th>${money(total[2])}</th></tr>` : ""}
+    </table></section>`).join("");
+  return `${draft}<p>${intro}</p>${body}<p class="mute">${note}</p>${source(BGU_URL, "Balanço Geral da União 2025")}`;
+}
+
+const flow = () => statement("Fluxo de caixa",
+  "O caixa do governo, como no extrato de uma empresa.",
+  [["De onde veio e para onde foi o caixa", [
+    ["Operação do dia a dia", -107064, -105281],
+    ["Investimentos e empréstimos concedidos", -162947, -132765],
+    ["Dívida: novos empréstimos menos pagamentos", 702117, 247528]],
+    ["Variação do caixa", 432105, 9481]],
+   ["Saldo em caixa", [["No início do ano", 1768702, 1759221]], ["No fim do ano", 2200807, 1768702]]],
+  "Este demonstrativo usa regras diferentes da primeira aba, então os totais não batem.");
+
+const dre = () => statement("DRE",
+  "Como a DRE de uma empresa: tudo o que aumentou ou diminuiu o patrimônio, mesmo sem dinheiro trocar de mãos. O nome oficial é Demonstração das Variações Patrimoniais.",
+  [["Aumentos", [
+    ["Impostos e taxas", 1181099, 1081313], ["Contribuições", 1488983, 1344909],
+    ["Ganhos financeiros", 624716, 485967], ["Venda de bens e serviços", 186021, 166512],
+    ["Ganhos com patrimônio", 204552, 181928], ["Transferências recebidas", 5483, 4118],
+    ["Outros", 532098, 782708]], ["Total", 4222952, 4047455]],
+   ["Diminuições", [
+    ["Previdência e assistência", 1494217, 1392011], ["Juros e perdas financeiras", 1316515, 1110051],
+    ["Repasses", 856556, 784053], ["Perdas com patrimônio", 486919, 255086],
+    ["Pessoal", 241938, 217477], ["Bens e serviços", 155617, 153994],
+    ["Outros", 493727, 762908]], ["Total", 5045489, 4675580]],
+   ["Resultado", [], ["Aumentos menos diminuições", -822536, -628125]]],
+  "Inclui itens sem dinheiro, como provisões e reavaliação de bens.");
+
+const balance = () => statement("Balanço",
+  "O que o governo tem e o que deve em 31 de dezembro.",
+  [["O que tem (ativo)", [
+    ["Dinheiro em caixa", 2200807, 1768702], ["Valores a receber", 2836410, 2669885],
+    ["Imóveis, obras e equipamentos", 2688169, 2608287], ["Participações e investimentos", 1031283, 962473],
+    ["Outros", 63283, 55981]], ["Total", 8819952, 8065328]],
+   ["O que deve (passivo)", [
+    ["Empréstimos e títulos da dívida", 11500714, 9837838], ["Provisões (obrigações estimadas)", 3635621, 3594124],
+    ["Salários e benefícios a pagar", 161345, 133599], ["Outros", 302218, 409840]], ["Total", 15599898, 13975401]],
+   ["Diferença", [], ["Patrimônio líquido", -6779946, -5910073]]],
+  "Um governo não é uma empresa: ele não pode ser vendido, cobra impostos e nem todo bem público tem preço. Patrimônio negativo não significa falência.");
+
+function render() {
+  const view = document.getElementById("view");
+  document.getElementById("tabs").innerHTML = TABS.map(t => `<button role="tab" aria-selected="${t === tab}">${t}</button>`).join("");
+  document.querySelectorAll("#tabs button").forEach(b => b.onclick = () => { tab = b.textContent; render(); });
+  view.innerHTML = { [TABS[0]]: cash, [TABS[1]]: flow, [TABS[2]]: dre, [TABS[3]]: balance }[tab]();
+  if (tab === TABS[0]) {
+    drawTrend();
+    document.getElementById("year").onchange = e => { year = e.target.value; render(); };
+  }
+}
+render();
+</script>
+</body>
+</html>
