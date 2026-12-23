@@ -1,0 +1,4807 @@
+{
+ "ano": 2024,
+ "fonte": "Ministério do Planejamento, Relatório de Monitoramento do PPA, ano-base 2024, Volume 2",
+ "url": "https://www.gov.br/planejamento/pt-br/assuntos/planejamento/plano-plurianual/arquivos/arquivos-ppa-2024-2027/gestao-do-ppa-2024-2027/monitoramento-ppa-2024-2027/2025_08_11_vol2_rma2025.pdf/@@display-file/file",
+ "orgaos": {
+  "20000": {
+   "nome": "Presidência da República",
+   "metas": [
+    {
+     "meta": "Quantidade de Reuniões Plenárias do CDESS por ano",
+     "indicador": "Quantidade de Reuniões Plenárias do CDESS",
+     "percentual": false,
+     "alvo": 2.0,
+     "feito": 2.0,
+     "menorMelhor": false,
+     "situacao": "cumprida",
+     "motivo": "Não Há Restrições"
+    },
+    {
+     "meta": "Quantidade de Diálogos Federativos",
+     "indicador": "Quantidade de Diálogos Federativos (Plenárias, Câmaras Técnicas e Secretaria Técnica)",
+     "percentual": false,
+     "alvo": 10.0,
+     "feito": 79.0,
+     "menorMelhor": false,
+     "situacao": "duvidosa",
+     "motivo": "Não Há Restrições"
+    },
+    {
+     "meta": "Soma dos eventos realizados pela CNAPO por ano",
+     "indicador": "Quantidade de reuniões e eventos realizados",
+     "percentual": false,
+     "alvo": 8.0,
+     "feito": 10.0,
+     "menorMelhor": false,
+     "situacao": "cumprida",
+     "motivo": "Não Há Restrições"
+    },
+    {
+     "meta": "Recomendações provenientes das reuniões do CONSEA",
+     "indicador": "Quantidade de recomendações ou planos de ação elaborados",
+     "percentual": false,
+     "alvo": 10.0,
+     "feito": 27.0,
+     "menorMelhor": false,
+     "situacao": "cumprida",
+     "motivo": "-"
+    },
+    {
+     "meta": "Aumento do volume de recursos",
+     "indicador": "Volume de recursos do Governo Federal executado em Parcerias",
+     "percentual": false,
+     "alvo": 31.25,
+     "feito": 49.2,
+     "menorMelhor": false,
+     "situacao": "cumprida",
+     "motivo": "Não Há Restrições"
+    },
+    {
+     "meta": "% de demandas sociais tratadas e respondidas",
+     "indicador": "Demandas sociais tratadas e respondidas",
+     "percentual": false,
+     "alvo": 50.0,
+     "feito": 100.0,
+     "menorMelhor": false,
+     "situacao": "cumprida",
+     "motivo": "Não Há Restrições"
+    },
+    {
+     "meta": "Quantitativo de participantes da sociedade civil em processos de participação social por ano",
+     "indicador": "Quantidade de participantes da sociedade civil em processos de participação social",
+     "percentual": false,
+     "alvo": 2000000.0,
+     "feito": 9332.0,
+     "menorMelhor": false,
+     "situacao": "duvidosa",
+     "motivo": "Outras"
+    },
+    {
+     "meta": "Quantidade de interações de participação social realizadas por ano",
+     "indicador": "Quantidade de interações de participação social",
+     "percentual": false,
+     "alvo": 1010000.0,
+     "feito": 1579802.0,
+     "menorMelhor": false,
+     "situacao": "cumprida",
+     "motivo": "Não Há Restrições"
+    },
+    {
+     "meta": "Quantidade de participantes em atividades organizativas e formativas por ano",
+     "indicador": "Quantidade de participantes em atividades organizativas e formativas",
+     "percentual": false,
+     "alvo": 277500.0,
+     "feito": 1561.0,
+     "menorMelhor": false,
+     "situacao": "duvidosa",
+     "motivo": "Outras"
+    },
+    {
+     "meta": "Quantidade de participantes representando organizações da sociedade civil envolvidos em processos de organização internacional por ano",
+     "indicador": "Quantidade de representantes de organizações da sociedade civil",
+     "percentual": false,
+     "alvo": 1000.0,
+     "feito": 22705.0,
+     "menorMelhor": false,
+     "situacao": "duvidosa",
+     "motivo": "-"
+    },
+    {
+     "meta": "Ampliar a taxa de satisfação do usuário do Diário Oficial da União (DOU) com os canais de acesso (Portal de APP) às informações oficiais publicadas no DOU",
+     "indicador": "Taxa de satisfação do usuário com os canais de acesso às informações oficiais publicadas no DOU (Portal e APP)",
+     "percentual": false,
+     "alvo": 50.0,
+     "feito": null,
+     "menorMelhor": false,
+     "situacao": "sem-dado",
+     "motivo": "Outras"
+    },
+    {
+     "meta": "Ampliar o número de acessos ao acervo cultural da Imprensa Nacional",
+     "indicador": "Número de acessos ao acervo cultural da Imprensa Nacional",
+     "percentual": false,
+     "alvo": 52317.0,
+     "feito": 58505.0,
+     "menorMelhor": false,
+     "situacao": "cumprida",
+     "motivo": "Não Há Restrições"
+    },
+    {
+     "meta": "Assegurar o Número de Órgãos e Entidades da Administração Pública Federal Atendidos com Serviços Gráficos",
+     "indicador": "Número de Órgãos e Entidades da Administração Pública Federal Atendidos com Serviços Gráficos",
+     "percentual": false,
+     "alvo": 15.0,
+     "feito": 15.0,
+     "menorMelhor": false,
+     "situacao": "cumprida",
+     "motivo": "Não Há Restrições"
+    },
+    {
+     "meta": "Expandir a cobertura de sinal da TV Digital e Rádio FM, com emissoras da EBC e integrantes da Rede Nacional de Comunicação Pública - RNCP",
+     "indicador": "Percentual de população coberta com sinal de radiodifusão pública (TV Digital e Rádio FM)",
+     "percentual": true,
+     "alvo": 25.5,
+     "feito": 25.91,
+     "menorMelhor": false,
+     "situacao": "cumprida",
+     "motivo": "Não Há Restrições"
+    },
+    {
+     "meta": "Qualificar trabalhadores da saúde e profissionais da educação em educação midiática",
+     "indicador": "Número de profissionais capacitados em educação midiática",
+     "percentual": false,
+     "alvo": 175000.0,
+     "feito": 29209.0,
+     "menorMelhor": false,
+     "situacao": "nao",
+     "motivo": "Outras"
+    },
+    {
+     "meta": "Elevar o índice de fortalecimento da Cultura Integrada de Segurança das Instituições, do Estado e da Sociedade",
+     "indicador": "Índice de fortalecimento da cultura integrada de segurança, das instituições do estado e da sociedade",
+     "percentual": false,
+     "alvo": 85.0,
+     "feito": 90.2,
+     "menorMelhor": false,
+     "situacao": "cumprida",
+     "motivo": "Não Há Restrições"
+    },
+    {
+     "meta": "Elevar o Índice de contribuição para a garantia da soberania e dos interesses nacionais e da segurança do estado e da proteção das áreas estratégicas",
+     "indicador": "Indíce de contribuição para garantia da soberania e dos interesses nacionais e da segurança do estado e da proteção das áreas estratégicas",
+     "percentual": false,
+     "alvo": 85.0,
+     "feito": 96.0,
+     "menorMelhor": false,
+     "situacao": "cumprida",
+     "motivo": "Não Há Restrições"
+    },
+    {
+     "meta": "Formalização de adesões dos estados e do Distrito Federal ao Sistema Nacional de Juventude",
+     "indicador": "Unidades da Federação com adesão formalizada ao Sistema Nacional de Juventude",
+     "percentual": false,
+     "alvo": 3.0,
+     "feito": 2.0,
+     "menorMelhor": false,
+     "situacao": "nao",
+     "motivo": "Restrição de Pessoal (falta de pessoal ou falta de capacitação); Outras"
+    },
+    {
+     "meta": "Percentual de unidades federativas com de equipamentos de referência da juventude apoiadas pelo governo federal",
+     "indicador": "Percentual de unidades da federação cobertos com a instalação de equipamentos de referência da juventude apoiados pelo governo federal",
+     "percentual": true,
+     "alvo": 10.0,
+     "feito": 20.0,
+     "menorMelhor": false,
+     "situacao": "cumprida",
+     "motivo": "-"
+    },
+    {
+     "meta": "Ações implementadas",
+     "indicador": "Número de ações implementadas",
+     "percentual": false,
+     "alvo": 2.0,
+     "feito": 2.0,
+     "menorMelhor": false,
+     "situacao": "cumprida",
+     "motivo": "Não Há Restrições"
+    }
+   ]
+  },
+  "22000": {
+   "nome": "Ministério da Agricultura e Pecuária",
+   "metas": [
+    {
+     "meta": "Elevar o número de produtores rurais beneficiados pelo Programa de Subvenção ao Prêmio do Seguro Rural",
+     "indicador": "Número de produtores beneficiados pelo Programa de Subvenção ao Prêmio do Seguro Rural (PSR)",
+     "percentual": false,
+     "alvo": 89723.0,
+     "feito": 86443.0,
+     "menorMelhor": false,
+     "situacao": "quase",
+     "motivo": "Insuficiência Orçamentária (falta de recursos orçamentários); Restrição de Pessoal (falta de pessoal ou falta de capacitação)"
+    },
+    {
+     "meta": "Elevar o PIB do agronegócio",
+     "indicador": "PIB Agropecuário",
+     "percentual": false,
+     "alvo": 608637.0,
+     "feito": 655317.0,
+     "menorMelhor": false,
+     "situacao": "cumprida",
+     "motivo": "-"
+    },
+    {
+     "meta": "Atingir as 27 unidades da federação com dados inseridos no SINABC",
+     "indicador": "Número de Unidades Federativas integradas ao SINABC - Sistema Integrado de Informações do ABC+",
+     "percentual": false,
+     "alvo": 15.0,
+     "feito": 2.0,
+     "menorMelhor": false,
+     "situacao": "nao",
+     "motivo": "Falhas de implementação; Marco Legal inadequado ou entrave em legislação correlata; Outras"
+    },
+    {
+     "meta": "Atender 13 produtos/cadeias produtivas com incorporação de tecnologias e sistemas produtivos sustentáveis",
+     "indicador": "Quantidade de cadeias produtivas com incorporação de tecnologias e sistemas produtivos sustentáveis",
+     "percentual": false,
+     "alvo": 3.0,
+     "feito": 0.0,
+     "menorMelhor": false,
+     "situacao": "nao",
+     "motivo": "Outras"
+    },
+    {
+     "meta": "Aumentar 75 mil ha/ano de áreas de produção florestal nas áreas agrícolas privadas, no contexto de uma recuperação produtiva",
+     "indicador": "Área para produção de produtos madeireiros e não madeireiros (ha) em áreas de produção agrícola (propriedades privadas)",
+     "percentual": false,
+     "alvo": 145000.0,
+     "feito": null,
+     "menorMelhor": false,
+     "situacao": "sem-dado",
+     "motivo": "Insuficiência Orçamentária (falta de recursos orçamentários)"
+    },
+    {
+     "meta": "Acumular 19.500 signos distintivos concedidos a produtos e ou cadeias produtivas visando agregação de valor.",
+     "indicador": "Quantidade de produtos com valor agregado adicional",
+     "percentual": false,
+     "alvo": 18000.0,
+     "feito": 18000.0,
+     "menorMelhor": false,
+     "situacao": "cumprida",
+     "motivo": "Não Há Restrições"
+    },
+    {
+     "meta": "Aumentar a área de produção orgânica em 21,78% até 2027",
+     "indicador": "Percentual de crescimento anual da área de produção orgânica",
+     "percentual": true,
+     "alvo": 5.75,
+     "feito": 10.1,
+     "menorMelhor": false,
+     "situacao": "cumprida",
+     "motivo": "-"
+    },
+    {
+     "meta": "Manter em 83,0% o nível de conformidade dos produtos de origem animal",
+     "indicador": "Índice de conformidade de produtos de origem animal sob Inspeção Federal (SIF), em relação aos padrões de segurança estabelecidos na legislação nacional",
+     "percentual": false,
+     "alvo": 83.0,
+     "feito": null,
+     "menorMelhor": false,
+     "situacao": "sem-dado",
+     "motivo": "-"
+    },
+    {
+     "meta": "Alcançar 85% de conformidade nos produtos de origem vegetal",
+     "indicador": "Índice de conformidade de produtos de origem vegetal, em relação aos padrões estabelecidos na legislação",
+     "percentual": false,
+     "alvo": 80.0,
+     "feito": 68.425,
+     "menorMelhor": false,
+     "situacao": "nao",
+     "motivo": "-"
+    },
+    {
+     "meta": "Garantir que todas as mercadorias de interesse agropecuário sejam submetidas ao controle do MAPA",
+     "indicador": "Percentual de operações de importação e exportação fiscalizadas",
+     "percentual": true,
+     "alvo": 100.0,
+     "feito": 100.0,
+     "menorMelhor": false,
+     "situacao": "cumprida",
+     "motivo": "-"
+    },
+    {
+     "meta": "Até 2027, aumentar em 10%, em termos reais, o impacto econômico de soluções tecnológicas transferidas à sociedade, em relação ao valor de 2022",
+     "indicador": "Impacto econômico em R$ das soluções tecnológicas agropecuárias transferidas à sociedade",
+     "percentual": false,
+     "alvo": 91.2,
+     "feito": 96.6,
+     "menorMelhor": false,
+     "situacao": "cumprida",
+     "motivo": "Insuficiência Orçamentária (falta de recursos orçamentários)"
+    },
+    {
+     "meta": "Aumentar em 10% as parcerias formalizadas em pesquisa, desenvolvimento e inovação até 2027",
+     "indicador": "Número de parcerias com atores dos ecossistemas de inovação nacional e internacionais no ano",
+     "percentual": false,
+     "alvo": 456.0,
+     "feito": 466.0,
+     "menorMelhor": false,
+     "situacao": "cumprida",
+     "motivo": "Não Há Restrições"
+    }
+   ]
+  },
+  "24000": {
+   "nome": "Ministério da Ciência, Tecnologia e Inovação",
+   "metas": [
+    {
+     "meta": "Ampliar o número de instrumentos de informações, previsões e modelos de mudanças climáticas",
+     "indicador": "Número de instrumentos de informações climáticas disponibilizados",
+     "percentual": false,
+     "alvo": 2602.0,
+     "feito": 2604.0,
+     "menorMelhor": false,
+     "situacao": "cumprida",
+     "motivo": "Não Há Restrições"
+    },
+    {
+     "meta": "Ampliar o número de produtos resultantes da coprodução de conhecimento nos projetos de P&D colaborativa apoiados",
+     "indicador": "Número de produtos resultantes da coprodução de conhecimento nos projetos de P&D colaborativa apoiados",
+     "percentual": false,
+     "alvo": 5.0,
+     "feito": 1.0,
+     "menorMelhor": false,
+     "situacao": "nao",
+     "motivo": "Não Há Restrições"
+    },
+    {
+     "meta": "Ampliar o número de tecnologias sociais desenvolvidas e apropriadas pela população",
+     "indicador": "Número de tecnologias sociais desenvolvidas e apropriadas pela população",
+     "percentual": false,
+     "alvo": 10.0,
+     "feito": 10.0,
+     "menorMelhor": false,
+     "situacao": "cumprida",
+     "motivo": "Não Há Restrições"
+    },
+    {
+     "meta": "Ampliar o número de iniciativas de popularização da Ciência & Tecnologia e Educação Científica disponibilizadas à população",
+     "indicador": "Número de iniciativas de Popularização da Ciência & Tecnologia e Educação Científica disponibilizadas à população",
+     "percentual": false,
+     "alvo": 354.0,
+     "feito": 732.0,
+     "menorMelhor": false,
+     "situacao": "cumprida",
+     "motivo": "Não Há Restrições"
+    },
+    {
+     "meta": "Ampliar o número de Tecnologias Assistivas desenvolvidas e certificadas",
+     "indicador": "Número de Tecnologias Assitivas desenvolvidas e certificadas",
+     "percentual": false,
+     "alvo": 5.0,
+     "feito": null,
+     "menorMelhor": false,
+     "situacao": "sem-dado",
+     "motivo": "Insuficiência Orçamentária (falta de recursos orçamentários)"
+    },
+    {
+     "meta": "Ampliar o número de pesquisas desenvolvidas e soluções disponibilizadas para a erradicação da fome",
+     "indicador": "Número de pesquisas desenvolvidas e soluções disponibilizadas para a erradicação da fome",
+     "percentual": false,
+     "alvo": 20.0,
+     "feito": 4.0,
+     "menorMelhor": false,
+     "situacao": "nao",
+     "motivo": "Insuficiência Orçamentária (falta de recursos orçamentários)"
+    },
+    {
+     "meta": "Soma do número de pedidos de patentes depositados no ano com o número de contratos de inovação firmados no âmbito da lei de inovação junto ao setor produtivo no ano",
+     "indicador": "Produção Tecnológica Desenvolvida para a Área Nuclear e Afins",
+     "percentual": false,
+     "alvo": 24.0,
+     "feito": 41.0,
+     "menorMelhor": false,
+     "situacao": "cumprida",
+     "motivo": "Não Há Restrições"
+    },
+    {
+     "meta": "Quantidade de atividade gerada na produção de radioisótopos e radiofármacos fornecidos aos centros de medicina nuclear, medida em mCi/",
+     "indicador": "Produção de Radioisótopos e Radiofármacos Fornecida aos Centros de Medicina Nuclear no país",
+     "percentual": false,
+     "alvo": 21174000.0,
+     "feito": 20379230.0,
+     "menorMelhor": false,
+     "situacao": "quase",
+     "motivo": "Não Há Restrições"
+    },
+    {
+     "meta": "Número de profissionais formados nos cursos de pós-graduação em UTCs da CNEN (com ou sem bolsa de estudo de qualquer origem, inclusive da CNEN) e os alunos formados em outras instituições superior com bolsas de estudo concedidas pela CNEN",
+     "indicador": "Número de Profissionais Formados",
+     "percentual": false,
+     "alvo": 200.0,
+     "feito": 151.0,
+     "menorMelhor": false,
+     "situacao": "nao",
+     "motivo": "Não Há Restrições"
+    },
+    {
+     "meta": "Percentual de instalações radiativas e nucleares controladas, por meio de análise documental e fiscalizações/inspeções",
+     "indicador": "Percentual de instalações controladas",
+     "percentual": true,
+     "alvo": 100.0,
+     "feito": 100.0,
+     "menorMelhor": false,
+     "situacao": "cumprida",
+     "motivo": "Restrição de Pessoal (falta de pessoal ou falta de capacitação)"
+    },
+    {
+     "meta": "Taxa de Nacionalização do Ciclo de Combustível Nuclear",
+     "indicador": "Taxa de Nacionalização do Ciclo de Combustível Nuclear",
+     "percentual": false,
+     "alvo": 40.0,
+     "feito": 35.0,
+     "menorMelhor": false,
+     "situacao": "nao",
+     "motivo": "Não Há Restrições"
+    },
+    {
+     "meta": "Aumentar a produção fabril",
+     "indicador": "Indicador de produção fabril",
+     "percentual": false,
+     "alvo": 13.0,
+     "feito": 0.0,
+     "menorMelhor": false,
+     "situacao": "nao",
+     "motivo": "Outras"
+    },
+    {
+     "meta": "Incremento do número de produtos, serviços e aplicações nacionais entregues",
+     "indicador": "Incremento do número de produtos, serviços e aplicações nacionais entregues",
+     "percentual": false,
+     "alvo": 0.0,
+     "feito": 0.0,
+     "menorMelhor": false,
+     "situacao": "cumprida",
+     "motivo": "-"
+    },
+    {
+     "meta": "Elevar o percentual de avanço em rotas tecnológicas",
+     "indicador": "Percentual de avanço em rotas tecnológicas",
+     "percentual": true,
+     "alvo": 59.5,
+     "feito": 55.0,
+     "menorMelhor": false,
+     "situacao": "nao",
+     "motivo": "Insuficiência Orçamentária (falta de recursos orçamentários); Restrição de Pessoal (falta de pessoal ou falta de capacitação)"
+    },
+    {
+     "meta": "Número de Laboratórios ativos cadastrados",
+     "indicador": "Evolução anual da disponibilização de infraestrutura de P&D",
+     "percentual": false,
+     "alvo": 4500.0,
+     "feito": 4220.0,
+     "menorMelhor": false,
+     "situacao": "nao",
+     "motivo": "Insuficiência Orçamentária (falta de recursos orçamentários)"
+    },
+    {
+     "meta": "Ampliar a proporção entre as citações das publicações brasileiras e o total mundial de citações",
+     "indicador": "Proporção entre as citações das publicações brasileiras e o total mundial de citações",
+     "percentual": true,
+     "alvo": 0.75,
+     "feito": 0.68,
+     "menorMelhor": false,
+     "situacao": "nao",
+     "motivo": "Não Há Restrições"
+    },
+    {
+     "meta": "Ampliar o número de beneficiários atendidos com bolsas do CNPq por 100 mil habitantes",
+     "indicador": "Número de beneficiários atendidos com bolsas do CNPq por 100 mil habitantes",
+     "percentual": false,
+     "alvo": 1.17,
+     "feito": 1.07,
+     "menorMelhor": false,
+     "situacao": "nao",
+     "motivo": "Não Há Restrições"
+    },
+    {
+     "meta": "Aumentar o número de programas, atividades, instrumentos e projetos resultantes de parcerias formais",
+     "indicador": "Número de programas, atividades, instrumentos e projetos resultantes de parcerias formais com instituições nacionais e internacionais",
+     "percentual": false,
+     "alvo": 942.0,
+     "feito": null,
+     "menorMelhor": false,
+     "situacao": "sem-dado",
+     "motivo": "Outras"
+    },
+    {
+     "meta": "Avançar na Implementação de Ações de Estímulo à P&D na Área de Segurança Cibernética Nacional",
+     "indicador": "Índice de Implementação de Ações de Estímulo à P&D na Área de Segurança Cibernética Nacional",
+     "percentual": false,
+     "alvo": 15.0,
+     "feito": null,
+     "menorMelhor": false,
+     "situacao": "sem-dado",
+     "motivo": "Não Há Restrições"
+    },
+    {
+     "meta": "Número de laboratórios voltados à padronização, metrologia, acreditação e avaliação da conformidade fomentados",
+     "indicador": "Número de laboratórios voltados à padronização, metrologia, acreditação e avaliação da conformidade fomentados",
+     "percentual": false,
+     "alvo": 1400.0,
+     "feito": 1436.0,
+     "menorMelhor": false,
+     "situacao": "cumprida",
+     "motivo": "Não Há Restrições"
+    },
+    {
+     "meta": "Ampliar o valor médio investido em ações e projetos que envolvam estímulo e/ou cooperação entre ICT e empresas",
+     "indicador": "Valor médio por projeto de PD&I firmado em parceria ICTs e empresas",
+     "percentual": false,
+     "alvo": 370194709.4,
+     "feito": null,
+     "menorMelhor": false,
+     "situacao": "sem-dado",
+     "motivo": "Não Há Restrições"
+    },
+    {
+     "meta": "Aumentar o valor adicionado bruto nos complexos industriais-tecnológicos",
+     "indicador": "Valor adicionado bruto nos complexos industriais-tecnológicos",
+     "percentual": false,
+     "alvo": 620341.9,
+     "feito": null,
+     "menorMelhor": false,
+     "situacao": "sem-dado",
+     "motivo": "Não Há Restrições"
+    },
+    {
+     "meta": "Evolução do valor adicional investido em relação à contrapartida exigida nos instrumentos de incentivos à PD&I acompanhados pelo MCTI",
+     "indicador": "Evolução do valor de investimentos em P,D&I relacionados aos instrumentos de incentivos fiscais geridos pelo MCTI",
+     "percentual": false,
+     "alvo": 33.91,
+     "feito": 2.887,
+     "menorMelhor": false,
+     "situacao": "nao",
+     "motivo": "Outras"
+    },
+    {
+     "meta": "Valor médio ponderado investido em ações de fomento aos ambientes inovadores e ao empreendedorismo inovador",
+     "indicador": "Valor médio ponderado investido em ações de fomento aos ambientes inovadores e ao empreendedorismo inovador",
+     "percentual": false,
+     "alvo": 235581000.82,
+     "feito": null,
+     "menorMelhor": false,
+     "situacao": "sem-dado",
+     "motivo": "Insuficiência Orçamentária (falta de recursos orçamentários); Restrição de Pessoal (falta de pessoal ou falta de capacitação); Estrutura Organizacional inadequada (Sistema, espaço físico); Carência de espaço na agenda decisória (falta de prioridade); Falhas de Articulação institucional"
+    },
+    {
+     "meta": "Evolução da proporção do faturamento em bens com tecnologia nacional em relação ao faturamento auferido pela indústria com bens incentivados, no âmbito da Lei de TICs",
+     "indicador": "Evolução da proporção do faturamento em bens com tecnologia nacional em relação ao faturamento auferido pela indústria com bens incentivados, no âmbito da Lei de TICs (Lei no 8.248, de 1991)",
+     "percentual": false,
+     "alvo": 11.0,
+     "feito": 12.35,
+     "menorMelhor": false,
+     "situacao": "cumprida",
+     "motivo": "Não Há Restrições"
+    },
+    {
+     "meta": "Manter a Quantidade de Componentes Semicondutores Produzidos",
+     "indicador": "Quantidade de componentes semicondutores produzidos",
+     "percentual": false,
+     "alvo": 0.0,
+     "feito": 0.0,
+     "menorMelhor": false,
+     "situacao": "cumprida",
+     "motivo": "Insuficiência Orçamentária (falta de recursos orçamentários)"
+    }
+   ]
+  },
+  "25000": {
+   "nome": "Ministério da Fazenda",
+   "metas": [
+    {
+     "meta": "Atingir anualmente a meta de 100% definida para o indicador",
+     "indicador": "Índice de promoção da conformidade tributária",
+     "percentual": false,
+     "alvo": 100.0,
+     "feito": 97.64,
+     "menorMelhor": false,
+     "situacao": "quase",
+     "motivo": "-"
+    },
+    {
+     "meta": "Atingir anualmente a meta de 100% definida para o indicador",
+     "indicador": "Índice de realização da meta global de arrecadação bruta",
+     "percentual": false,
+     "alvo": 100.0,
+     "feito": 98.13,
+     "menorMelhor": false,
+     "situacao": "quase",
+     "motivo": "Outras"
+    },
+    {
+     "meta": "Captação de recursos por meio da emissão de títulos públicos soberanos sustentáveis no mercado internacional no montante equivalente a R$ 4 bilhões por ano entre 2024 e 2027",
+     "indicador": "Recursos captados por meio de títulos públicos sustentáveis, com um montante equivalente alocado em atividades com impactos ambientais ou sociais relacionados à transformação ecológica",
+     "percentual": false,
+     "alvo": 4000000000.0,
+     "feito": 10827076919.99,
+     "menorMelhor": false,
+     "situacao": "cumprida",
+     "motivo": "-"
+    }
+   ]
+  },
+  "26000": {
+   "nome": "Ministério da Educação",
+   "metas": [
+    {
+     "meta": "Aumentar o percentual da população de 0 a 3 anos que frequenta escola/creche",
+     "indicador": "Percentual da população de 0 a 3 anos que frequenta escola/creche",
+     "percentual": true,
+     "alvo": 41.5,
+     "feito": 41.2,
+     "menorMelhor": false,
+     "situacao": "quase",
+     "motivo": "Não Há Restrições"
+    },
+    {
+     "meta": "Aumentar o percentual de estudantes alfabetizados ao final do 2º Ano do ensino fundamental",
+     "indicador": "Percentual de estudantes alfabetizados ao final do 2º Ano do ensino fundamental",
+     "percentual": true,
+     "alvo": 50.2,
+     "feito": null,
+     "menorMelhor": false,
+     "situacao": "sem-dado",
+     "motivo": "Não Há Restrições"
+    },
+    {
+     "meta": "Aumentar o IDEB dos anos iniciais do Ensino Fundamental para a rede pública",
+     "indicador": "IDEB dos anos iniciais do Ensino Fundamental para a rede pública",
+     "percentual": false,
+     "alvo": 5.55,
+     "feito": 5.7,
+     "menorMelhor": false,
+     "situacao": "cumprida",
+     "motivo": "Não Há Restrições"
+    },
+    {
+     "meta": "Aumentar o IDEB dos anos finais do Ensino Fundamental para a rede pública",
+     "indicador": "IDEB dos anos finais do Ensino Fundamental para a rede pública",
+     "percentual": false,
+     "alvo": 5.0,
+     "feito": 4.7,
+     "menorMelhor": false,
+     "situacao": "nao",
+     "motivo": "Não Há Restrições"
+    },
+    {
+     "meta": "Aumentar o IDEB do Ensino Médio para a rede pública",
+     "indicador": "IDEB do Ensino Médio para a rede pública",
+     "percentual": false,
+     "alvo": 4.0,
+     "feito": 4.1,
+     "menorMelhor": false,
+     "situacao": "cumprida",
+     "motivo": "Não Há Restrições"
+    },
+    {
+     "meta": "Aumentar o percentual de alunos da educação básica pública que pertencem ao público-alvo da ETI e que estão em jornada de tempo integral",
+     "indicador": "Percentual de alunos da educação básica pública que pertencem ao público-alvo da ETI e que estão em jornada de tempo integral",
+     "percentual": true,
+     "alvo": 21.6,
+     "feito": 22.7,
+     "menorMelhor": false,
+     "situacao": "cumprida",
+     "motivo": "Outras"
+    },
+    {
+     "meta": "Ofertar vagas em cursos de formação continuada em educação para as relações étnico-raciais, em educação em direitos humanos e em educação ambiental",
+     "indicador": "Número de vagas ofertadas",
+     "percentual": false,
+     "alvo": 3400.0,
+     "feito": 16550.0,
+     "menorMelhor": false,
+     "situacao": "cumprida",
+     "motivo": "Não Há Restrições"
+    },
+    {
+     "meta": "Aumentar o número de matrículas de alunos com deficiência, TGD e altas habilidades/ superdotação em classes comuns da educação básica",
+     "indicador": "Número total de matrículas em classes comuns da educação básica de alunos com deficiência, TGD e altas habilidades/ superdotação",
+     "percentual": false,
+     "alvo": 1661310.0,
+     "feito": 1923692.0,
+     "menorMelhor": false,
+     "situacao": "cumprida",
+     "motivo": "Não Há Restrições"
+    },
+    {
+     "meta": "Ampliar o número de matrículas de estudantes surdos, deficientes auditivos e surdos cegos na educação básica",
+     "indicador": "Número total de matrículas de estudantes surdos, deficientes auditivos e surdos cegos na educação básica",
+     "percentual": false,
+     "alvo": 64094.0,
+     "feito": 61623.0,
+     "menorMelhor": false,
+     "situacao": "quase",
+     "motivo": "Marco Legal inadequado ou entrave em legislação correlata"
+    },
+    {
+     "meta": "Ampliar o número de matrículas na Educação de Jovens e Adultos",
+     "indicador": "Número total de matrículas na Educação de Jovens e Adultos",
+     "percentual": false,
+     "alvo": 3324429.0,
+     "feito": 2391319.0,
+     "menorMelhor": false,
+     "situacao": "nao",
+     "motivo": "Não Há Restrições"
+    },
+    {
+     "meta": "Apoiar as matrículas nas escolas do campo da educação básica",
+     "indicador": "Número total de matrículas de estudantes em escolas do campo da educação básica",
+     "percentual": false,
+     "alvo": 5030426.0,
+     "feito": 5882626.0,
+     "menorMelhor": false,
+     "situacao": "cumprida",
+     "motivo": "Não Há Restrições"
+    },
+    {
+     "meta": "Ampliar o número total de matrículas em escolas indígenas da educação básica",
+     "indicador": "Número total de matrículas de estudantes em escolas indígenas da educação básica",
+     "percentual": false,
+     "alvo": 285615.0,
+     "feito": 289477.0,
+     "menorMelhor": false,
+     "situacao": "cumprida",
+     "motivo": "Não Há Restrições"
+    },
+    {
+     "meta": "Ampliar o número de matrículas estudantes em escolas quilombolas da educação básica",
+     "indicador": "Número total de matrículas de estudantes em escolas quilombolas da educação básica",
+     "percentual": false,
+     "alvo": 300000.0,
+     "feito": 278929.0,
+     "menorMelhor": false,
+     "situacao": "nao",
+     "motivo": "Outras"
+    },
+    {
+     "meta": "Aumentar o número de escolas que declaram ter acesso à Internet para uso nos processos de ensino e aprendizagem",
+     "indicador": "Percentual de escolas que declaram ter acesso à Internet para uso nos processos de ensino e aprendizagem",
+     "percentual": true,
+     "alvo": 70.0,
+     "feito": 66.32,
+     "menorMelhor": false,
+     "situacao": "nao",
+     "motivo": "Falhas de Articulação institucional; Outras"
+    },
+    {
+     "meta": "Aumentar o percentual de escolas conectadas à internet banda larga",
+     "indicador": "Percentual de escolas conectadas à internet banda larga",
+     "percentual": true,
+     "alvo": 82.05,
+     "feito": 76.83,
+     "menorMelhor": false,
+     "situacao": "nao",
+     "motivo": "Falhas de Articulação institucional; Outras"
+    },
+    {
+     "meta": "Atender técnica, material e financeiramente aos municípios por meio de, pelo menos, quatro programas suplementares de educação",
+     "indicador": "Percentual de municípios atendidos por pelo menos quatro dos seguintes programas do FNDE: PAR, Pnate, PDDE, PNAE e PNLD",
+     "percentual": true,
+     "alvo": 94.05,
+     "feito": 92.85,
+     "menorMelhor": false,
+     "situacao": "quase",
+     "motivo": "Não Há Restrições"
+    },
+    {
+     "meta": "Apoiar os entes para infraestrutura escolar no âmbito do PAR",
+     "indicador": "Percentual de entes apoiados no PAR para infraestrutura em relação ao total de entes federados",
+     "percentual": true,
+     "alvo": 31.0,
+     "feito": 49.44,
+     "menorMelhor": false,
+     "situacao": "cumprida",
+     "motivo": "Insuficiência Orçamentária (falta de recursos orçamentários)"
+    },
+    {
+     "meta": "Aumentar o número de vagas em programas para a formação inicial de professores da educação básica",
+     "indicador": "Número de vagas em programas para a formação inicial de professores da educação básica",
+     "percentual": false,
+     "alvo": 322938.0,
+     "feito": 137711.0,
+     "menorMelhor": false,
+     "situacao": "nao",
+     "motivo": "Outras"
+    },
+    {
+     "meta": "Aumentar o número de vagas em programas para a formação continuada de professores da educação básica",
+     "indicador": "Número de vagas em programas para a formação continuada de professores da educação básica",
+     "percentual": false,
+     "alvo": 56962.0,
+     "feito": 30109.0,
+     "menorMelhor": false,
+     "situacao": "nao",
+     "motivo": "Outras"
+    },
+    {
+     "meta": "Aumentar o percentual de escolas públicas de educação básica ativas com Conselho Escolar em funcionamento",
+     "indicador": "Percentual de escolas públicas de educação básica ativas com Conselho Escolar em funcionamento",
+     "percentual": true,
+     "alvo": 77.4,
+     "feito": 77.1,
+     "menorMelhor": false,
+     "situacao": "quase",
+     "motivo": "Não Há Restrições"
+    },
+    {
+     "meta": "Aumentar a relação percentual entre o rendimento bruto médio mensal dos profissionais do magistério das redes públicas da educação básica, com nível superior completo, e o rendimento bruto médio mensal dos demais profissionais assalariados, com nível superior completo",
+     "indicador": "Relação percentual entre o rendimento bruto médio mensal dos profissionais do magistério das redes públicas da educação básica, com nível superior completo, e o rendimento bruto médio mensal dos demai",
+     "percentual": false,
+     "alvo": 84.1,
+     "feito": 86.1,
+     "menorMelhor": false,
+     "situacao": "cumprida",
+     "motivo": "Não Há Restrições"
+    },
+    {
+     "meta": "Aumentar o percentual de entes federativos com planos decenais de educação aprovados pelo poder legislativo dos respectivos entes",
+     "indicador": "Percentual de entes federativos com planos decenais de educação aprovados pelo poder legislativo dos respectivos entes",
+     "percentual": true,
+     "alvo": 20.0,
+     "feito": 0.0,
+     "menorMelhor": false,
+     "situacao": "nao",
+     "motivo": "Marco Legal inadequado ou entrave em legislação correlata"
+    },
+    {
+     "meta": "Realizar levantamentos estatísticos, exames e avaliações para a Educação Básica",
+     "indicador": "Percentual de realização de pesquisas, exames e avaliações da educação básica, conforme planejamento anual",
+     "percentual": true,
+     "alvo": 100.0,
+     "feito": 100.0,
+     "menorMelhor": false,
+     "situacao": "cumprida",
+     "motivo": "Não Há Restrições"
+    },
+    {
+     "meta": "Otimizar as matrículas das unidades da Rede Federal de Educação Profissional e Tecnológica",
+     "indicador": "Percentual da totalidade de matrículas atingida na Rede Federal de Educação Profissional, Científica e Tecnológica, com base nas tipologias definidas",
+     "percentual": true,
+     "alvo": 88.3,
+     "feito": 102.58,
+     "menorMelhor": false,
+     "situacao": "cumprida",
+     "motivo": "Não Há Restrições"
+    },
+    {
+     "meta": "Aumentar o número de matrículas em cursos técnico de nível médio e em cursos de qualificação profissional no ano",
+     "indicador": "Número de matrículas em cursos de EPT",
+     "percentual": false,
+     "alvo": 4878408.0,
+     "feito": 3342659.0,
+     "menorMelhor": false,
+     "situacao": "nao",
+     "motivo": "Não Há Restrições"
+    },
+    {
+     "meta": "Aumentar o número de projetos e ações apoiados",
+     "indicador": "Número de projetos e ações apoiados",
+     "percentual": false,
+     "alvo": 7800.0,
+     "feito": 267.0,
+     "menorMelhor": false,
+     "situacao": "duvidosa",
+     "motivo": "Outras"
+    },
+    {
+     "meta": "Realizar produtos e estudos referentes à Educação Profissional e Tecnológica",
+     "indicador": "Percentual de realização de produtos e estudos referentes à Educação Profissional e Tecnológica, conforme planejamento anual",
+     "percentual": true,
+     "alvo": 100.0,
+     "feito": 0.0,
+     "menorMelhor": false,
+     "situacao": "nao",
+     "motivo": "Não Há Restrições"
+    },
+    {
+     "meta": "Apoiar a consolidação da infraestrutura física das universidades federais",
+     "indicador": "Número de obras financiadas",
+     "percentual": false,
+     "alvo": 35.0,
+     "feito": 80.0,
+     "menorMelhor": false,
+     "situacao": "cumprida",
+     "motivo": "Não Há Restrições"
+    },
+    {
+     "meta": "Aumentar a taxa bruta de matrículas na graduação",
+     "indicador": "Taxa Bruta de matrículas na graduação",
+     "percentual": false,
+     "alvo": 39.5,
+     "feito": 42.9,
+     "menorMelhor": false,
+     "situacao": "cumprida",
+     "motivo": "Não Há Restrições"
+    },
+    {
+     "meta": "Ampliar a taxa de conclusão acumulada dos estudantes da graduação",
+     "indicador": "Taxa de conclusão acumulada na graduação",
+     "percentual": false,
+     "alvo": 43.8,
+     "feito": null,
+     "menorMelhor": false,
+     "situacao": "sem-dado",
+     "motivo": "Não Há Restrições"
+    },
+    {
+     "meta": "Aumentar o número de vagas de graduação em medicina ofertadas nas Instituições Federais de Ensino Superior",
+     "indicador": "Número de vagas de graduação em medicina ofertadas nas instituições de educação superior",
+     "percentual": false,
+     "alvo": 7858.0,
+     "feito": null,
+     "menorMelhor": false,
+     "situacao": "sem-dado",
+     "motivo": "Não Há Restrições"
+    },
+    {
+     "meta": "Aumentar o número de pesquisadores principais dos projetos do programa de iniciação científica e do programa de iniciação tecnológica da Ebserh e de projetos de pesquisa e inovação aprovados para execução na Rede Ebserh",
+     "indicador": "Número de profissionais que atuam nos hospitais da Rede Ebserh que estejam envolvidos em projetos de pesquisa e inovação tecnológica em saúde",
+     "percentual": false,
+     "alvo": 1378.0,
+     "feito": 3352.0,
+     "menorMelhor": false,
+     "situacao": "cumprida",
+     "motivo": "Não Há Restrições"
+    },
+    {
+     "meta": "Aumentar o número de vagas ofertadas pelo MEC em curso de formação para preceptoria",
+     "indicador": "Número de vagas ofertadas pelo MEC em curso de formação para preceptoria",
+     "percentual": false,
+     "alvo": 25000.0,
+     "feito": 100000.0,
+     "menorMelhor": false,
+     "situacao": "cumprida",
+     "motivo": "Não Há Restrições"
+    },
+    {
+     "meta": "Aumentar o número de titulados em mestrado por 100 mil habitantes",
+     "indicador": "Número de titulados em mestrado por 100 mil habitantes",
+     "percentual": false,
+     "alvo": 30.04,
+     "feito": null,
+     "menorMelhor": false,
+     "situacao": "sem-dado",
+     "motivo": "Não Há Restrições"
+    },
+    {
+     "meta": "Aumentar o número de titulados em nível de doutorado por 100 mil habitantes",
+     "indicador": "Número de titulados em doutorado por 100 mil habitantes",
+     "percentual": false,
+     "alvo": 12.38,
+     "feito": null,
+     "menorMelhor": false,
+     "situacao": "sem-dado",
+     "motivo": "Não Há Restrições"
+    },
+    {
+     "meta": "Aumentar o número de IES apoiadas no âmbito do fortalecimento da internacionalização da educação superior",
+     "indicador": "Número de IES apoiadas",
+     "percentual": false,
+     "alvo": 69.0,
+     "feito": 69.0,
+     "menorMelhor": false,
+     "situacao": "cumprida",
+     "motivo": "Insuficiência Orçamentária (falta de recursos orçamentários)"
+    },
+    {
+     "meta": "Apoiar projetos para a criação e o fortalecimento de ecossistemas de inovação nas Universidades",
+     "indicador": "Número de projetos apoiados",
+     "percentual": false,
+     "alvo": 30.0,
+     "feito": 0.0,
+     "menorMelhor": false,
+     "situacao": "nao",
+     "motivo": "Outras"
+    },
+    {
+     "meta": "Aumentar o número de normativos vigentes reexaminados e revisados",
+     "indicador": "Número de normativos vigentes em 31/12/2022 reexaminados e revisados",
+     "percentual": false,
+     "alvo": 15.0,
+     "feito": 16.0,
+     "menorMelhor": false,
+     "situacao": "cumprida",
+     "motivo": "Não Há Restrições"
+    },
+    {
+     "meta": "Realizar estudos, publicações, pesquisas, exames e avaliações da educação superior",
+     "indicador": "Percentual de realização dos estudos, levantamentos estatísticos, exames e avaliações da educação superior, conforme planejamento anual",
+     "percentual": true,
+     "alvo": 100.0,
+     "feito": 85.8,
+     "menorMelhor": false,
+     "situacao": "nao",
+     "motivo": "Outras"
+    }
+   ]
+  },
+  "28000": {
+   "nome": "Ministério do Desenvolvimento, Indústria, Comércio e Serviços",
+   "metas": [
+    {
+     "meta": "Aumento do valor do faturamento do conjunto de MPEs e MEIs, apurado com base nas informações prestadas para fins de arrecadação. O indicador é a melhor forma de analisar diversos fatores e políticas públicas que venham a impactar os MEIs e MPEs, traduzindo aumento de riqueza para esse público. Uma vez que política exitosa de crédito; redução da mortalidade; melhoria de ambiente de negócio; compra pública e rede de apoio impactam diretamente no aumento de faturamento dos MEIs e MPEs”",
+     "indicador": "Aumento no faturamento de MPEs e MEIs com base nas informações prestada para fins de arrecadação",
+     "percentual": false,
+     "alvo": 2514.0,
+     "feito": null,
+     "menorMelhor": false,
+     "situacao": "sem-dado",
+     "motivo": "Outras"
+    },
+    {
+     "meta": "Contabilização do PIB industrial com relação às emissões de gases estufa e à participação da bioeconomia nas exportações brasileiras",
+     "indicador": "Índice de economia verde da indústria",
+     "percentual": false,
+     "alvo": 0.2253,
+     "feito": null,
+     "menorMelhor": false,
+     "situacao": "sem-dado",
+     "motivo": "Outras"
+    },
+    {
+     "meta": "Valor da transformação industrial: Variável obtida pela diferença entre o valor bruto da produção industrial e os custos das operações industriais. É um indicador tradicionalmente utilizado pra medir o desempenho industrial, com série histórica longa, confiável e com periodicidade bem definida",
+     "indicador": "Valor agregado da indústria (ind. de transformação) /PIB",
+     "percentual": false,
+     "alvo": 11.42,
+     "feito": null,
+     "menorMelhor": false,
+     "situacao": "sem-dado",
+     "motivo": "Não Há Restrições"
+    },
+    {
+     "meta": "Trata-se de uma adaptação do Global Quality Infrastructure Index (GQII) , índice internacional sobre infraestrutura da qualidade nos países",
+     "indicador": "Índice Nacional de Infraestrutura da Qualidade",
+     "percentual": false,
+     "alvo": 0.64,
+     "feito": 0.658,
+     "menorMelhor": false,
+     "situacao": "cumprida",
+     "motivo": "Não Há Restrições"
+    },
+    {
+     "meta": "O indicador mensura a agilidade da resposta do INPI à demanda por pedidos de concessão de patentes, com foco nas decisões de mérito (técnicas) e não em decisões resultantes de processamento exclusivamente administrativo, como por exemplo o arquivamento por não pagamento de taxas",
+     "indicador": "Tempo de Decisão de Exame Técnico de Pedidos de Patentes",
+     "percentual": false,
+     "alvo": 6.0,
+     "feito": 4.4,
+     "menorMelhor": true,
+     "situacao": "cumprida",
+     "motivo": "Não Há Restrições"
+    },
+    {
+     "meta": "O indicador em questão visa eliminar as variações decorrentes de aspectos conjunturias na determinação da inserção comercial do país no comércio internacional, sendo o indicador mais adequado para medir o aumento da inserção de que trata este objetivo específico, destacando que a inserção deve ser medida pela corrente de comércio (exportações + importações). O indicador será calculado como sendo a soma entre o valor total das exportações e o valor total das importações, deflacionados a preços de 1998 (ano de início da série) pelos índices de preço calculados pela SECEX/MDIC",
+     "indicador": "Corrente de comércio a preços constantes (USS Bilhões a preços de 1998)",
+     "percentual": false,
+     "alvo": 335.0,
+     "feito": 340.0,
+     "menorMelhor": false,
+     "situacao": "cumprida",
+     "motivo": "Não Há Restrições"
+    },
+    {
+     "meta": "A CGU elaborou um diagnóstico das Capacidades (I-CIR) no qual 42 instituições foram avaliadas. Como resultado, as instituições foram classificadas em 5 diferentes níveis de maturidade regulatória, conforme detalhado a seguir: 16 agências foram classificadas como inicial, 13 como básico, 6 como intermediário, 7 como aprimorado e nenhuma instituição foi classificada como avançada. Para fins deste trabalho, propõe-se o indicador como base na classificação \"aprimorado\"",
+     "indicador": "Índice de capacidade institucional e regulatória - I-CIR/CGU",
+     "percentual": false,
+     "alvo": 20.0,
+     "feito": null,
+     "menorMelhor": false,
+     "situacao": "sem-dado",
+     "motivo": "Restrição de Pessoal (falta de pessoal ou falta de capacitação)"
+    }
+   ]
+  },
+  "30000": {
+   "nome": "Ministério da Justiça e Segurança Pública",
+   "metas": [
+    {
+     "meta": "Percentual de resolução das reclamações dos consumidores dentro da plataforma consumidor.gov",
+     "indicador": "Percentual de resolutividade das demandas na plataforma consumidor.gov",
+     "percentual": true,
+     "alvo": 78.0,
+     "feito": 72.71,
+     "menorMelhor": false,
+     "situacao": "nao",
+     "motivo": "Não Há Restrições"
+    },
+    {
+     "meta": "O indicador consiste no número de Territorios atendidos por projetos de organizações da sociedade civil e unidades federadas com apoio financeiro e técnico da SENAD. A implementação dos programas de prevenção depende de parceiros locais, prioritariamente estados e municípios, mas também institutos e universidades federais e organizações da sociedade civil. A cada ciclo de programa implementado - decorrente de uma parceria firmada - o território alcançado será adicionado ao indicador",
+     "indicador": "Territórios Atendidos",
+     "percentual": false,
+     "alvo": 50.0,
+     "feito": 168.0,
+     "menorMelhor": false,
+     "situacao": "cumprida",
+     "motivo": "Não Há Restrições"
+    },
+    {
+     "meta": "Evolução dos recursos do Fundo Nacional Antidrogas - Funad, bem como a evolução das receitas recolhidas a outras contas, decorrentes da gestão de ativos promovida pela Senad",
+     "indicador": "Valor arrecadado a partir dos recursos recolhidos aos cofres públicos decorrentes de ações afetas à gestão de ativos",
+     "percentual": false,
+     "alvo": 200000000.0,
+     "feito": 364592383.25,
+     "menorMelhor": false,
+     "situacao": "cumprida",
+     "motivo": "Não Há Restrições"
+    },
+    {
+     "meta": "Indicador mede se o fluxo de decisões de Atos de Concentração do Cade está acompanhando o fluxo de demandas de decisões",
+     "indicador": "Índice de eficiência das decisões",
+     "percentual": false,
+     "alvo": 95.0,
+     "feito": 97.47,
+     "menorMelhor": false,
+     "situacao": "cumprida",
+     "motivo": "Não Há Restrições"
+    },
+    {
+     "meta": "O indicador detalha o número de publicações relacionadas a itens descritos na Agenda Regulatória da ANPD, que reúne o planejamento bianual de tratamento de temas da ANPD. A aferição será feita por meio das publicações divulgadas no sítio eletrônico da ANPD. Alguns dos temas tratados envolvem transferência internacional de dados pessoais, relatório de impacto de proteção de dados pessoais, compartilhamento de dados pelo Poder Público, hipóteses legais de tratamento de dados pessoais, anonimização e pseudonimização, entre outros",
+     "indicador": "Publicações dos Itens Previstos na Agenda Regulatória da ANPD",
+     "percentual": false,
+     "alvo": 2.0,
+     "feito": 4.0,
+     "menorMelhor": false,
+     "situacao": "cumprida",
+     "motivo": "Não Há Restrições"
+    },
+    {
+     "meta": "Percentual de cumprimento dos pedidos ativos do ano diligenciados",
+     "indicador": "Percentual de cumprimento dos pedidos ativos do ano diligenciados",
+     "percentual": true,
+     "alvo": 80.0,
+     "feito": 91.0,
+     "menorMelhor": false,
+     "situacao": "cumprida",
+     "motivo": "Não Há Restrições"
+    },
+    {
+     "meta": "Percentual de casos (solicitações de refúgio, naturalização e autorizações de residência laboral e de investimento) analisados pelo Departamento de Migrações - DEMIG",
+     "indicador": "Percentual de migrantes, refugiados e apátridas atendidos",
+     "percentual": true,
+     "alvo": 88.0,
+     "feito": 112.67,
+     "menorMelhor": false,
+     "situacao": "cumprida",
+     "motivo": "Restrição de Pessoal (falta de pessoal ou falta de capacitação)"
+    },
+    {
+     "meta": "Mensurar o percentual de obras completas analisadas e publicadas no Diário Oficial da União em relação ao número de processos completos inscritos no Ministério da Justiça e Segurança Pública",
+     "indicador": "Percentual de obras analisadas em relação ao número de processos completos inscritos",
+     "percentual": true,
+     "alvo": 100.0,
+     "feito": 100.0,
+     "menorMelhor": false,
+     "situacao": "cumprida",
+     "motivo": "-"
+    },
+    {
+     "meta": "Quantidade de polos de atendimento implantados nas comarcas estaduais",
+     "indicador": "Polos de atendimento das defensorias implantados",
+     "percentual": false,
+     "alvo": 20.0,
+     "feito": 3.0,
+     "menorMelhor": false,
+     "situacao": "nao",
+     "motivo": "Outras"
+    },
+    {
+     "meta": "Quantidade de unidades e estabelecimentos prisionais atendidos com projetos de extensão universitária",
+     "indicador": "Estabelecimentos prisionais atendidos",
+     "percentual": false,
+     "alvo": 6.0,
+     "feito": 2.0,
+     "menorMelhor": false,
+     "situacao": "nao",
+     "motivo": "Outras"
+    },
+    {
+     "meta": "Quantidade absoluta de pessoas atendidas em cada uma das políticas: trabalho, educação, atenção à pessoa egressa e enfrentamento ao superencarceramento",
+     "indicador": "Pessoas atendidas nas diferentes políticas penais: trabalho, educação, atenção à pessoa egressa do sistema prisional, alternativas penais e monitoração eletrônica",
+     "percentual": false,
+     "alvo": 626428.0,
+     "feito": 598373.0,
+     "menorMelhor": false,
+     "situacao": "quase",
+     "motivo": "Restrição de Pessoal (falta de pessoal ou falta de capacitação)"
+    },
+    {
+     "meta": "Mensurar a eficiência das investigações conduzidas por meio de inquéritos policiais. O indicador considera inquéritos solucionados os inquéritos onde há autoria identificada e onde não foi constatada a existência de crime. O índice de referência utilizado corresponde ao percentual apurado no ano de 2022",
+     "indicador": "Índice de Solução de Inquéritos",
+     "percentual": false,
+     "alvo": 83.0,
+     "feito": 84.72,
+     "menorMelhor": false,
+     "situacao": "cumprida",
+     "motivo": "Não Há Restrições"
+    },
+    {
+     "meta": "Redução da área desmatada em áreas de interesse da União na Amazônia Legal, à razão do redutor anual de 20, 35, 50 e 65% para o quadriênio 2024/2027 considerando o índice de desmatamento PRODES/INPE 2022",
+     "indicador": "Redução do desmatamento ilegal na Amazônia Legal Brasileira (ALB)",
+     "percentual": false,
+     "alvo": 9280.0,
+     "feito": 6288.0,
+     "menorMelhor": true,
+     "situacao": "cumprida",
+     "motivo": "Não Há Restrições"
+    },
+    {
+     "meta": "Mensurar a eficiência das investigações conduzidas por meio de inquéritos policiais, evidenciando a capacidade de identificar os responsáveis por tais delitos. O indicador considera o percentual de identificação de autoria de crime em relação ao total de inquéritos relatados que podem ter as seguintes classificações: [i] é crime e a autoria foi identificada; [ii] é crime e a autoria não foi identificada; [iii] não é crime. O índice de referência utilizado corresponde ao percentual apurado no ano de 2022",
+     "indicador": "Índice de Identificação de autoria de crimes cibernéticos",
+     "percentual": false,
+     "alvo": 51.0,
+     "feito": 68.45,
+     "menorMelhor": false,
+     "situacao": "cumprida",
+     "motivo": "Não Há Restrições"
+    },
+    {
+     "meta": "O aumento nos valores que foram efetivamente apreendidos, bloqueados e/ou sequestrados, além daqueles que têm potencial para serem bloqueados por ordem judicial. Essas medidas visam privar indivíduos e organizações criminosas de seus ativos ilícitos, impedindo que sejam utilizados para fins criminosos ou para beneficiar a organização. O aumento desses valores demonstra um fortalecimento das ações de combate à criminalidade e uma maior efetividade na descapitalização de grupos criminosos. A razão do aumento anual de 2,5%, 5%, 7% e 9% para o quadriênio 2024/2027",
+     "indicador": "Valores efetivamente apreendidos, bloqueados e/ou sequestrados, assim como aqueles a serem potencialmente bloqueados por expressa determinação judicial",
+     "percentual": false,
+     "alvo": 5918.12,
+     "feito": 5577.095,
+     "menorMelhor": false,
+     "situacao": "nao",
+     "motivo": "Outras"
+    },
+    {
+     "meta": "Redução de Mortes e Lesões no Trânsito (PNATRANS), criado pela Lei nº 13.614, de 11 de janeiro de 2018, estabelece a meta de reduzir no mínimo à metade o índice nacional de mortos no trânsito por grupo de veículos, no período de dez anos a partir do seu ano de vigência. Meta 2024:0,3945 / 2025: 0,3576 / 2026: 0,3241 / 2027: 0,2938",
+     "indicador": "Taxa de mortalidade em acidentes de trânsito nas rodovias federais",
+     "percentual": false,
+     "alvo": 0.39,
+     "feito": 0.487,
+     "menorMelhor": true,
+     "situacao": "nao",
+     "motivo": "Restrição de Pessoal (falta de pessoal ou falta de capacitação); Marco Legal inadequado ou entrave em legislação correlata"
+    },
+    {
+     "meta": "Contabilizar a média dos tempos de duração, em minutos, de interdições totais ou parciais em rodovias federais",
+     "indicador": "Tempo de interdições em rodovias federais",
+     "percentual": false,
+     "alvo": 58.48,
+     "feito": 24.45,
+     "menorMelhor": true,
+     "situacao": "cumprida",
+     "motivo": "Não Há Restrições"
+    },
+    {
+     "meta": "Medir a quantidade de interceptações em ações criminosas que ocorrem nas rodovias federais e áreas de interesse da União. O procedimento interno dita o registro dessas ocorrências criminais por meio de sistemas de informações e posterior adoção dos encaminhamentos legais necessários",
+     "indicador": "Flagrantes interceptados pela PRF",
+     "percentual": false,
+     "alvo": 66806.0,
+     "feito": 55330.0,
+     "menorMelhor": false,
+     "situacao": "nao",
+     "motivo": "Outras"
+    },
+    {
+     "meta": "Percentual de órgãos e entidades que participam das atividades promovidas pelas redes de articulação para o combate à corrupção e à lavagem de dinheiro, considerando o número total de órgãos e entidades que integram as redes",
+     "indicador": "Percentual de órgãos e entidades que participam das atividades promovidas pelas redes de articulação para o combate à corrupção e à lavagem de dinheiro",
+     "percentual": true,
+     "alvo": 70.0,
+     "feito": 75.0,
+     "menorMelhor": false,
+     "situacao": "cumprida",
+     "motivo": "Não Há Restrições"
+    },
+    {
+     "meta": "Quantidade de instituições integrantes do Sistema Único de Segurança Pública - SUSP, que aderiram aos sistemas nacionais de segurança pública",
+     "indicador": "Quantidade de instituições integrantes do Sistema Único de Segurança Pública - SUSP, que aderiram aos sistemas nacionais de segurança pública",
+     "percentual": false,
+     "alvo": 6685.0,
+     "feito": 8451.0,
+     "menorMelhor": false,
+     "situacao": "cumprida",
+     "motivo": "Não Há Restrições"
+    },
+    {
+     "meta": "Índice de percepção do risco de vitimização",
+     "indicador": "Índice de percepção do risco de vitimização",
+     "percentual": false,
+     "alvo": 32.0,
+     "feito": null,
+     "menorMelhor": true,
+     "situacao": "sem-dado",
+     "motivo": "Outras"
+    },
+    {
+     "meta": "Quantidade de registro de suicídios de profissionais de segurança pública",
+     "indicador": "Quantidade de registro de suicídios de profissionais de segurança pública",
+     "percentual": false,
+     "alvo": 119.0,
+     "feito": 138.0,
+     "menorMelhor": true,
+     "situacao": "nao",
+     "motivo": "Outras"
+    },
+    {
+     "meta": "Taxa de mortes Violentas Intencionais - Mvi",
+     "indicador": "Taxa de mortes Violentas Intencionais - MVI",
+     "percentual": false,
+     "alvo": 21.95,
+     "feito": 21.09,
+     "menorMelhor": true,
+     "situacao": "cumprida",
+     "motivo": "Não Há Restrições"
+    }
+   ]
+  },
+  "32000": {
+   "nome": "Ministério de Minas e Energia",
+   "metas": [
+    {
+     "meta": "Aumentar o número de unidades consumidoras da Subclasse Residencial Baixa Renda com acesso à Micro e Mini Geração Distribuída",
+     "indicador": "Número de unidades consumidoras da Subclasse Residencial Baixa Renda com acesso à Micro e Mini Geração Distribuída",
+     "percentual": false,
+     "alvo": 7385.0,
+     "feito": 41200.0,
+     "menorMelhor": false,
+     "situacao": "duvidosa",
+     "motivo": "Não Há Restrições"
+    },
+    {
+     "meta": "Elevar o número de unidades consumidoras atendidas pelo Programa em relação à demanda estimada de unidades a serem universalizadas",
+     "indicador": "Percentual de atendimento à demanda de universalização",
+     "percentual": true,
+     "alvo": 19.0,
+     "feito": 15.0,
+     "menorMelhor": false,
+     "situacao": "nao",
+     "motivo": "Não Há Restrições"
+    },
+    {
+     "meta": "Expandir a Capacidade instalada de geração de energia elétrica no sistema elétrico brasileiro",
+     "indicador": "Capacidade instalada de geração de energia elétrica no sistema elétrico brasileiro",
+     "percentual": false,
+     "alvo": 226227.0,
+     "feito": 208889.0,
+     "menorMelhor": false,
+     "situacao": "nao",
+     "motivo": "Não Há Restrições"
+    },
+    {
+     "meta": "Quantidade de linhas de transmissão em operação no Sistema Elétrico Brasileiro (SEB), em quilômetros, que estejam em operação até a data de referência informada",
+     "indicador": "Linhas de transmissão de energia elétrica instaladas no sistema elétrico brasileiro",
+     "percentual": false,
+     "alvo": 189591.0,
+     "feito": 189308.0,
+     "menorMelhor": false,
+     "situacao": "quase",
+     "motivo": "Problemas no processo de Licenciamento Ambiental"
+    },
+    {
+     "meta": "Elevar o número de unidades consumidoras que são elegíveis para receber o benefício da tarifa social de energia elétrica",
+     "indicador": "Público total atendido pela Tarifa Social de Energia Elétrica",
+     "percentual": false,
+     "alvo": 16478208.0,
+     "feito": 17392860.0,
+     "menorMelhor": false,
+     "situacao": "cumprida",
+     "motivo": "Não Há Restrições"
+    },
+    {
+     "meta": "Reduzir nível de emergência de barragens de mineração",
+     "indicador": "Taxa de redução de nível de emergência de barragens de mineração",
+     "percentual": false,
+     "alvo": 10.0,
+     "feito": -14.3,
+     "menorMelhor": false,
+     "situacao": "nao",
+     "motivo": "Outras"
+    },
+    {
+     "meta": "Estimular a adoção de práticas sustentáveis no setor mineral brasileiro",
+     "indicador": "Número de empresas do setor com ?selo ESG",
+     "percentual": false,
+     "alvo": 0.0,
+     "feito": 0.0,
+     "menorMelhor": false,
+     "situacao": "cumprida",
+     "motivo": "Não Há Restrições"
+    },
+    {
+     "meta": "Melhorar o Índice de Atratividade de Investimento",
+     "indicador": "Índice de atratividade de Investimento",
+     "percentual": false,
+     "alvo": 0.8,
+     "feito": 1.92,
+     "menorMelhor": false,
+     "situacao": "cumprida",
+     "motivo": "Não Há Restrições"
+    },
+    {
+     "meta": "Ampliar o percentual das reservas de minerais para a transição energética",
+     "indicador": "Percentual das reservas de minerais para a transição energética",
+     "percentual": true,
+     "alvo": 1.25,
+     "feito": null,
+     "menorMelhor": false,
+     "situacao": "sem-dado",
+     "motivo": "Não Há Restrições"
+    },
+    {
+     "meta": "Elevar a produção nacional de potássio e fosfato",
+     "indicador": "% de produção de potássio e fosfato",
+     "percentual": false,
+     "alvo": 14.75,
+     "feito": null,
+     "menorMelhor": false,
+     "situacao": "sem-dado",
+     "motivo": "Não Há Restrições"
+    },
+    {
+     "meta": "Número de municípios mineradores com melhoria de indicadores sociais",
+     "indicador": "Número de municípios mineradores com melhoria de indicadores sociais",
+     "percentual": false,
+     "alvo": 1.0,
+     "feito": null,
+     "menorMelhor": false,
+     "situacao": "sem-dado",
+     "motivo": "Insuficiência Orçamentária (falta de recursos orçamentários); Restrição de Pessoal (falta de pessoal ou falta de capacitação)"
+    },
+    {
+     "meta": "Reduzir a Dependência Externa de Derivados de Petróleo",
+     "indicador": "Dependência Externa de Derivados de Petróleo",
+     "percentual": false,
+     "alvo": 19.5,
+     "feito": 16.1,
+     "menorMelhor": true,
+     "situacao": "cumprida",
+     "motivo": "Não Há Restrições"
+    },
+    {
+     "meta": "Percentual de aumento da produção de gás Natural",
+     "indicador": "Percentual de aumento da produção de gás Natural",
+     "percentual": true,
+     "alvo": 43.2,
+     "feito": 32.6,
+     "menorMelhor": false,
+     "situacao": "nao",
+     "motivo": "Não Há Restrições"
+    },
+    {
+     "meta": "Aumentar a produção de petróleo e gás natural",
+     "indicador": "Percentual de aumento da Produção de Petróleo e Gás Natural",
+     "percentual": true,
+     "alvo": 1.8,
+     "feito": -3.89,
+     "menorMelhor": false,
+     "situacao": "nao",
+     "motivo": "Outras"
+    },
+    {
+     "meta": "Emitir CBIOS em volume suficiente para o cumprimento da meta do RenovaBio fixada pelo CNPE",
+     "indicador": "Número em milhões de CBIOS emitidos no país no ano",
+     "percentual": false,
+     "alvo": 42.31,
+     "feito": 42.44,
+     "menorMelhor": false,
+     "situacao": "cumprida",
+     "motivo": "Não Há Restrições"
+    },
+    {
+     "meta": "% de produção de minerais para a transição energética",
+     "indicador": "Taxa de crescimento da produção de minerais para a transição energética",
+     "percentual": false,
+     "alvo": 2.0,
+     "feito": null,
+     "menorMelhor": false,
+     "situacao": "sem-dado",
+     "motivo": "Não Há Restrições"
+    },
+    {
+     "meta": "Ampliar a eficiência energética no uso final de energia",
+     "indicador": "ODEX BRASIL",
+     "percentual": false,
+     "alvo": 90.0,
+     "feito": 88.2,
+     "menorMelhor": false,
+     "situacao": "quase",
+     "motivo": "Não Há Restrições"
+    },
+    {
+     "meta": "Aumentar a participação da fonte de energia limpa (renovável mais nuclear) na matriz energética brasileira",
+     "indicador": "Oferta de Energia Limpa",
+     "percentual": false,
+     "alvo": 47.7,
+     "feito": 50.3,
+     "menorMelhor": false,
+     "situacao": "cumprida",
+     "motivo": "Não Há Restrições"
+    },
+    {
+     "meta": "Alcançar a meta de sucesso nos leilões de transmissão",
+     "indicador": "Índice de Sucesso nos Leilões de Transmissão",
+     "percentual": false,
+     "alvo": 80.0,
+     "feito": 100.0,
+     "menorMelhor": false,
+     "situacao": "cumprida",
+     "motivo": "Não Há Restrições"
+    },
+    {
+     "meta": "Reduzir o percentual da Geração à diesel nos sistemas isolados",
+     "indicador": "Percentual da Geração à diesel nos sistemas isolados",
+     "percentual": true,
+     "alvo": 75.0,
+     "feito": 67.0,
+     "menorMelhor": true,
+     "situacao": "cumprida",
+     "motivo": "Não Há Restrições"
+    },
+    {
+     "meta": "Contratar demanda projetada no Sistema Interligado Nacional",
+     "indicador": "Contratação da demanda projetada no Sistema Interligado Nacional, com base nos critérios de suprimento",
+     "percentual": false,
+     "alvo": 80.0,
+     "feito": 100.0,
+     "menorMelhor": false,
+     "situacao": "cumprida",
+     "motivo": "Não Há Restrições"
+    },
+    {
+     "meta": "Reduzir o número de sistemas isolados",
+     "indicador": "Número de sistemas interligados",
+     "percentual": false,
+     "alvo": 4.0,
+     "feito": 1.0,
+     "menorMelhor": false,
+     "situacao": "nao",
+     "motivo": "Outras"
+    }
+   ]
+  },
+  "33000": {
+   "nome": "Ministério da Previdência Social",
+   "metas": [
+    {
+     "meta": "Elevar o Montante de Ativos do Regime de Previdência Complementar",
+     "indicador": "Montante de Ativos do Regime de Previdência Complementar",
+     "percentual": false,
+     "alvo": 2.79,
+     "feito": 2.91,
+     "menorMelhor": false,
+     "situacao": "cumprida",
+     "motivo": "Não Há Restrições"
+    },
+    {
+     "meta": "Ampliar o Percentual da População Ocupada em Idade Ativa Inserida em Algum Regime de Previdência Social",
+     "indicador": "Proporção de Trabalhadores em Idade Ativa que Participam de Algum Regime de Previdência Social",
+     "percentual": true,
+     "alvo": 70.3,
+     "feito": null,
+     "menorMelhor": false,
+     "situacao": "sem-dado",
+     "motivo": "-"
+    },
+    {
+     "meta": "Reduzir Tempo Médio de Tramitação Recursal",
+     "indicador": "Tempo Médio de Tramitação de Recurso no Conselho de Recursos da Previdência Social",
+     "percentual": false,
+     "alvo": 240.0,
+     "feito": 290.0,
+     "menorMelhor": true,
+     "situacao": "nao",
+     "motivo": "Outras"
+    },
+    {
+     "meta": "Ampliar o Percentual de RPPS com Classificação “A” e “B” no Índice de Situação Previdenciária",
+     "indicador": "Percentual de RPPS com Classificação ?A? e ?B? no Índice de Situação Previdenciária",
+     "percentual": true,
+     "alvo": 26.8,
+     "feito": 39.0,
+     "menorMelhor": false,
+     "situacao": "cumprida",
+     "motivo": "Não Há Restrições"
+    },
+    {
+     "meta": "Reduzir o Tempo Médio de Decisão dos Requerimentos de Benefícios Previdenciários",
+     "indicador": "Tempo Médio de Decisão dos Requerimentos de Benefícios Previdenciários",
+     "percentual": false,
+     "alvo": 45.0,
+     "feito": 57.0,
+     "menorMelhor": true,
+     "situacao": "nao",
+     "motivo": "Insuficiência Orçamentária (falta de recursos orçamentários); Restrição de Pessoal (falta de pessoal ou falta de capacitação); Estrutura Organizacional inadequada (Sistema, espaço físico); Outras"
+    }
+   ]
+  },
+  "35000": {
+   "nome": "Ministério das Relações Exteriores",
+   "metas": [
+    {
+     "meta": "Reuniões bilaterais, visitas recebidas e realizadas, videoconferências e telefonemas de autoridades brasileiras nos níveis de presidente, vice- presidente, ministro(a) das Relações Exteriores ou secretário(a)-geral das Relações Exteriores com suas contrapartes estrangeiras",
+     "indicador": "Contatos de alto nível ocorridos",
+     "percentual": false,
+     "alvo": 120.0,
+     "feito": 650.0,
+     "menorMelhor": false,
+     "situacao": "duvidosa",
+     "motivo": "-"
+    },
+    {
+     "meta": "Número de participações em reuniões de foros de integração regional",
+     "indicador": "Número de participações em reuniões de foros de integração regional",
+     "percentual": false,
+     "alvo": 8.0,
+     "feito": 69.0,
+     "menorMelhor": false,
+     "situacao": "duvidosa",
+     "motivo": "-"
+    },
+    {
+     "meta": "Apresentação ou co-patrocínio de resoluções, declarações, projetos de decisão e outros instrumentos em foros multilaterais, em prol da reforma da governança global e da promoção da paz",
+     "indicador": "Apresentação ou copatrocínio de resoluções, declarações, projetos de decisão e outros instrumentos em foros multilaterais, em prol da reforma da governança global e da promoção da paz",
+     "percentual": false,
+     "alvo": 3.0,
+     "feito": 25.0,
+     "menorMelhor": false,
+     "situacao": "duvidosa",
+     "motivo": "-"
+    },
+    {
+     "meta": "Número de acordos internacionais firmados em matéria econômica, incluindo Acordos de Livre Comércio, Acordos Preferenciais de Comércio, Acordos para Evitar Dupla Tributação, Acordos de Reconhecimento Mútuo, Acordos sobre Serviços Aéreos e Acordos para Cooperação e Facilitação de Investimentos",
+     "indicador": "Número de acordos internacionais firmados em matéria econômica",
+     "percentual": false,
+     "alvo": 4.0,
+     "feito": 6.0,
+     "menorMelhor": false,
+     "situacao": "cumprida",
+     "motivo": "-"
+    },
+    {
+     "meta": "Número de eventos com temática de energia, mudança do clima, meio ambiente e desenvolvimento sustentável com participação do Brasil",
+     "indicador": "Número de eventos com temática de energia, mudança do clima, meio ambiente e desenvolvimento sustentável com participação do Brasil",
+     "percentual": false,
+     "alvo": 20.0,
+     "feito": 168.0,
+     "menorMelhor": false,
+     "situacao": "duvidosa",
+     "motivo": "-"
+    },
+    {
+     "meta": "Acordos assinados (bilaterais ou regionais) e apresentação ou copatrocínio de planos de ação, resoluções, declarações, projetos de decisão e outros instrumentos em foros multilaterais, em prol dos Direitos Humanos, do desenvolvimento social e do combate à fome",
+     "indicador": "Acordos bilaterais ou regionais assinados e apresentação ou copatrocínio de planos de ação, resoluções, declarações, projetos de decisão e outros instrumentos",
+     "percentual": false,
+     "alvo": 3.0,
+     "feito": 25.0,
+     "menorMelhor": false,
+     "situacao": "duvidosa",
+     "motivo": "-"
+    },
+    {
+     "meta": "Número de eventos de promoção comercial, cultural e ciência, tecnologia e inovação no Brasil e no exterior",
+     "indicador": "Número de eventos de promoção comercial, cultural e de ciência, tecnologia e inovação no Brasil e no exterior",
+     "percentual": false,
+     "alvo": 725.0,
+     "feito": 434.0,
+     "menorMelhor": false,
+     "situacao": "nao",
+     "motivo": "Insuficiência Orçamentária (falta de recursos orçamentários)"
+    },
+    {
+     "meta": "Número de iniciativas de cooperação técnica e humanitária prestadas e recebidas",
+     "indicador": "Quantidade de iniciativas de cooperação internacional para o desenvolvimento (técnica e humanitária), prestada e recebida pelo Brasil, sob coordenação da Agência Brasileira de Cooperação (ABC)",
+     "percentual": false,
+     "alvo": 452.0,
+     "feito": 877.0,
+     "menorMelhor": false,
+     "situacao": "cumprida",
+     "motivo": "-"
+    },
+    {
+     "meta": "Número total de serviços consulares processados pelo SCI",
+     "indicador": "Número total de serviços consulares processados pelo Sistema Consular Integrado - SCI",
+     "percentual": false,
+     "alvo": 954800.0,
+     "feito": 714048.0,
+     "menorMelhor": false,
+     "situacao": "nao",
+     "motivo": "Outras"
+    },
+    {
+     "meta": "Publicar um documento de diretrizes em 2024",
+     "indicador": "Documento de Diretrizes para Transversalização publicado",
+     "percentual": false,
+     "alvo": 1.0,
+     "feito": 1.0,
+     "menorMelhor": false,
+     "situacao": "cumprida",
+     "motivo": "-"
+    },
+    {
+     "meta": "Número de acordos assinados (bilaterais ou regionais), apresentação ou co-patrocínio de planos de ação, resoluções, declarações, projetos de decisão e outros instrumentos em foros multilaterais e projetos",
+     "indicador": "Acordos assinados (bilaterais ou regionais), apresentação ou co-patrocínio de planos de ação, resoluções, declarações, projetos de decisão e outros instrumentos em foros multilaterais e projetos",
+     "percentual": false,
+     "alvo": 1.0,
+     "feito": 1.0,
+     "menorMelhor": false,
+     "situacao": "cumprida",
+     "motivo": "-"
+    }
+   ]
+  },
+  "36000": {
+   "nome": "Ministério da Saúde",
+   "metas": [
+    {
+     "meta": "Ampliar o número de usuários atendidos pelo Programa Farmácia Popular do Brasil ao ano",
+     "indicador": "Número de usuários atendidos pelo Programa Farmácia Popular do Brasil",
+     "percentual": false,
+     "alvo": 22000000.0,
+     "feito": 24761107.0,
+     "menorMelhor": false,
+     "situacao": "cumprida",
+     "motivo": "Não Há Restrições"
+    },
+    {
+     "meta": "Manter a aquisição e distribuição de fármacos e insumos estratégicos no âmbito dos componentes básico, estratégico e especializado da Assistência Farmacêutica do SUS sob responsabilidade do Ministério da Saúde",
+     "indicador": "Número de fármacos e insumos estratégicos adquiridos no âmbito dos componentes básico, estratégico e especializado da Assistência Farmacêutica do SUS sob responsabilidade do Ministério da Saúde",
+     "percentual": false,
+     "alvo": 207.0,
+     "feito": 191.0,
+     "menorMelhor": false,
+     "situacao": "nao",
+     "motivo": "Outras"
+    },
+    {
+     "meta": "Ampliar o número de serviços de cuidado farmacêutico realizados nos estabelecimentos de saúde ofertados aos usuários do SUS",
+     "indicador": "Número de serviços de cuidado farmacêutico realizados nos estabelecimentos de saúde ofertados aos usuários do SUS",
+     "percentual": false,
+     "alvo": 9750000.0,
+     "feito": 10817645.0,
+     "menorMelhor": false,
+     "situacao": "cumprida",
+     "motivo": "Não Há Restrições"
+    },
+    {
+     "meta": "Ampliar o número de estados, DF e municípios habilitados no Programa de Qualificação Nacional da Assistência Farmacêutica no SUS",
+     "indicador": "Número de estados, DF e municípios habilitados nos eixos do Programa de Qualificação Nacional da Assistência Farmacêutica no SUS",
+     "percentual": false,
+     "alvo": 4293.0,
+     "feito": 4369.0,
+     "menorMelhor": false,
+     "situacao": "cumprida",
+     "motivo": "Não Há Restrições"
+    },
+    {
+     "meta": "Alcançar o Percentual de cumprimento dos requisitos da OMS relacionados à Anvisa para medicamentos e vacinas",
+     "indicador": "Percentual de cumprimento dos requisitos relacionados à Anvisa para reconhecimento do Brasil como autoridade referência para a Organização Mundial da Saúde",
+     "percentual": true,
+     "alvo": 92.0,
+     "feito": 91.3,
+     "menorMelhor": false,
+     "situacao": "quase",
+     "motivo": "Restrição de Pessoal (falta de pessoal ou falta de capacitação)"
+    },
+    {
+     "meta": "Ampliar os procedimentos especializados realizados (cirurgia, radioterapia e quimioterapia) para o tratamento do câncer",
+     "indicador": "Número de procedimentos especializados realizados (cirurgia, radioterapia e quimioterapia) para o tratamento do câncer",
+     "percentual": false,
+     "alvo": 4559703.0,
+     "feito": 4698753.0,
+     "menorMelhor": false,
+     "situacao": "cumprida",
+     "motivo": "Não Há Restrições"
+    },
+    {
+     "meta": "Ampliar o Índice de redução das filas de espera por procedimentos eletivos de Atenção Especializada à Saúde",
+     "indicador": "Índice de redução das filas de espera por procedimentos eletivos de Atenção Especializada à Saúde",
+     "percentual": false,
+     "alvo": 0.6,
+     "feito": 91.47,
+     "menorMelhor": false,
+     "situacao": "duvidosa",
+     "motivo": "Não Há Restrições"
+    },
+    {
+     "meta": "Alcançar regiões de saúde com oferta de serviços de reabilitação financiadas pelo Ministério da Saúde",
+     "indicador": "Percentual de regiões de saúde com oferta de serviços de reabilitação financiados pelo Ministério da Saúde",
+     "percentual": true,
+     "alvo": 44.0,
+     "feito": 42.7,
+     "menorMelhor": false,
+     "situacao": "quase",
+     "motivo": "Restrição de Pessoal (falta de pessoal ou falta de capacitação); Estrutura Organizacional inadequada (Sistema, espaço físico); Falhas de implementação; Outras"
+    },
+    {
+     "meta": "Ampliar a oferta de serviços de saúde mental financiados pelo Ministério da Saúde, no âmbito da Rede de Centros de Atenção Psicossocial",
+     "indicador": "Número de serviços de saúde mental financiados pelo MS",
+     "percentual": false,
+     "alvo": 6388.0,
+     "feito": 6173.0,
+     "menorMelhor": false,
+     "situacao": "quase",
+     "motivo": "Outras"
+    },
+    {
+     "meta": "Ampliar o percentual de pacientes com tratamento com hemofilia grave ou moderadamente grave, com idade até 12 anos, em programa de profilaxia regular ou imunotolerância",
+     "indicador": "Percentual de pacientes com hemofilia grave ou moderadamente grave, com idade até 12 anos, em programa de profilaxia regular ou imunotolerância",
+     "percentual": true,
+     "alvo": 70.0,
+     "feito": 85.0,
+     "menorMelhor": false,
+     "situacao": "cumprida",
+     "motivo": "Estrutura Organizacional inadequada (Sistema, espaço físico)"
+    },
+    {
+     "meta": "Aumentar a cobertura populacional estimada da Atenção Primária à Saúde (APS) para 91,02% até 2027",
+     "indicador": "Cobertura populacional estimada da Atenção Primária à Saúde",
+     "percentual": false,
+     "alvo": 70.0,
+     "feito": 72.0,
+     "menorMelhor": false,
+     "situacao": "cumprida",
+     "motivo": "Não Há Restrições"
+    },
+    {
+     "meta": "Aumentar a cobertura populacional estimada de atenção integral à saúde das populações em situação de rua e privadas de liberdade chegando a 90% em 2027",
+     "indicador": "Cobertura populacional estimada de atenção integral à saúde das populações em situação de rua e privadas de liberdade",
+     "percentual": false,
+     "alvo": 53.09,
+     "feito": 57.05,
+     "menorMelhor": false,
+     "situacao": "cumprida",
+     "motivo": "Não Há Restrições"
+    },
+    {
+     "meta": "Aumentar a oferta de serviços de saúde bucal para melhorar as condições de saúde da população brasileira",
+     "indicador": "Cobertura populacional estimada de saúde bucal",
+     "percentual": false,
+     "alvo": 60.0,
+     "feito": 45.0,
+     "menorMelhor": false,
+     "situacao": "nao",
+     "motivo": "Outras"
+    },
+    {
+     "meta": "Ampliar a estruturação de 27.772 Unidades Básicas de Saúde (UBS) com investimento em obras, equipamentos e materiais permanentes",
+     "indicador": "Número de Unidades Básicas de Saúde (UBS) estruturadas com investimento em obras, equipamentos e materiais permanentes",
+     "percentual": false,
+     "alvo": 7616.0,
+     "feito": 29893.0,
+     "menorMelhor": false,
+     "situacao": "cumprida",
+     "motivo": "Não Há Restrições"
+    },
+    {
+     "meta": "Ampliar o percentual de pesquisas prioritárias fomentadas",
+     "indicador": "Percentual de pesquisas prioritárias fomentadas",
+     "percentual": true,
+     "alvo": 88.0,
+     "feito": 64.0,
+     "menorMelhor": false,
+     "situacao": "nao",
+     "motivo": "Outras"
+    },
+    {
+     "meta": "Ampliar o número de estudos secundários ofertados para apoiar à tomada de decisão no SUS",
+     "indicador": "Número de estudos secundários ofertados para apoiar à tomada de decisão no SUS",
+     "percentual": false,
+     "alvo": 40.0,
+     "feito": 17.0,
+     "menorMelhor": false,
+     "situacao": "nao",
+     "motivo": "Restrição de Pessoal (falta de pessoal ou falta de capacitação)"
+    },
+    {
+     "meta": "Ampliar o número de entes federativos com Núcleo de Economia da Saúde implantado por região",
+     "indicador": "Número de entes federativos com Núcleo de Economia da Saúde implantado por região",
+     "percentual": false,
+     "alvo": 2.0,
+     "feito": 5.0,
+     "menorMelhor": false,
+     "situacao": "cumprida",
+     "motivo": "Não Há Restrições"
+    },
+    {
+     "meta": "Ampliar o número de projetos e instrumentos voltados para o desenvolvimento, inovação e produção local formalizados",
+     "indicador": "Número de projetos e instrumentos voltados para o desenvolvimento, inovação e produção local formalizados",
+     "percentual": false,
+     "alvo": 21.0,
+     "feito": 16.0,
+     "menorMelhor": false,
+     "situacao": "nao",
+     "motivo": "Outras"
+    },
+    {
+     "meta": "Manter o número de projetos de pesquisa em saúde e ambiente em desenvolvimento",
+     "indicador": "Número de projetos de pesquisa em saúde e ambiente em desenvolvimento",
+     "percentual": false,
+     "alvo": 2200.0,
+     "feito": 1813.0,
+     "menorMelhor": false,
+     "situacao": "nao",
+     "motivo": "Outras"
+    },
+    {
+     "meta": "Ampliar o número de serviços digitais disponibilizados para o SUS",
+     "indicador": "Número de serviços digitais disponibilizados para o SUS",
+     "percentual": false,
+     "alvo": 40.0,
+     "feito": 61.0,
+     "menorMelhor": false,
+     "situacao": "cumprida",
+     "motivo": "Não Há Restrições"
+    },
+    {
+     "meta": "Ampliar o número de atendimentos de telessaúde realizados",
+     "indicador": "Número de atendimentos de telessaúde realizados",
+     "percentual": false,
+     "alvo": 1900000.0,
+     "feito": 2526196.0,
+     "menorMelhor": false,
+     "situacao": "cumprida",
+     "motivo": "Não Há Restrições"
+    },
+    {
+     "meta": "Ampliar o número de trabalhadores, gestores, estudantes e usuários qualificados",
+     "indicador": "Número de trabalhadores, gestores, estudantes e usuários qualificados",
+     "percentual": false,
+     "alvo": 64000.0,
+     "feito": 509364.0,
+     "menorMelhor": false,
+     "situacao": "duvidosa",
+     "motivo": "Não Há Restrições"
+    },
+    {
+     "meta": "Ampliar o percentual de desenvolvimento das ações de fortalecimento da gestão do trabalho em cada Unidade da Federação",
+     "indicador": "Percentual de ações desenvolvidas por UF",
+     "percentual": true,
+     "alvo": 8.64,
+     "feito": 8.96,
+     "menorMelhor": false,
+     "situacao": "cumprida",
+     "motivo": "Não Há Restrições"
+    },
+    {
+     "meta": "Ampliar o número de estratégias e dispositivos implantados",
+     "indicador": "Número de estratégias e dispositivos implantados",
+     "percentual": false,
+     "alvo": 28.0,
+     "feito": 56.0,
+     "menorMelhor": false,
+     "situacao": "cumprida",
+     "motivo": "Não Há Restrições"
+    },
+    {
+     "meta": "Aumentar o percentual de manifestações respondidas ao cidadão em até 30 dias do recebimento",
+     "indicador": "Percentual de manifestações respondidas ao cidadão em até 30 dias do recebimento",
+     "percentual": true,
+     "alvo": 60.0,
+     "feito": 44.13,
+     "menorMelhor": false,
+     "situacao": "nao",
+     "motivo": "Outras"
+    },
+    {
+     "meta": "Aumentar o número de entes federados com Relatório de Gestão encaminhado para apreciação no Conselho de Saúde",
+     "indicador": "Número de entes federados com Relatório de Gestão encaminhado para apreciação no Conselho de Saúde",
+     "percentual": false,
+     "alvo": 4476.0,
+     "feito": 4781.0,
+     "menorMelhor": false,
+     "situacao": "cumprida",
+     "motivo": "Não Há Restrições"
+    },
+    {
+     "meta": "Aumentar o número de alunos concluintes nas ações formativas para redução das desigualdades regionais e sociais em saúde",
+     "indicador": "Número de alunos concluintes nas ações formativas para redução das desigualdades regionais e sociais em saúde",
+     "percentual": false,
+     "alvo": 11630.0,
+     "feito": 25510.0,
+     "menorMelhor": false,
+     "situacao": "cumprida",
+     "motivo": "Não Há Restrições"
+    },
+    {
+     "meta": "Reduzir a mortalidade infantil indígena por causas evitáveis",
+     "indicador": "Taxa de mortalidade infantil por causas evitáveis",
+     "percentual": false,
+     "alvo": 17.58,
+     "feito": 16.62,
+     "menorMelhor": true,
+     "situacao": "cumprida",
+     "motivo": "Não Há Restrições"
+    },
+    {
+     "meta": "Implementar o acesso à água potável em aldeias indígenas por meio de obras de implantação ou reforma de Sistemas de Abastecimento de Água (SAA) ou Soluções Alternativas Coletivas de Abastecimento de Água (SAC). Além de elaboração de projetos básico e executivos, como também a realização de análise e coletas da água para consumo humano, para aferir a sua potabilidade",
+     "indicador": "Número de aldeias beneficiadas com obras de infraestrutura de abastecimento de água potável",
+     "percentual": false,
+     "alvo": 60.0,
+     "feito": 225.0,
+     "menorMelhor": false,
+     "situacao": "cumprida",
+     "motivo": "Não Há Restrições"
+    },
+    {
+     "meta": "Reduzir o número de casos autóctones de malária na região amazônica",
+     "indicador": "Número absoluto de casos autóctones de malária na região amazônica",
+     "percentual": false,
+     "alvo": 93600.0,
+     "feito": 138138.0,
+     "menorMelhor": true,
+     "situacao": "nao",
+     "motivo": "Restrição de Pessoal (falta de pessoal ou falta de capacitação); Estrutura Organizacional inadequada (Sistema, espaço físico); Carência de espaço na agenda decisória (falta de prioridade); Problemas no processo de Licenciamento Ambiental"
+    },
+    {
+     "meta": "Alcançar, pelo menos, 75% de municípios utilizando as declarações eletrônicas de nascido vivo ou de óbito até 2027",
+     "indicador": "Percentual de munícipios utilizando as declarações eletrônicas de nascido vivo ou de óbito",
+     "percentual": true,
+     "alvo": 5.0,
+     "feito": 0.0,
+     "menorMelhor": false,
+     "situacao": "nao",
+     "motivo": "Estrutura Organizacional inadequada (Sistema, espaço físico)"
+    },
+    {
+     "meta": "Ampliar o número de exames/ano realizados pela RNLSP",
+     "indicador": "Número de exames realizados pela RNLSP",
+     "percentual": false,
+     "alvo": 11122837.0,
+     "feito": 11037838.0,
+     "menorMelhor": false,
+     "situacao": "quase",
+     "motivo": "Restrição de Pessoal (falta de pessoal ou falta de capacitação); Estrutura Organizacional inadequada (Sistema, espaço físico); Falhas de implementação; Marco Legal inadequado ou entrave em legislação correlata; Problemas no processo de Licenciamento Ambiental; Outras"
+    },
+    {
+     "meta": "Reduzir a Taxa de incidência média de arboviroses",
+     "indicador": "Taxa de incidência média de arboviroses nos últimos 5 anos",
+     "percentual": false,
+     "alvo": 606.8,
+     "feito": 1186.03,
+     "menorMelhor": true,
+     "situacao": "nao",
+     "motivo": "Outras"
+    },
+    {
+     "meta": "Aumentar o índice composto de redução da carga de HIV/aids, TB, HCV, HBV e sífilis congênita",
+     "indicador": "Indice composto de HIV/aids, TB, HCV, HBV e sífilis congênita",
+     "percentual": false,
+     "alvo": 1.0,
+     "feito": 5.0,
+     "menorMelhor": false,
+     "situacao": "duvidosa",
+     "motivo": "Não Há Restrições"
+    },
+    {
+     "meta": "Ampliar o percentual de municípios com cobertura adequada (95%) das vacinas: penta(DTP/HepB/Hib) - PENTA; polio injetável - VIP; e pneumo 10 - VPC10, sarampo, caxumba, rubéola - SCR, em crianças de até 1 ano de idade",
+     "indicador": "Percentual de municípios com cobertura adequada (95%) das vacinas: penta(DTP/HepB/Hib) - PENTA, polio injetável - VIP, e pneumo 10 - VPC10, sarampo, caxumba, rubéola - SCR, em crianças de até 1 ano d",
+     "percentual": true,
+     "alvo": 35.0,
+     "feito": 44.42,
+     "menorMelhor": false,
+     "situacao": "cumprida",
+     "motivo": "Não Há Restrições"
+    },
+    {
+     "meta": "Distribuir imunobiológicos aos estados de acordo com a demanda estimada",
+     "indicador": "Percentual de imunobiológicos distribuídos aos estados de acordo com a demanda estimada",
+     "percentual": true,
+     "alvo": 100.0,
+     "feito": 83.0,
+     "menorMelhor": false,
+     "situacao": "nao",
+     "motivo": "Restrição de Pessoal (falta de pessoal ou falta de capacitação); Estrutura Organizacional inadequada (Sistema, espaço físico); Carência de espaço na agenda decisória (falta de prioridade); Falhas de implementação; Marco Legal inadequado ou entrave em legislação correlata; Problemas no processo de Licenciamento Ambiental; Falhas de Articulação institucional; Outras"
+    },
+    {
+     "meta": "Alcançar a implantação da Vigilância em Saúde de Populações Expostas a Agrotóxicos (VSPEA) em todos os municípios prioritários",
+     "indicador": "Percentual de municípios prioritários com Vigilância em Saúde de Populações Expostas a Agrotóxicos (VSPEA) implantada",
+     "percentual": true,
+     "alvo": 40.0,
+     "feito": 36.0,
+     "menorMelhor": false,
+     "situacao": "nao",
+     "motivo": "Não Há Restrições"
+    },
+    {
+     "meta": "Identificar, nas regiões de saúde, a presença de serviços de CIEVS, RENAVEH, VIGIDESASTRES e profissionais capacitados no EPISUS Fundamental",
+     "indicador": "Percentual de regiões de saúde com a presença de serviços de CIEVS, RENAVEH, VIGIDESASTRES e profissionais capacitados no EPISUS Fundamental",
+     "percentual": true,
+     "alvo": 50.0,
+     "feito": 82.0,
+     "menorMelhor": false,
+     "situacao": "cumprida",
+     "motivo": "Não Há Restrições"
+    },
+    {
+     "meta": "Realizar estudos sobre determinantes ambientais da saúde: mudanças do clima, poluição e biodiversidade",
+     "indicador": "Percentual de execução das ações de produção de conhecimento planejadas",
+     "percentual": true,
+     "alvo": 20.0,
+     "feito": 0.0,
+     "menorMelhor": false,
+     "situacao": "nao",
+     "motivo": "Carência de espaço na agenda decisória (falta de prioridade); Falhas de implementação; Falhas de Articulação institucional"
+    }
+   ]
+  },
+  "37000": {
+   "nome": "Controladoria-Geral da União",
+   "metas": [
+    {
+     "meta": "Quantidade de benefícios de grande relevância",
+     "indicador": "Quantidade de benefícios de grande relevância, alcançados pela administração pública pela implementação de orientação e/ou recomendações da CGU",
+     "percentual": false,
+     "alvo": 75.0,
+     "feito": 195.0,
+     "menorMelhor": false,
+     "situacao": "cumprida",
+     "motivo": "Não Há Restrições"
+    },
+    {
+     "meta": "Efetividade do juízo de admissibilidade correicional",
+     "indicador": "Efetividade do juízo de admissibilidade correcional",
+     "percentual": false,
+     "alvo": 70.0,
+     "feito": 70.0,
+     "menorMelhor": false,
+     "situacao": "cumprida",
+     "motivo": "Não Há Restrições"
+    },
+    {
+     "meta": "Avaliação de politicas públicas priorizadas pela CGU",
+     "indicador": "Avaliação de políticas públicas priorizadas a partir de manifestações de ouvidoria",
+     "percentual": false,
+     "alvo": 50.0,
+     "feito": 100.0,
+     "menorMelhor": false,
+     "situacao": "cumprida",
+     "motivo": "Não Há Restrições"
+    },
+    {
+     "meta": "Pedidos de acesso à informação com cumprimento do prazo",
+     "indicador": "Percentual de pedidos de acesso à informação com cumprimento do prazo legal de resposta",
+     "percentual": true,
+     "alvo": 97.0,
+     "feito": 97.54,
+     "menorMelhor": false,
+     "situacao": "cumprida",
+     "motivo": "Não Há Restrições"
+    },
+    {
+     "meta": "Índice de fomento à integridade privada",
+     "indicador": "Índice de fomento à integridade privada",
+     "percentual": false,
+     "alvo": 100.0,
+     "feito": 77.0,
+     "menorMelhor": false,
+     "situacao": "nao",
+     "motivo": "Outras"
+    },
+    {
+     "meta": "Índice de implementação do modelo de maturidade em integridade",
+     "indicador": "Índice de implementação do Modelo de Maturidade em Integridade Pública no Poder Executivo federal",
+     "percentual": false,
+     "alvo": 15.0,
+     "feito": 0.0,
+     "menorMelhor": false,
+     "situacao": "nao",
+     "motivo": "Restrição de Pessoal (falta de pessoal ou falta de capacitação)"
+    }
+   ]
+  },
+  "39000": {
+   "nome": "Ministério dos Transportes",
+   "metas": [
+    {
+     "meta": "Ampliar o total da malha federal com a classificação de ICS como bom ou ótimo",
+     "indicador": "Índice de Condição da Superfície",
+     "percentual": false,
+     "alvo": 53.0,
+     "feito": 47.0,
+     "menorMelhor": false,
+     "situacao": "nao",
+     "motivo": "Restrição de Pessoal (falta de pessoal ou falta de capacitação); Falhas de implementação"
+    },
+    {
+     "meta": "Pavimentar e adequar rodovias federais não concedidas",
+     "indicador": "Quilômetros de rodovias pavimentados e adequados",
+     "percentual": false,
+     "alvo": 350.0,
+     "feito": 364.81,
+     "menorMelhor": false,
+     "situacao": "cumprida",
+     "motivo": "Não Há Restrições"
+    },
+    {
+     "meta": "Conceder 14.034 km de rodovias",
+     "indicador": "Quilômetros de rodovias concedidos",
+     "percentual": false,
+     "alvo": 3223.0,
+     "feito": 1309.27,
+     "menorMelhor": false,
+     "situacao": "nao",
+     "motivo": "Restrição de Pessoal (falta de pessoal ou falta de capacitação); Falhas de implementação"
+    },
+    {
+     "meta": "Duplicar rodovias de pista simples e implantar faixa adicional em rodovias de pista simples ou dupla",
+     "indicador": "Quilômetros de rodovias ampliados",
+     "percentual": false,
+     "alvo": 133.63,
+     "feito": 50.7,
+     "menorMelhor": false,
+     "situacao": "nao",
+     "motivo": "Outras"
+    },
+    {
+     "meta": "Alcançar 100% do transporte de carga rodoviária com o documento eletrônico de transporte DT-e",
+     "indicador": "Índice de implantação do Documento de Transporte Eletrônico",
+     "percentual": false,
+     "alvo": 100.0,
+     "feito": null,
+     "menorMelhor": false,
+     "situacao": "sem-dado",
+     "motivo": "-"
+    },
+    {
+     "meta": "Reduzir o índice de morte no trânsito por 100 mil habitantes",
+     "indicador": "Índice de morte no trânsito por 100 mil habitantes",
+     "percentual": false,
+     "alvo": 15.0,
+     "feito": null,
+     "menorMelhor": true,
+     "situacao": "sem-dado",
+     "motivo": "Outras"
+    },
+    {
+     "meta": "Solucionar conflitos ferroviários por meio da implantação dos empreendimentos que visam promover segurança e qualidade de vida para população local",
+     "indicador": "Índice de conflitos ferroviários solucionados",
+     "percentual": false,
+     "alvo": 45.0,
+     "feito": 44.3,
+     "menorMelhor": false,
+     "situacao": "quase",
+     "motivo": "Não Há Restrições"
+    },
+    {
+     "meta": "Reduzir em 15% o número de sinistros com vítimas por 10 mil veículos até 2027",
+     "indicador": "Número de sinistros com vítimas por dez mil veículos",
+     "percentual": false,
+     "alvo": 125.8083,
+     "feito": null,
+     "menorMelhor": true,
+     "situacao": "sem-dado",
+     "motivo": "Falhas de Articulação institucional"
+    },
+    {
+     "meta": "Executar o georreferenciamento da malha ferroviária de propriedade do DNIT e a transferência dos imóveis Não Operacionais (não necessários à operação e expansão da malha ferroviária) à SPU/MGISP, visando a regularização fundiária dos imóveis oriundos da extinta RFFSA",
+     "indicador": "Extensão de regularização fundiária da malha ferroviária",
+     "percentual": false,
+     "alvo": 1116.0,
+     "feito": 0.0,
+     "menorMelhor": false,
+     "situacao": "nao",
+     "motivo": "Outras"
+    },
+    {
+     "meta": "Ampliar a malha ferroviária através da construção de ferrovias",
+     "indicador": "Quilômetros de ferrovias construídas",
+     "percentual": false,
+     "alvo": 390.0,
+     "feito": 32.93,
+     "menorMelhor": false,
+     "situacao": "nao",
+     "motivo": "-"
+    },
+    {
+     "meta": "Aumentar o nível de produção de transporte (quantidade de carga multiplicada pela distância percorrida pelos trens) ao longo do Subsistema Ferroviário Federal - SFF, através de um ambiente regulatório favorável aliado ao uso das melhores práticas relacionadas ao transporte ferroviário",
+     "indicador": "Carga transportada por km útil (TKU)",
+     "percentual": false,
+     "alvo": 374627.0,
+     "feito": 398253.0,
+     "menorMelhor": false,
+     "situacao": "cumprida",
+     "motivo": "-"
+    }
+   ]
+  },
+  "40000": {
+   "nome": "Ministério do Trabalho e Emprego",
+   "metas": [
+    {
+     "meta": "Ampliar o número de usuários que acessam informações estatísticas referentes a trabalho, emprego, renda e relações de trabalho",
+     "indicador": "Número de acessos ao Portal de Disseminação de Estatísticas de Trabalho",
+     "percentual": false,
+     "alvo": 21000.0,
+     "feito": null,
+     "menorMelhor": false,
+     "situacao": "sem-dado",
+     "motivo": "Outras"
+    },
+    {
+     "meta": "Aumentar a eficiência nos encaminhamentos de trabalhadores",
+     "indicador": "Taxa de eficiência nos encaminhamentos de trabalhadores",
+     "percentual": false,
+     "alvo": 12.0,
+     "feito": 14.12,
+     "menorMelhor": false,
+     "situacao": "cumprida",
+     "motivo": "Não Há Restrições"
+    },
+    {
+     "meta": "Ampliar o número de trabalhadores beneficiados pelas políticas de qualificação social e profissional",
+     "indicador": "Número de beneficiados pelas políticas de qualificação social e profissional",
+     "percentual": false,
+     "alvo": 600000.0,
+     "feito": 143890.0,
+     "menorMelhor": false,
+     "situacao": "nao",
+     "motivo": "Insuficiência Orçamentária (falta de recursos orçamentários)"
+    },
+    {
+     "meta": "Ampliar a oferta de crédito concedido para atividades empreendedoras e para o microcrédito produtivo orientado",
+     "indicador": "Volume de crédito concedido",
+     "percentual": false,
+     "alvo": 16.0,
+     "feito": 18.0,
+     "menorMelhor": false,
+     "situacao": "cumprida",
+     "motivo": "Não Há Restrições"
+    },
+    {
+     "meta": "Aumentar o uso dos serviços digitais ofertados ao trabalhador",
+     "indicador": "Percentual médio de uso dos serviços digitais ofertados ao trabalhador",
+     "percentual": true,
+     "alvo": 64.0,
+     "feito": 54.0,
+     "menorMelhor": false,
+     "situacao": "nao",
+     "motivo": "Outras"
+    },
+    {
+     "meta": "Aumentar o percentual de formalização de empregados encontrados em situação de registro irregular nas ações de combate à informalidade",
+     "indicador": "Taxa de formalização dos empregados encontrados em situação de registro irregular",
+     "percentual": false,
+     "alvo": 32.0,
+     "feito": 16.95,
+     "menorMelhor": false,
+     "situacao": "nao",
+     "motivo": "Outras"
+    },
+    {
+     "meta": "Aumentar o número de ações fiscais de combate ao trabalho análogo ao de escravo e ao tráfico de pessoas",
+     "indicador": "Número de ações fiscais de combate ao trabalho análogo ao de escravo e ao tráfico de pessoas",
+     "percentual": false,
+     "alvo": 500.0,
+     "feito": 1035.0,
+     "menorMelhor": false,
+     "situacao": "cumprida",
+     "motivo": "Não Há Restrições"
+    },
+    {
+     "meta": "Ampliar o cumprimento da obrigação legal de acesso e inclusão das pessoas com deficiência e, ou, reabilitadas no mercado formal de trabalho",
+     "indicador": "Percentual de cumprimento de cotas de PCD ou reabilitadas no mercado de trabalho formal",
+     "percentual": true,
+     "alvo": 53.0,
+     "feito": 52.57,
+     "menorMelhor": false,
+     "situacao": "quase",
+     "motivo": "Outras"
+    },
+    {
+     "meta": "Realizar ações fiscais com vistas ao combate à discriminação, assédio e violência",
+     "indicador": "Número de ambientes de trabalho fiscalizados com vistas ao combate à discriminação, assédio e violência",
+     "percentual": false,
+     "alvo": 2560.0,
+     "feito": 2853.0,
+     "menorMelhor": false,
+     "situacao": "cumprida",
+     "motivo": "Não Há Restrições"
+    },
+    {
+     "meta": "Aumentar a regularização das infrações mais recorrentes no trabalho doméstico",
+     "indicador": "Percentual de regularização das infrações mais recorrentes no trabalho doméstico",
+     "percentual": true,
+     "alvo": 10.0,
+     "feito": 18.67,
+     "menorMelhor": false,
+     "situacao": "cumprida",
+     "motivo": "Não Há Restrições"
+    },
+    {
+     "meta": "Afastar crianças e adolescentes da situação de trabalho infantil por meio da fiscalização",
+     "indicador": "Número de crianças e adolescentes afastados da situação de trabalho infantil pela fiscalização",
+     "percentual": false,
+     "alvo": 2350.0,
+     "feito": 2745.0,
+     "menorMelhor": false,
+     "situacao": "cumprida",
+     "motivo": "-"
+    },
+    {
+     "meta": "Aumentar o percentual de ambientes de trabalho fiscalizados com redução de riscos",
+     "indicador": "Percentual das fiscalizações de segurança e saúde no trabalho com redução de riscos ocupacionais",
+     "percentual": true,
+     "alvo": 25.0,
+     "feito": 36.2,
+     "menorMelhor": false,
+     "situacao": "cumprida",
+     "motivo": "Não Há Restrições"
+    },
+    {
+     "meta": "Reduzir a inadimplência e a sonegação do FGTS",
+     "indicador": "Taxa de inadimplência do FGTS",
+     "percentual": false,
+     "alvo": 6.0,
+     "feito": 5.37,
+     "menorMelhor": true,
+     "situacao": "cumprida",
+     "motivo": "Não Há Restrições"
+    },
+    {
+     "meta": "Aumentar o percentual de aprendizes incluídos nas vagas reservadas em lei",
+     "indicador": "Percentual de cumprimento de cotas de aprendizagem profissional",
+     "percentual": true,
+     "alvo": 49.62,
+     "feito": 52.71,
+     "menorMelhor": false,
+     "situacao": "cumprida",
+     "motivo": "Não Há Restrições"
+    },
+    {
+     "meta": "Aumentar o quantitativo de acordos oriundos das mediações coletivas promovidas pelo Ministério do Trabalho e Emprego",
+     "indicador": "Número de mediações coletivas concluídas com acordo",
+     "percentual": false,
+     "alvo": 1300.0,
+     "feito": 2003.0,
+     "menorMelhor": false,
+     "situacao": "cumprida",
+     "motivo": "Não Há Restrições"
+    },
+    {
+     "meta": "Realizar ações de fomento à democratização e reestruturação das relações do trabalho",
+     "indicador": "Número de ações de fomento à democratização e reestruturação das relações do trabalho realizadas",
+     "percentual": false,
+     "alvo": 6.0,
+     "feito": 1.0,
+     "menorMelhor": false,
+     "situacao": "nao",
+     "motivo": "Outras"
+    },
+    {
+     "meta": "Registrar as iniciativas de Economia Popular e Solidária no CADSOL",
+     "indicador": "Número de cadastros identificados no CADSOL",
+     "percentual": false,
+     "alvo": 2000.0,
+     "feito": 301.0,
+     "menorMelhor": false,
+     "situacao": "nao",
+     "motivo": "Restrição de Pessoal (falta de pessoal ou falta de capacitação); Estrutura Organizacional inadequada (Sistema, espaço físico)"
+    },
+    {
+     "meta": "Implementar iniciativas de Economia Popular e Solidária",
+     "indicador": "Número de iniciativas de Economia Popular e Solidária implementadas",
+     "percentual": false,
+     "alvo": 2000.0,
+     "feito": 1197.0,
+     "menorMelhor": false,
+     "situacao": "nao",
+     "motivo": "Insuficiência Orçamentária (falta de recursos orçamentários)"
+    },
+    {
+     "meta": "Qualificar em Economia Popular e Solidária",
+     "indicador": "Número de concluintes de processos formativos em Economia Popular e Solidária sustentáveis",
+     "percentual": false,
+     "alvo": 6300.0,
+     "feito": 28814.0,
+     "menorMelhor": false,
+     "situacao": "cumprida",
+     "motivo": "Não Há Restrições"
+    },
+    {
+     "meta": "Alcançar municípios do rol de 163 que concentram 50% das violências por agressões intencionais, segunda o Data/Sus/SIM 2021 com ações relacionadas à promoção da Economia Popular e Solidária para jovens negros",
+     "indicador": "Quantidade de municípios com ações relacionadas à promoção da Economia Popular e Solidária para jovens negros",
+     "percentual": false,
+     "alvo": 20.0,
+     "feito": null,
+     "menorMelhor": false,
+     "situacao": "sem-dado",
+     "motivo": "-"
+    }
+   ]
+  },
+  "41000": {
+   "nome": "Ministério das Comunicações",
+   "metas": [
+    {
+     "meta": "Manter em no mínimo 30 o número de pedidos de registro de propriedade intelectual no ano de referência",
+     "indicador": "Número de pedidos de registro de propriedade intelectual no ano de referência",
+     "percentual": false,
+     "alvo": 30.0,
+     "feito": 37.0,
+     "menorMelhor": false,
+     "situacao": "cumprida",
+     "motivo": "-"
+    },
+    {
+     "meta": "Aumentar para 95,2% a proporção de pessoas de 10 anos ou mais que são usuárias da internet",
+     "indicador": "Percentual de pessoas de 10 anos ou mais que são usuárias da Internet",
+     "percentual": true,
+     "alvo": 89.9,
+     "feito": 88.0,
+     "menorMelhor": false,
+     "situacao": "quase",
+     "motivo": "Não Há Restrições"
+    },
+    {
+     "meta": "Capacitar 20.402 pessoas em cursos de TICs",
+     "indicador": "Número de pessoas capacitadas em cursos de TICs",
+     "percentual": false,
+     "alvo": 28870.0,
+     "feito": 12351.0,
+     "menorMelhor": false,
+     "situacao": "nao",
+     "motivo": "Outras"
+    },
+    {
+     "meta": "Aumentar o número de canais de TV digital autorizados",
+     "indicador": "Número de novos canais digitais de TV autorizados",
+     "percentual": false,
+     "alvo": 400.0,
+     "feito": 812.0,
+     "menorMelhor": false,
+     "situacao": "cumprida",
+     "motivo": "-"
+    },
+    {
+     "meta": "Concluir a Operacionalização da RPCAPF",
+     "indicador": "Percentual de conclusão da RPCAPF",
+     "percentual": true,
+     "alvo": 37.0,
+     "feito": 0.0,
+     "menorMelhor": false,
+     "situacao": "nao",
+     "motivo": "Outras"
+    },
+    {
+     "meta": "Atingir 100% das posições de atendimento previstas nas metas nacional e regional (região geográfica), de 2024 a 2027, da nova Portaria a ser editada em 2024",
+     "indicador": "Percentual de posições necessárias de atendimento postal disponíveis à população brasileira",
+     "percentual": true,
+     "alvo": 100.0,
+     "feito": 99.6,
+     "menorMelhor": false,
+     "situacao": "quase",
+     "motivo": "Restrição de Pessoal (falta de pessoal ou falta de capacitação)"
+    },
+    {
+     "meta": "Atingir 100% dos distritos brasileiros com população igual ou superior a 500 habitantes previstos nas metas nacional e regional (região geográfica), de 2024 a 2027, da nova Portaria a ser editada em 2024",
+     "indicador": "Percentual de distritos com população igual ou superior a 500 habitantes atendidos com distribuição postal",
+     "percentual": true,
+     "alvo": 100.0,
+     "feito": 94.99,
+     "menorMelhor": false,
+     "situacao": "nao",
+     "motivo": "Restrição de Pessoal (falta de pessoal ou falta de capacitação)"
+    },
+    {
+     "meta": "Atingir 100% da implantação dos sistemas de triagem automatizada previstos na modernização dos centros de triagem no período de 2024 a 2027",
+     "indicador": "Percentual de modernização/implantação de novos sistemas de triagem automatizada nos 10 Centros de Tratamento: GO (1), SP (4), MG (1), PR (1), BA (1), PE (1) e MT (1)",
+     "percentual": true,
+     "alvo": 86.0,
+     "feito": 0.0,
+     "menorMelhor": false,
+     "situacao": "nao",
+     "motivo": "Outras"
+    },
+    {
+     "meta": "Percentual de infraestrutura disponibilizada. Meta = 100%",
+     "indicador": "Percentual de infraestrutura disponibilizada por meio da construção de novos centros operacionais no DF, MA e PR (Tratamento de Cartas/Encomendas), MG (Logística Integrada) e CE (Complexo Operacional)",
+     "percentual": true,
+     "alvo": 34.11,
+     "feito": 10.44,
+     "menorMelhor": false,
+     "situacao": "nao",
+     "motivo": "Outras"
+    }
+   ]
+  },
+  "42000": {
+   "nome": "Ministério da Cultura",
+   "metas": [
+    {
+     "meta": "Soma de projetos apoiados dos eventos de formação, livro e leitura, bibliotecas implantadas, núcleos do Proler, e projetos de produção literária",
+     "indicador": "Projetos apoiados",
+     "percentual": false,
+     "alvo": 550.0,
+     "feito": 675.0,
+     "menorMelhor": false,
+     "situacao": "cumprida",
+     "motivo": "-"
+    },
+    {
+     "meta": "Soma de projetos apoiados no âmbito das cadeias produtivas da economia criativa, audiovisual e ações culturais",
+     "indicador": "Projetos Apoiados",
+     "percentual": false,
+     "alvo": 3040.0,
+     "feito": 6.0,
+     "menorMelhor": false,
+     "situacao": "duvidosa",
+     "motivo": "-"
+    },
+    {
+     "meta": "Aumento no número de visitantes a museus, pontos de memória, patrimônio acautelado",
+     "indicador": "Número de visitantes a museus e ao patrimônio acautelado",
+     "percentual": false,
+     "alvo": 600000.0,
+     "feito": 1997020.0,
+     "menorMelhor": false,
+     "situacao": "cumprida",
+     "motivo": "-"
+    },
+    {
+     "meta": "Soma de projetos de promoção e preservação da diversidade cultural e artística",
+     "indicador": "Projetos Apoiados",
+     "percentual": false,
+     "alvo": 6881.0,
+     "feito": null,
+     "menorMelhor": false,
+     "situacao": "sem-dado",
+     "motivo": "-"
+    },
+    {
+     "meta": "Soma de projetos de formação, fruição e produção artística e cultural",
+     "indicador": "Projetos Apoiados",
+     "percentual": false,
+     "alvo": 478.0,
+     "feito": 1164.0,
+     "menorMelhor": false,
+     "situacao": "cumprida",
+     "motivo": "-"
+    }
+   ]
+  },
+  "44000": {
+   "nome": "Ministério do Meio Ambiente e Mudança do Clima",
+   "metas": [
+    {
+     "meta": "Alcançar 100% das emissões nacionais de GEE cobertas por plano setoriais de mitigação",
+     "indicador": "Percentual das emissões de GEE nacionais coberto por planos de mitigação",
+     "percentual": true,
+     "alvo": 81.7,
+     "feito": 59.8,
+     "menorMelhor": false,
+     "situacao": "nao",
+     "motivo": "Carência de espaço na agenda decisória (falta de prioridade)"
+    },
+    {
+     "meta": "Aumentar a resiliência da Zona Costeira e Marinha frente aos efeitos da mudança do clima por meio de áreas protegidas",
+     "indicador": "Percentual da Zona Costeira e Marinha, com importância para mitigação e adaptação, protegida",
+     "percentual": true,
+     "alvo": 26.5,
+     "feito": 26.5,
+     "menorMelhor": false,
+     "situacao": "cumprida",
+     "motivo": "Não Há Restrições"
+    },
+    {
+     "meta": "Aumentar o nº de estados prioritários com ações para implementação das políticas estaduais de Combate à Desertificação e Mitigação dos Efeitos da Seca",
+     "indicador": "Número de estados prioritários com ações para implementação das políticas estaduais de Combate à Desertificação e ações de Mitigação dos Efeitos da Seca",
+     "percentual": false,
+     "alvo": 10.0,
+     "feito": 0.0,
+     "menorMelhor": false,
+     "situacao": "nao",
+     "motivo": "Não Há Restrições"
+    },
+    {
+     "meta": "Implementar iniciativas de Educação Ambiental participativa, popular e territorial",
+     "indicador": "Número de iniciativas de Educação Ambiental Participativa, Popular e Territorial",
+     "percentual": false,
+     "alvo": 100.0,
+     "feito": 522.0,
+     "menorMelhor": false,
+     "situacao": "duvidosa",
+     "motivo": "Não Há Restrições"
+    },
+    {
+     "meta": "Ampliar o número de negócios de bioeconomia de associações, cooperativas e empresas apoiados.",
+     "indicador": "Número de negócios da bioeconomia apoiados incubados e acelerados",
+     "percentual": false,
+     "alvo": 200.0,
+     "feito": 133.0,
+     "menorMelhor": false,
+     "situacao": "nao",
+     "motivo": "Insuficiência Orçamentária (falta de recursos orçamentários); Restrição de Pessoal (falta de pessoal ou falta de capacitação); Estrutura Organizacional inadequada (Sistema, espaço físico)"
+    },
+    {
+     "meta": "Aumentar o cadastro em 5 mil atividades de pesquisa ou desenvolvimento sobre o patrimônio genético",
+     "indicador": "Número de pesquisas e desenvolvimento tecnológicos registrados no Sisgen",
+     "percentual": false,
+     "alvo": 77000.0,
+     "feito": 79253.0,
+     "menorMelhor": false,
+     "situacao": "cumprida",
+     "motivo": "Não Há Restrições"
+    },
+    {
+     "meta": "Ampliar a oferta de produtos e serviços florestais resultantes de manejo em novas concessões de florestas públicas federais",
+     "indicador": "Área de florestas públicas federais concedidas e em produção de produtos e serviços florestais",
+     "percentual": false,
+     "alvo": 1988000.0,
+     "feito": 1329969.9,
+     "menorMelhor": false,
+     "situacao": "nao",
+     "motivo": "Carência de espaço na agenda decisória (falta de prioridade); Marco Legal inadequado ou entrave em legislação correlata"
+    },
+    {
+     "meta": "Ampliar a área inventariada pelo Inventário Florestal Nacional do Brasil",
+     "indicador": "Área inventariada pelo Inventário Florestal Nacional do Brasil",
+     "percentual": false,
+     "alvo": 457000000.0,
+     "feito": 513000000.0,
+     "menorMelhor": false,
+     "situacao": "cumprida",
+     "motivo": "Não Há Restrições"
+    },
+    {
+     "meta": "Atender famílias que cumpram aos requisitos de elegibilidade do Programa Bolsa Verde e outras políticas de fomento a atividades produtivas sustentáveis",
+     "indicador": "Número de famílias atendidas pelo Programa Bolsa Verde e outras políticas de fomento a atividades produtivas sustentáveis",
+     "percentual": false,
+     "alvo": 50000.0,
+     "feito": 51621.0,
+     "menorMelhor": false,
+     "situacao": "cumprida",
+     "motivo": "Não Há Restrições"
+    },
+    {
+     "meta": "Promover a inclusão socioprodutiva de base agroecológica e da sociobiodiversidade, com a elaboração e fortalecimento de instrumentos de gestão e assessoria técnica e extensão rural socioambiental em comunidades rurais da agricultura familiar, povos e comunidades tradicionais",
+     "indicador": "Número de famílias do público-alvo atendidas com iniciativas de base agroecológica, da sociobiodiversidade e da agroindústria, com conservação ambiental e recuperação de áreas degradadas",
+     "percentual": false,
+     "alvo": 2000.0,
+     "feito": null,
+     "menorMelhor": false,
+     "situacao": "sem-dado",
+     "motivo": "Restrição de Pessoal (falta de pessoal ou falta de capacitação)"
+    },
+    {
+     "meta": "Aumentar a taxa de resíduos recicláveis secos e orgânicos",
+     "indicador": "Taxa de recuperação de recicláveis secos dos resíduos sólidos urbanos",
+     "percentual": false,
+     "alvo": 5.7,
+     "feito": null,
+     "menorMelhor": false,
+     "situacao": "sem-dado",
+     "motivo": "Outras"
+    },
+    {
+     "meta": "Ampliar a quantidade de substâncias químicas perigosas destinadas de forma ambientalmente adequada",
+     "indicador": "Quantidade de substâncias químicas perigosas destinadas de forma ambientalmente adequada",
+     "percentual": false,
+     "alvo": 25000.0,
+     "feito": 227570.0,
+     "menorMelhor": false,
+     "situacao": "duvidosa",
+     "motivo": "Não Há Restrições"
+    },
+    {
+     "meta": "Ampliar o número de municípios com iniciativas para aperfeiçoar a gestão ambiental municipal de forma integrada",
+     "indicador": "Número de municípios apoiados pelo MMA com iniciativas para o aperfeiçoamento da gestão ambiental municipal de forma integrada realizadas",
+     "percentual": false,
+     "alvo": 100.0,
+     "feito": 104.0,
+     "menorMelhor": false,
+     "situacao": "cumprida",
+     "motivo": "Insuficiência Orçamentária (falta de recursos orçamentários)"
+    },
+    {
+     "meta": "Aumentar a integração das UFs que geram dados de monitoramento da qualidade do ar, água e solo, aos sistemas de monitoramento federais",
+     "indicador": "Percentual de UFs que geram dados de monitoramento da qualidade do ar, água e solo, integradas aos sistemas de monitoramento federais",
+     "percentual": true,
+     "alvo": 20.0,
+     "feito": 27.45,
+     "menorMelhor": false,
+     "situacao": "cumprida",
+     "motivo": "Outras"
+    },
+    {
+     "meta": "Ampliar o percentual de municípios brasileiros com ações ou instrumentos da Agenda Nacional de Proteção, Defesa, Bem-estar e Direitos Animais",
+     "indicador": "Percentual de municípios que implementam ações ou instrumentos da Agenda Nacional de Proteção, Defesa, Bem-estar e Direitos Animais",
+     "percentual": true,
+     "alvo": 5.0,
+     "feito": 5.92,
+     "menorMelhor": false,
+     "situacao": "cumprida",
+     "motivo": "Insuficiência Orçamentária (falta de recursos orçamentários); Restrição de Pessoal (falta de pessoal ou falta de capacitação)"
+    },
+    {
+     "meta": "Reduzir o desmatamento anual do país",
+     "indicador": "Percentual de redução da área total de vegetação nativa suprimida por ano e por bioma",
+     "percentual": true,
+     "alvo": 20.0,
+     "feito": null,
+     "menorMelhor": false,
+     "situacao": "sem-dado",
+     "motivo": "Insuficiência Orçamentária (falta de recursos orçamentários); Restrição de Pessoal (falta de pessoal ou falta de capacitação); Estrutura Organizacional inadequada (Sistema, espaço físico)"
+    },
+    {
+     "meta": "Combater os incêndios florestais e realizar ações de capacitação e educação ambiental no âmbito do manejo integrado do fogo",
+     "indicador": "Área protegida com o manejo integrado do fogo implementado",
+     "percentual": false,
+     "alvo": 200000.0,
+     "feito": 344838.0,
+     "menorMelhor": false,
+     "situacao": "cumprida",
+     "motivo": "Não Há Restrições"
+    },
+    {
+     "meta": "Promover a recuperação de florestas e demais formas de vegetação nativa em todos os biomas brasileiros",
+     "indicador": "Área de cobertura vegetal nativa em recuperação",
+     "percentual": false,
+     "alvo": 187500.0,
+     "feito": null,
+     "menorMelhor": false,
+     "situacao": "sem-dado",
+     "motivo": "Estrutura Organizacional inadequada (Sistema, espaço físico)"
+    },
+    {
+     "meta": "Ampliar o número de espécies da fauna/flora ameaçadas de extinção com Planos de Ação ou outros instrumentos para conservação",
+     "indicador": "Número de espécies da fauna/flora ameaçadas de extinção com Planos de Ação ou outros instrumentos para conservação",
+     "percentual": false,
+     "alvo": 1860.0,
+     "feito": 1853.0,
+     "menorMelhor": false,
+     "situacao": "quase",
+     "motivo": "Insuficiência Orçamentária (falta de recursos orçamentários); Restrição de Pessoal (falta de pessoal ou falta de capacitação)"
+    },
+    {
+     "meta": "Aumentar o percentual do território terrestre e marinho sob proteção",
+     "indicador": "Percentual do território terrestre e marinho protegido",
+     "percentual": true,
+     "alvo": 22.0,
+     "feito": 20.97,
+     "menorMelhor": false,
+     "situacao": "quase",
+     "motivo": "Falhas de Articulação institucional; Outras"
+    }
+   ]
+  },
+  "46000": {
+   "nome": "Ministério da Gestão e da Inovação em Serviços Públicos",
+   "metas": [
+    {
+     "meta": "Aumentar o percentual da população com CIN emitido",
+     "indicador": "Percentual acumulado de CINs emitidas pela população",
+     "percentual": true,
+     "alvo": 15.0,
+     "feito": 8.34,
+     "menorMelhor": false,
+     "situacao": "nao",
+     "motivo": "Insuficiência de recursos não orçamentários (Subsídios, FGTS, FAT, etc.)"
+    },
+    {
+     "meta": "Destinar 1 bilhão de reais, em valor de avaliação, em imóveis da União para políticas públicas ao ano",
+     "indicador": "Valor total dos imóveis destinados para políticas públicas",
+     "percentual": false,
+     "alvo": 1000000000.0,
+     "feito": 74895340.087,
+     "menorMelhor": false,
+     "situacao": "nao",
+     "motivo": "Não Há Restrições"
+    },
+    {
+     "meta": "Indicar as necessidades atendidas integralmente que foram relacionadas no plano de desenvolvimento dos servidores dos órgãos integrantes do SIPEC",
+     "indicador": "Percentual de necessidades atendidas integralmente",
+     "percentual": true,
+     "alvo": 60.0,
+     "feito": 70.94,
+     "menorMelhor": false,
+     "situacao": "cumprida",
+     "motivo": "Não Há Restrições"
+    },
+    {
+     "meta": "Elevar a adesão dos órgãos e entidades públicas das soluções de modernização disponibilizadas pela SEGES",
+     "indicador": "Indice de adesão às soluções de modernização sobre responsabilidade da SEGES pública",
+     "percentual": false,
+     "alvo": 45.0,
+     "feito": 71.0,
+     "menorMelhor": false,
+     "situacao": "cumprida",
+     "motivo": "Não Há Restrições"
+    },
+    {
+     "meta": "Aumentar o percentual de municípios utilizando uma das plataformas de governo digital da SGD",
+     "indicador": "Taxa de municípios com mais de 300 mil habitantes utilizando ao menos uma das soluções de governo digital providas pela SGD",
+     "percentual": false,
+     "alvo": 15.0,
+     "feito": 89.0,
+     "menorMelhor": false,
+     "situacao": "duvidosa",
+     "motivo": "Insuficiência Orçamentária (falta de recursos orçamentários)"
+    },
+    {
+     "meta": "Ampliar o número de documentos disponibilizados, de forma analógica e digital, para consulta pública",
+     "indicador": "Número de documentos disponibilizados à consulta pública",
+     "percentual": false,
+     "alvo": 250000.0,
+     "feito": 909443.0,
+     "menorMelhor": false,
+     "situacao": "cumprida",
+     "motivo": "Não Há Restrições"
+    },
+    {
+     "meta": "Melhorar a média do IG-Sest",
+     "indicador": "Indicador de Governança das Empresas Estatais - IG-SEST",
+     "percentual": false,
+     "alvo": 0.0,
+     "feito": 0.0,
+     "menorMelhor": false,
+     "situacao": "cumprida",
+     "motivo": "Não Há Restrições"
+    },
+    {
+     "meta": "Elevar a adesão e utilização do sistema ComprasGov por diversos entes federativos no âmbito das compras governamentais",
+     "indicador": "Índice federativo de uso do ComprasGov",
+     "percentual": false,
+     "alvo": 70.0,
+     "feito": 74.0,
+     "menorMelhor": false,
+     "situacao": "cumprida",
+     "motivo": "Não Há Restrições"
+    }
+   ]
+  },
+  "47000": {
+   "nome": "Ministério do Planejamento e Orçamento",
+   "metas": [
+    {
+     "meta": "Número de visualizações dos sites do IPEA",
+     "indicador": "Número de visualizações dos sites do Ipea",
+     "percentual": false,
+     "alvo": 5075000.0,
+     "feito": 7736070.0,
+     "menorMelhor": false,
+     "situacao": "cumprida",
+     "motivo": "Não Há Restrições"
+    },
+    {
+     "meta": "Taxa de Crescimento Anual de Seguidores e Partes Interessadas",
+     "indicador": "Taxa de Crescimento Anual de Seguidores e Partes Interessadas",
+     "percentual": false,
+     "alvo": 10.0,
+     "feito": -1.4,
+     "menorMelhor": false,
+     "situacao": "nao",
+     "motivo": "Restrição de Pessoal (falta de pessoal ou falta de capacitação)"
+    },
+    {
+     "meta": "Percentual de Orçamento de Despesas Primárias com previsão alocativa no Médio Prazo",
+     "indicador": "Percentual de Orçamento de Despesas Primárias com previsão alocativa no Médio Prazo",
+     "percentual": true,
+     "alvo": 20.0,
+     "feito": 100.0,
+     "menorMelhor": false,
+     "situacao": "cumprida",
+     "motivo": "Não Há Restrições"
+    },
+    {
+     "meta": "Relação Percentual entre Recomendações Implemetadas e Recomendações Expedidas nas Avaliações",
+     "indicador": "Relação Percentual entre Recomendações Implementadas e Expedidas nas Avaliações (ex-ante e ex-post)",
+     "percentual": false,
+     "alvo": 5.0,
+     "feito": 5.0,
+     "menorMelhor": false,
+     "situacao": "cumprida",
+     "motivo": "Não Há Restrições"
+    },
+    {
+     "meta": "Número de Ações de Melhoria da Governança Implementadas",
+     "indicador": "Número de Ações de Melhoria da Governança Implementadas",
+     "percentual": false,
+     "alvo": 22.0,
+     "feito": 22.0,
+     "menorMelhor": false,
+     "situacao": "cumprida",
+     "motivo": "Não Há Restrições"
+    },
+    {
+     "meta": "Média dos percentuais de atributos marcados na PPA",
+     "indicador": "Média dos percentuais de atributos marcados na PPA",
+     "percentual": false,
+     "alvo": 55.0,
+     "feito": 35.0,
+     "menorMelhor": false,
+     "situacao": "nao",
+     "motivo": "Não Há Restrições"
+    },
+    {
+     "meta": "Entregas do PPA 2024-2027 que possuem vinculação pactuada com as Ações Estratégicas dos Planos Regionais de Desenvolvimento",
+     "indicador": "Número de Entregas do PPA 2024-2027 pactuadas com os Planos Regionais de Desenvolvimento",
+     "percentual": false,
+     "alvo": 778.0,
+     "feito": 1217.0,
+     "menorMelhor": false,
+     "situacao": "cumprida",
+     "motivo": "Não Há Restrições"
+    },
+    {
+     "meta": "Percentual de Programações Orçamentárias Transversais e Multissetoriais",
+     "indicador": "Percentual de Programações Orçamentárias Transversais e Multissetoriais",
+     "percentual": true,
+     "alvo": 20.0,
+     "feito": 26.9,
+     "menorMelhor": false,
+     "situacao": "cumprida",
+     "motivo": "Não Há Restrições"
+    }
+   ]
+  },
+  "49000": {
+   "nome": "Ministério do Desenvolvimento Agrário e Agricultura Familiar",
+   "metas": [
+    {
+     "meta": "Aumentar o número de contratos celebrados no âmbito do Pronaf",
+     "indicador": "Número total de contratos celebrados",
+     "percentual": false,
+     "alvo": 116809.0,
+     "feito": 567235.0,
+     "menorMelhor": false,
+     "situacao": "cumprida",
+     "motivo": "Não Há Restrições"
+    },
+    {
+     "meta": "Aumentar o percentual de famílias beneficiadas pelo Garantia-Safra em relação às cotas disponibilizadas para operacionalização desta política pública",
+     "indicador": "% (número de famílias beneficiadas/total de cotas disponibilizadas)",
+     "percentual": false,
+     "alvo": 0.85,
+     "feito": 0.81,
+     "menorMelhor": false,
+     "situacao": "quase",
+     "motivo": "Não Há Restrições"
+    },
+    {
+     "meta": "Ampliar o número de famílias de agricultores/as familiares atendidos, anualmente, com serviços de ATER até 2027",
+     "indicador": "Nº de famílias de agricultores (as) familiares beneficiadas com assistência técnica e extensão rural",
+     "percentual": false,
+     "alvo": 15000.0,
+     "feito": 74786.0,
+     "menorMelhor": false,
+     "situacao": "cumprida",
+     "motivo": "Não Há Restrições"
+    },
+    {
+     "meta": "Ampliar o número de de Agentes de ATER capacitados e formados",
+     "indicador": "Nº de agentes de ATER formados",
+     "percentual": false,
+     "alvo": 2500.0,
+     "feito": 2804.0,
+     "menorMelhor": false,
+     "situacao": "cumprida",
+     "motivo": "Não Há Restrições"
+    },
+    {
+     "meta": "Aumentar a quantidade de projetos e ações de inovação para a transição agroecológica apoiados pelo MDA",
+     "indicador": "Número projetos apoiados em ações de inovação para a produção familiar e transição agroecológica",
+     "percentual": false,
+     "alvo": 31.0,
+     "feito": 90.0,
+     "menorMelhor": false,
+     "situacao": "cumprida",
+     "motivo": "Não Há Restrições"
+    },
+    {
+     "meta": "Ampliar o número de agricultores e agricultoras familiares apoiados por ações, projetos e políticas de estruturação socioprodutiva de cadeias da sociobiodiversidade e de plantas medicinais, aromáticas e condimentares",
+     "indicador": "Nº de agricultores(as) familiares, povos e comunidades tradicionais beneficiados por estruturação socioprodutiva de cadeias da sociobiodiversidade e de plantas medicinais, aromáticas e condimentares",
+     "percentual": false,
+     "alvo": 17263.0,
+     "feito": 17432.0,
+     "menorMelhor": false,
+     "situacao": "cumprida",
+     "motivo": "Não Há Restrições"
+    },
+    {
+     "meta": "Aumentar número de agricultores e agricultoras familiares em situação de extrema pobreza e pobreza beneficiados por projetos de estruturação produtiva",
+     "indicador": "Nº de agricultores e agricultoras familiares em situação de extrema pobreza e pobreza beneficiados por projetos de estruturação produtiva",
+     "percentual": false,
+     "alvo": 685971.0,
+     "feito": 1004488.0,
+     "menorMelhor": false,
+     "situacao": "cumprida",
+     "motivo": "Não Há Restrições"
+    },
+    {
+     "meta": "aumentar o % de CAFs ativos em relação ao número de estabelecimentos agropecuários identificados no Censo Agropecuário 2017",
+     "indicador": "% de CAF no total de estabelecimentos rurais",
+     "percentual": false,
+     "alvo": 0.75,
+     "feito": 0.556,
+     "menorMelhor": false,
+     "situacao": "nao",
+     "motivo": "Não Há Restrições"
+    },
+    {
+     "meta": "Aumentar o número de contratos para aquisição de máquinas e implementos agricolas pela agricultura familiar ampliada",
+     "indicador": "Nº de contratos no âmbito do Pronaf Mais Alimentos",
+     "percentual": false,
+     "alvo": 118000.0,
+     "feito": 297867.0,
+     "menorMelhor": false,
+     "situacao": "cumprida",
+     "motivo": "Não Há Restrições"
+    },
+    {
+     "meta": "Aumentar o número de mulheres beneficiadas pelas políticas públicas de documentação, ATER específica, PAA, PRONAF, entre outras",
+     "indicador": "Nº de mulheres rurais beneficiadas por políticas públicas para fortalecimento da autonomia econômica e produtiva",
+     "percentual": false,
+     "alvo": 509000.0,
+     "feito": 758751.0,
+     "menorMelhor": false,
+     "situacao": "cumprida",
+     "motivo": "Não Há Restrições"
+    },
+    {
+     "meta": "Assentar famílias beneficiárias da Reforma Agrária",
+     "indicador": "Número de novas famílias assentadas",
+     "percentual": false,
+     "alvo": 20000.0,
+     "feito": 15096.0,
+     "menorMelhor": false,
+     "situacao": "nao",
+     "motivo": "Outras"
+    },
+    {
+     "meta": "Atender famílias assentadas com a estruturação dos assentamentos, implantação e recuperação de agroindústrias, visando a qualificação da produção e a melhoria da qualidade de vida dos beneficiários",
+     "indicador": "Número de famílias atendidas",
+     "percentual": false,
+     "alvo": 51000.0,
+     "feito": 6666.0,
+     "menorMelhor": false,
+     "situacao": "nao",
+     "motivo": "Outras"
+    },
+    {
+     "meta": "Titular Territórios de Comunidades Quilombolas",
+     "indicador": "Área titulada para comunidades quilombolas",
+     "percentual": false,
+     "alvo": 12000.0,
+     "feito": 13291.0,
+     "menorMelhor": false,
+     "situacao": "cumprida",
+     "motivo": "Não Há Restrições"
+    },
+    {
+     "meta": "Promover o acesso à Educação do Campo para o público da Reforma Agrária, Quilombolas e Povos e Comunidades Tradicionais, através do Pronera",
+     "indicador": "Número de beneficiários atendidos",
+     "percentual": false,
+     "alvo": 16250.0,
+     "feito": 2061.0,
+     "menorMelhor": false,
+     "situacao": "nao",
+     "motivo": "Outras"
+    },
+    {
+     "meta": "Número de famílias beneficiadas com acesso à terra",
+     "indicador": "Número de famílias beneficiadas com acesso à terra",
+     "percentual": false,
+     "alvo": 13800.0,
+     "feito": 10068.0,
+     "menorMelhor": false,
+     "situacao": "nao",
+     "motivo": "Outras"
+    },
+    {
+     "meta": "Realizar ações de gerenciamento da malha fundiária: georreferenciadas, certificação, arrecadação e destinadas de áreas",
+     "indicador": "Total de Hectares com ações de gerenciamento da malha fundiária",
+     "percentual": false,
+     "alvo": 2500000.0,
+     "feito": 1702502.0,
+     "menorMelhor": false,
+     "situacao": "nao",
+     "motivo": "Outras"
+    },
+    {
+     "meta": "Volume de alimentos adquirido e/ou disponibilizado para formação do estoque. Foi proposta meta de aumento de 800.000 toneladas por ano de PPA",
+     "indicador": "Quantidade de toneladas adquiridas (AGF e/ou compra direta)",
+     "percentual": false,
+     "alvo": 800000.0,
+     "feito": 229442.0,
+     "menorMelhor": false,
+     "situacao": "nao",
+     "motivo": "Outras"
+    },
+    {
+     "meta": "atingir meta de 73,500 agricultores beneficiados por ano que venderam para PAA e PNAE",
+     "indicador": "Número de agricultores e agricultoras beneficiadas por ações de apoio à comercialização (PAA e PNAE)",
+     "percentual": false,
+     "alvo": 57000.0,
+     "feito": 3906.0,
+     "menorMelhor": false,
+     "situacao": "nao",
+     "motivo": "Outras"
+    },
+    {
+     "meta": "Apoiar 400 projetos de estruturação de organizações produtivas nos 4 anos de PPA, sendo 100 por ano",
+     "indicador": "Número de Empreendimentos, associações e cooperativas da agricultura familiar apoiados para comercialização de produtos",
+     "percentual": false,
+     "alvo": 100.0,
+     "feito": 1257.0,
+     "menorMelhor": false,
+     "situacao": "duvidosa",
+     "motivo": "Não Há Restrições"
+    }
+   ]
+  },
+  "51000": {
+   "nome": "Ministério do Esporte",
+   "metas": [
+    {
+     "meta": "Aumentar número de obras/reformas de infraestrutura esportiva",
+     "indicador": "Número de obras de infraestrutura esportiva viabilizadas",
+     "percentual": false,
+     "alvo": 570.0,
+     "feito": 785.0,
+     "menorMelhor": false,
+     "situacao": "cumprida",
+     "motivo": "-"
+    },
+    {
+     "meta": "Ampliar o número de pessoas inscritas nos Programas PST Padrão e Universitário, PELC, Vida Saudável, SKATE e das parcerias Piloto da Rede Nacional do Esporte",
+     "indicador": "Quantidade de pessoas beneficiadas nos programas sociais do MESP voltados para atividades/ações esportivas de lazer das parcerias",
+     "percentual": false,
+     "alvo": 553875.0,
+     "feito": 98.076,
+     "menorMelhor": false,
+     "situacao": "duvidosa",
+     "motivo": "Insuficiência Orçamentária (falta de recursos orçamentários)"
+    },
+    {
+     "meta": "Aumentar número de mulheres iniciadas ou profissionalizadas pelo futebol feminino",
+     "indicador": "Número de mulheres iniciadas ou profissionalizadas pelo futebol feminino",
+     "percentual": false,
+     "alvo": 60000.0,
+     "feito": 3852.0,
+     "menorMelhor": false,
+     "situacao": "nao",
+     "motivo": "Insuficiência Orçamentária (falta de recursos orçamentários)"
+    },
+    {
+     "meta": "Aumentar número de praticantes de futebol nos núcleos de prática",
+     "indicador": "Número de praticantes de futebol nos núcleos de prática",
+     "percentual": false,
+     "alvo": 45000.0,
+     "feito": 7423.0,
+     "menorMelhor": false,
+     "situacao": "nao",
+     "motivo": "Insuficiência Orçamentária (falta de recursos orçamentários)"
+    },
+    {
+     "meta": "Aumentar número de pessoas atendidas nos testes antidopagem e nas ações educacionais para conscientização da integridade no esporte",
+     "indicador": "Número de pessoas atendidas nos testes antidopagem e nas ações educacionais para conscientização da integridade no esporte",
+     "percentual": false,
+     "alvo": 21450.0,
+     "feito": 5112.0,
+     "menorMelhor": false,
+     "situacao": "nao",
+     "motivo": "Insuficiência Orçamentária (falta de recursos orçamentários); Restrição de Pessoal (falta de pessoal ou falta de capacitação); Outras"
+    },
+    {
+     "meta": "A Meta contempla ações diversas contra o racismo e todas as formas de violência, preconceito, desigualdades de gênero, raça etc. no esporte brasileiro; produção, levantamento e análise de dados, estatísticas, pesquisas, indicadores, monitoramentos, avaliações e outros instrumentos de inteligência",
+     "indicador": "Número de ações visando a integridade e proteção do ambiente esportivo",
+     "percentual": false,
+     "alvo": 12.0,
+     "feito": 0.0,
+     "menorMelhor": false,
+     "situacao": "nao",
+     "motivo": "Restrição de Pessoal (falta de pessoal ou falta de capacitação); Outras"
+    },
+    {
+     "meta": "Implementar programas de esporte, atividade física e lazer para pessoas com deficiências nas cinco regiões do país",
+     "indicador": "Número de Programas e Políticas de apoio à inclusão da pessoa com deficiência em atividades físicas, desportivas e de lazer",
+     "percentual": false,
+     "alvo": 40.0,
+     "feito": 143.0,
+     "menorMelhor": false,
+     "situacao": "cumprida",
+     "motivo": "Não Há Restrições"
+    },
+    {
+     "meta": "Investir na preparação global dos atletas de Excelência Esportiva",
+     "indicador": "Número de atletas beneficiados pelos programas finalísticos, na dimensão da excelência esportiva",
+     "percentual": false,
+     "alvo": 14472.0,
+     "feito": 20508.0,
+     "menorMelhor": false,
+     "situacao": "cumprida",
+     "motivo": "Não Há Restrições"
+    },
+    {
+     "meta": "Municípios com projetos apoiados",
+     "indicador": "Municípios com projetos apoiados",
+     "percentual": false,
+     "alvo": 12.0,
+     "feito": 0.0,
+     "menorMelhor": false,
+     "situacao": "nao",
+     "motivo": "Falhas de Articulação institucional"
+    }
+   ]
+  },
+  "52000": {
+   "nome": "Ministério da Defesa",
+   "metas": [
+    {
+     "meta": "Executar as ações planejadas de cooperação com a sociedade",
+     "indicador": "Taxa de execução de ações de Cooperação com a Sociedade Brasileira",
+     "percentual": false,
+     "alvo": 70.0,
+     "feito": 180.912,
+     "menorMelhor": false,
+     "situacao": "cumprida",
+     "motivo": "Outras"
+    },
+    {
+     "meta": "Manter a Taxa de geração de informações e de ações de apoio do Sistema de Proteção da Amazônia (SIPAM) acima de 70%",
+     "indicador": "Taxa de geração de informações e de ações de apoio do Sistema de Proteção da Amazônia (SIPAM)",
+     "percentual": false,
+     "alvo": 70.0,
+     "feito": 96.51,
+     "menorMelhor": false,
+     "situacao": "cumprida",
+     "motivo": "Não Há Restrições"
+    },
+    {
+     "meta": "Entregar, anualmente, 80% das demandas de execução de projetos de obras de engenharia e aquisições de bens permanentes",
+     "indicador": "Índice de atendimento das demandas de execução de obras de engenharia e aquisições de bens permanentes",
+     "percentual": false,
+     "alvo": 80.0,
+     "feito": 120.61,
+     "menorMelhor": false,
+     "situacao": "cumprida",
+     "motivo": "Não Há Restrições"
+    },
+    {
+     "meta": "Implementar ações de estímulo ao desenvolvimento científico e tecnológico de interesse da Defesa Nacional",
+     "indicador": "Índice de implementação de ações de estímulo ao desenvolvimento científico e tecnológico de interesse da defesa nacional",
+     "percentual": false,
+     "alvo": 46.0,
+     "feito": 84.0,
+     "menorMelhor": false,
+     "situacao": "cumprida",
+     "motivo": "Não Há Restrições"
+    },
+    {
+     "meta": "Atingir 75% de entrega das ações previstas para o desenvolvimento das capacidades operacionais conjuntas das Forças Armadas",
+     "indicador": "Índice de Entregas Realizadas",
+     "percentual": false,
+     "alvo": 75.0,
+     "feito": 96.26,
+     "menorMelhor": false,
+     "situacao": "cumprida",
+     "motivo": "Não Há Restrições"
+    },
+    {
+     "meta": "Implantar programas, projetos e sistemas estratégicos e de manutenção de meios operativos do Exército Brasileiro",
+     "indicador": "Índice de execução dos Programas e Projetos do Exército Brasileiro",
+     "percentual": false,
+     "alvo": 42.0,
+     "feito": 40.0,
+     "menorMelhor": false,
+     "situacao": "quase",
+     "motivo": "Insuficiência Orçamentária (falta de recursos orçamentários); Restrição de Pessoal (falta de pessoal ou falta de capacitação)"
+    },
+    {
+     "meta": "Atingir 83,61% na execução dos programas e projetos da Aeronáutica",
+     "indicador": "Índice de execução dos programas e projetos da Aeronáutica",
+     "percentual": false,
+     "alvo": 54.27,
+     "feito": 47.24,
+     "menorMelhor": false,
+     "situacao": "nao",
+     "motivo": "Insuficiência Orçamentária (falta de recursos orçamentários); Restrição de Pessoal (falta de pessoal ou falta de capacitação); Falhas de implementação; Outras"
+    },
+    {
+     "meta": "Manter a eficiência do Controle do Espaço Aéreo Brasileiro, conforme padrões estabelecidos pela Organização da Aviação Civil Internacional",
+     "indicador": "Percentual de controle do espaço aéreo",
+     "percentual": true,
+     "alvo": 96.25,
+     "feito": 96.62,
+     "menorMelhor": false,
+     "situacao": "cumprida",
+     "motivo": "Não Há Restrições"
+    },
+    {
+     "meta": "Elevar a eficiência do Sistema de Investigação e Prevenção de Acidentes Aeronáuticos",
+     "indicador": "Percentual de eficiência do Sistema de Investigação e Prevenção de Acidentes Aeronáuticos (SIPAER)",
+     "percentual": true,
+     "alvo": 91.0,
+     "feito": 88.63,
+     "menorMelhor": false,
+     "situacao": "quase",
+     "motivo": "Outras"
+    },
+    {
+     "meta": "Atingir 77% de execução dos programas e projetos da Marinha do Brasil",
+     "indicador": "Índice de execução dos programas e projetos da Marinha do Brasil",
+     "percentual": false,
+     "alvo": 66.0,
+     "feito": 60.32,
+     "menorMelhor": false,
+     "situacao": "nao",
+     "motivo": "Insuficiência Orçamentária (falta de recursos orçamentários)"
+    },
+    {
+     "meta": "Alcançar o percentual de variáveis monitoradas com índice igual ou superior a 70%",
+     "indicador": "Percentual de variáveis monitoradas",
+     "percentual": true,
+     "alvo": 70.0,
+     "feito": 83.0,
+     "menorMelhor": false,
+     "situacao": "cumprida",
+     "motivo": "Não Há Restrições"
+    },
+    {
+     "meta": "Participar de 100% das reuniões como membro consultivo do ATCM - Antarctic Treaty Consultative Meeting",
+     "indicador": "Participação nas Reuniões Consultivas do Tratado da Antártica (ATCM)",
+     "percentual": false,
+     "alvo": 100.0,
+     "feito": 100.0,
+     "menorMelhor": false,
+     "situacao": "cumprida",
+     "motivo": "Não Há Restrições"
+    },
+    {
+     "meta": "Alcançar o percentual de variáveis monitoradas com índice igual ou superior a 70%",
+     "indicador": "Percentual de variáveis monitoradas",
+     "percentual": true,
+     "alvo": 60.0,
+     "feito": 56.0,
+     "menorMelhor": false,
+     "situacao": "nao",
+     "motivo": "Insuficiência Orçamentária (falta de recursos orçamentários)"
+    },
+    {
+     "meta": "Alcançar o percentual de variáveis monitoradas com índice igual ou superior a 50%",
+     "indicador": "Percentual de variáveis monitoradas",
+     "percentual": true,
+     "alvo": 8.0,
+     "feito": 50.0,
+     "menorMelhor": false,
+     "situacao": "duvidosa",
+     "motivo": "Não Há Restrições"
+    }
+   ]
+  },
+  "53000": {
+   "nome": "Ministério da Integração e do Desenvolvimento Regional",
+   "metas": [
+    {
+     "meta": "Percentual de municípios com ações de adaptação a eventos hidrológicos extremos",
+     "indicador": "Percentual de municípios com ações de adaptação a eventos hidrológicos extremos",
+     "percentual": true,
+     "alvo": 25.0,
+     "feito": 20.0,
+     "menorMelhor": false,
+     "situacao": "nao",
+     "motivo": "Restrição de Pessoal (falta de pessoal ou falta de capacitação)"
+    },
+    {
+     "meta": "Ampliar em até 8% a renda bruta das famílias beneficiadas até 2027",
+     "indicador": "Variação da renda familiar bruta das famílias beneficiadas",
+     "percentual": false,
+     "alvo": 0.0,
+     "feito": 0.0,
+     "menorMelhor": false,
+     "situacao": "cumprida",
+     "motivo": "Insuficiência Orçamentária (falta de recursos orçamentários)"
+    },
+    {
+     "meta": "Ampliar em até 20% a cobertura territorial dos instrumentos de planejamento da PNDR em implementação",
+     "indicador": "Percentual das áreas prioritárias da PNDR com instrumentos de planejamento em implementação",
+     "percentual": true,
+     "alvo": 4.0,
+     "feito": 0.0,
+     "menorMelhor": false,
+     "situacao": "nao",
+     "motivo": "Falhas de Articulação institucional"
+    },
+    {
+     "meta": "Manter o Índice de contratações nas tipologias da PNDR com recursos dos FCFs acima de 60%",
+     "indicador": "Índice de contratações nas tipologias da PNDR com recursos dos FCFs",
+     "percentual": false,
+     "alvo": 60.0,
+     "feito": 73.5,
+     "menorMelhor": false,
+     "situacao": "cumprida",
+     "motivo": "Outras"
+    },
+    {
+     "meta": "Alcançar a proporção de 41,78% de municípios nas faixas “Alta” e “Intermediária Avançada” do Índice de Capacidade Municipal na Gestão de Riscos de Desastres",
+     "indicador": "Proporção dos municípios nas faixas ?Alta? e ?Intermediária Avançada? do Índice de Capacidade Municipal na Gestão de Riscos e de Desastres",
+     "percentual": true,
+     "alvo": 41.35,
+     "feito": 33.07,
+     "menorMelhor": false,
+     "situacao": "nao",
+     "motivo": "Não Há Restrições"
+    },
+    {
+     "meta": "Aumentar a agilidade na liberação de recursos previstos na Lei 12.340/2010 para assistência humanitária",
+     "indicador": "Tempo médio ajustado entre a solicitação de recursos e a transferência de recursos para assistência humanitária",
+     "percentual": false,
+     "alvo": 22.75,
+     "feito": 25.02,
+     "menorMelhor": true,
+     "situacao": "nao",
+     "motivo": "Não Há Restrições"
+    },
+    {
+     "meta": "Beneficiar um área total de 666.915h por ações de revitalização de bacias hidrográficas",
+     "indicador": "Área total beneficiada por ações de revitalização de bacias hidrográficas",
+     "percentual": false,
+     "alvo": 45821.0,
+     "feito": 9891.6,
+     "menorMelhor": false,
+     "situacao": "nao",
+     "motivo": "Insuficiência Orçamentária (falta de recursos orçamentários); Falhas de Articulação institucional"
+    },
+    {
+     "meta": "Ampliar a área irrigada anual que utiliza águas outorgadas de domínio da União",
+     "indicador": "Estimativa de incremento anual de área irrigada com base nas autorizações de uso das águas de domínio da União",
+     "percentual": false,
+     "alvo": 383433.21,
+     "feito": 277683.17,
+     "menorMelhor": false,
+     "situacao": "nao",
+     "motivo": "Outras"
+    },
+    {
+     "meta": "Ampliar a oferta hídrica nos municípios com Índice de Segurança Hídrica, na dimensão humana, mínimo ou baixo beneficiados",
+     "indicador": "Quantidade de municípios com Índice de Segurança Hídrica (ISH) baixo ou crítico na dimensão humana beneficiados com ampliação da oferta hídrica",
+     "percentual": false,
+     "alvo": 100.0,
+     "feito": 135.0,
+     "menorMelhor": false,
+     "situacao": "cumprida",
+     "motivo": "-"
+    },
+    {
+     "meta": "Manter o nível de stress hídrico em níveis seguros",
+     "indicador": "Nível de stress hídrico: proporção das retiradas de água doce em relação ao total dos recursos de água doce disponíveis",
+     "percentual": false,
+     "alvo": 2.0,
+     "feito": 1.65,
+     "menorMelhor": true,
+     "situacao": "cumprida",
+     "motivo": "Não Há Restrições"
+    }
+   ]
+  },
+  "54000": {
+   "nome": "Ministério do Turismo",
+   "metas": [
+    {
+     "meta": "Aumento do número de empregos formais no setor de turismo",
+     "indicador": "Número de empregos formais no setor de turismo",
+     "percentual": false,
+     "alvo": 2046092.0,
+     "feito": 2324377.0,
+     "menorMelhor": false,
+     "situacao": "cumprida",
+     "motivo": "Não Há Restrições"
+    },
+    {
+     "meta": "Ampliar o turismo doméstico de 52 milhões de viagens para 55 milhões de viagens até 2027",
+     "indicador": "Número de viagens domésticas",
+     "percentual": false,
+     "alvo": 52000000.0,
+     "feito": null,
+     "menorMelhor": false,
+     "situacao": "sem-dado",
+     "motivo": "Falhas de implementação"
+    },
+    {
+     "meta": "Aumentar a chegada anual de turistas estrangeiros no Brasil para 8,1 milhões, até 2027",
+     "indicador": "Entrada anual de turistas estrangeiros no Brasil",
+     "percentual": false,
+     "alvo": 7000000.0,
+     "feito": 6773619.0,
+     "menorMelhor": false,
+     "situacao": "quase",
+     "motivo": "Outras"
+    }
+   ]
+  },
+  "55000": {
+   "nome": "Ministério do Desenvolvimento e Assistência Social, Família e Combate à Fome",
+   "metas": [
+    {
+     "meta": "Pessoas encaminhadas para cursos de qualificação ou para vagas de emprego formal da população entre 16 a 65 anos inscritas no Cadastro Único",
+     "indicador": "Número de pessoas da população entre 16 a 65 anos inscritas no Cadastro Único matriculadas em cursos de qualificação ou encaminhadas para vagas de emprego",
+     "percentual": false,
+     "alvo": 10000.0,
+     "feito": 7487.0,
+     "menorMelhor": false,
+     "situacao": "nao",
+     "motivo": "Não Há Restrições"
+    },
+    {
+     "meta": "Nº de pessoas de 16 a 65 anos inscritas no Cadastro Único que realizarem operação de microcrédito ou com vagas oferecidas em formação empreendedora",
+     "indicador": "Nº de pessoas, entre 16 a 65 anos inscritas no Cadastro Único, encaminhadas para cursos de formação empreendedora ou que realizarem operações de microcrédito",
+     "percentual": false,
+     "alvo": 201500.0,
+     "feito": 7487.0,
+     "menorMelhor": false,
+     "situacao": "duvidosa",
+     "motivo": "Insuficiência Orçamentária (falta de recursos orçamentários)"
+    },
+    {
+     "meta": "Garantir o atendimento do PBF para as famílias com perfil de permanência no Programa",
+     "indicador": "Percentual de atendimento das famílias com perfil do PBF (razão entre o número de famílias beneficiárias do PBF e a estimativa de famílias com perfil de permanência do PBF, calculada com base na PNADC",
+     "percentual": true,
+     "alvo": 100.0,
+     "feito": 100.93,
+     "menorMelhor": false,
+     "situacao": "cumprida",
+     "motivo": "Não Há Restrições"
+    },
+    {
+     "meta": "Elevar a taxa de acompanhamento das crianças e adolescentes de 4 a 17 anos para 80% até ao final de 2027",
+     "indicador": "Taxa de acompanhamento educacional de crianças e adolescentes de 4 a 17 anos beneficiárias do PBF",
+     "percentual": false,
+     "alvo": 70.0,
+     "feito": 86.0,
+     "menorMelhor": false,
+     "situacao": "cumprida",
+     "motivo": "Não Há Restrições"
+    },
+    {
+     "meta": "Elevar a taxa de acompanhamento das crianças de até 7 anos incompletos e mulheres nas condicionalidades da saúde para 82% até ao final de 2027",
+     "indicador": "Taxa de acompanhamento de saúde de crianças de 0 a 7 anos incompletos e mulheres beneficiárias do PBF",
+     "percentual": false,
+     "alvo": 79.0,
+     "feito": 81.1,
+     "menorMelhor": false,
+     "situacao": "cumprida",
+     "motivo": "Não Há Restrições"
+    },
+    {
+     "meta": "Aumentar o percentual de municípios que recebem recursos do IGDM-PBF",
+     "indicador": "Percentual de municípios que recebem recursos do IGDM-PBF",
+     "percentual": true,
+     "alvo": 94.0,
+     "feito": 98.24,
+     "menorMelhor": false,
+     "situacao": "cumprida",
+     "motivo": "Não Há Restrições"
+    },
+    {
+     "meta": "Ampliar para 86% o nível de informações atualizadas das famílias de baixa renda no Cadastro Único até 2027",
+     "indicador": "Percentual de famílias de baixa renda no Cadastro Único com informações atualizadas (Taxa de Atualização Cadastral)",
+     "percentual": true,
+     "alvo": 84.0,
+     "feito": 87.57,
+     "menorMelhor": false,
+     "situacao": "cumprida",
+     "motivo": "Não Há Restrições"
+    },
+    {
+     "meta": "Ampliar para 90% a documentação satisfatória na Wiki-ID, com pelo menos a descrição do programa e dos indicadores referentes ao Planejamento Estratégico, dos programas do MDS que compõem o Planejamento Estratégico até 2027",
+     "indicador": "Proporção de programas do MDS que estão no Planejamento Estratégico com documentação na Wiki-ID",
+     "percentual": true,
+     "alvo": 60.0,
+     "feito": 72.0,
+     "menorMelhor": false,
+     "situacao": "cumprida",
+     "motivo": "Não Há Restrições"
+    },
+    {
+     "meta": "Ampliar a cobertura de famílias com renda de até ½ salário-mínimo inscritas no Cadastro Único por unidades CRAS",
+     "indicador": "Percentual de famílias com renda de até ½ salário-mínimo inscritas no Cadastro Único, cobertas por unidades CRAS",
+     "percentual": true,
+     "alvo": 69.0,
+     "feito": 74.71,
+     "menorMelhor": false,
+     "situacao": "cumprida",
+     "motivo": "Não Há Restrições"
+    },
+    {
+     "meta": "Ampliar a oferta de serviços de Proteção Social Especial nos municípios brasileiros",
+     "indicador": "Percentual de municípios com presença de serviços e unidades de Proteção Social Especial (PSE) de Média ou Alta Complexidades",
+     "percentual": true,
+     "alvo": 68.0,
+     "feito": 78.63,
+     "menorMelhor": false,
+     "situacao": "cumprida",
+     "motivo": "-"
+    },
+    {
+     "meta": "Ampliar o número de municípios aderidos ao Programa Primeira Infância no SUAS/Criança Feliz em relação ao quantitativo total de municípios elegíveis ao Programa",
+     "indicador": "Percentual de municípios com adesão ao Programa Primeira Infância no SUAS/Criança Feliz, em relação ao quantitativo de municípios elegíveis ao Programa",
+     "percentual": true,
+     "alvo": 70.0,
+     "feito": 75.12,
+     "menorMelhor": false,
+     "situacao": "cumprida",
+     "motivo": "Outras"
+    },
+    {
+     "meta": "Reduzir o tempo de concessão dos benefícios, agilizando o acesso dos requerentes ao BPC",
+     "indicador": "Tempo Médio de Concessão (TMC) para o BPC (PcD e Idoso)",
+     "percentual": false,
+     "alvo": 133.0,
+     "feito": 83.0,
+     "menorMelhor": true,
+     "situacao": "cumprida",
+     "motivo": "-"
+    },
+    {
+     "meta": "Aumentar a quantidade de municípios com preenchimento dos sistemas de registro e monitoramento do artigo 30 da LOAS",
+     "indicador": "Percentual de municípios com preenchimento dos sistemas de registro e monitoramento dos requisitos do Art. 30 da LOAS (Conselho, Fundo e Plano de Assistência Social)",
+     "percentual": true,
+     "alvo": 50.0,
+     "feito": 94.901,
+     "menorMelhor": false,
+     "situacao": "cumprida",
+     "motivo": "Não Há Restrições"
+    },
+    {
+     "meta": "Reduzir o número de famílias rurais do Cadastro Único sem acesso à água",
+     "indicador": "Número de famílias rurais do Cadastro Único sem acesso à água",
+     "percentual": false,
+     "alvo": 945000.0,
+     "feito": 942495.0,
+     "menorMelhor": true,
+     "situacao": "cumprida",
+     "motivo": "Não Há Restrições"
+    },
+    {
+     "meta": "Aumentar em 2,3 pontos percentuais o percentual das famílias rurais atendidas do Cadastro Único com ações de inclusão produtiva, em especial o Programa de Fomento às Atividades Produtivas Rurais",
+     "indicador": "Percentual de famílias rurais do Cadastro Único atendidas com ações de inclusão produtiva, em especial o Programa de Fomento às Atividades Produtivas Rurais",
+     "percentual": true,
+     "alvo": 5.47,
+     "feito": 5.8,
+     "menorMelhor": false,
+     "situacao": "cumprida",
+     "motivo": "Não Há Restrições"
+    },
+    {
+     "meta": "Ampliar a participação dos grupos prioritários no mercado local com envolvimento da sociedade civil",
+     "indicador": "Percentual de agricultores (as) familiares dos grupos prioritários contemplados no PAA",
+     "percentual": true,
+     "alvo": 55.0,
+     "feito": null,
+     "menorMelhor": false,
+     "situacao": "sem-dado",
+     "motivo": "Outras"
+    },
+    {
+     "meta": "Ampliar o consumo regular de frutas e hortaliças na população adulta brasileira",
+     "indicador": "Consumo de alimentos saudáveis",
+     "percentual": false,
+     "alvo": 35.0,
+     "feito": null,
+     "menorMelhor": false,
+     "situacao": "sem-dado",
+     "motivo": "Outras"
+    },
+    {
+     "meta": "Firmar Pactos de Gestão",
+     "indicador": "Número de Pactos de Gestão firmados",
+     "percentual": false,
+     "alvo": 10.0,
+     "feito": 0.0,
+     "menorMelhor": false,
+     "situacao": "nao",
+     "motivo": "Outras"
+    },
+    {
+     "meta": "Ampliar a quantidade de Pessoas beneficiadas em Entidades de Apoio e Acolhimento Atuantes em Álcool e Outras Drogas até 2027",
+     "indicador": "Número de Pessoas beneficiadas em Entidades de Apoio e Acolhimento Atuantes em Álcool e Outras Drogas",
+     "percentual": false,
+     "alvo": 30000.0,
+     "feito": 20840.0,
+     "menorMelhor": false,
+     "situacao": "nao",
+     "motivo": "Outras"
+    },
+    {
+     "meta": "Publicar relatórios de monitoramento do Plano Nacional de Cuidados",
+     "indicador": "Número de relatórios de monitoramento do Plano Nacional de Cuidados publicados",
+     "percentual": false,
+     "alvo": 1.0,
+     "feito": 0.0,
+     "menorMelhor": false,
+     "situacao": "nao",
+     "motivo": "Não Há Restrições"
+    },
+    {
+     "meta": "Implementar iniciativas que contribuam para a conscientização e mudança cultural sobre o tema dos cuidados",
+     "indicador": "Número de iniciativas (campanhas, eventos, seminários e premiações) de conscientização realizadas",
+     "percentual": false,
+     "alvo": 3.0,
+     "feito": 3.0,
+     "menorMelhor": false,
+     "situacao": "cumprida",
+     "motivo": "Não Há Restrições"
+    }
+   ]
+  },
+  "56000": {
+   "nome": "Ministério das Cidades",
+   "metas": [
+    {
+     "meta": "Elevar o percentual de municípios com planos de mobilidade urbana elaborados",
+     "indicador": "Percentual de municípios com Plano de Mobilidade Urbana elaborado dentre aqueles considerados obrigatórios",
+     "percentual": true,
+     "alvo": 1.05,
+     "feito": 1.88,
+     "menorMelhor": false,
+     "situacao": "cumprida",
+     "motivo": "Não Há Restrições"
+    },
+    {
+     "meta": "Elevar o percentual de municípios com investimento e financiamento em empreendimentos de mobilidade urbana",
+     "indicador": "Percentual de municípios com investimento e financiamento em empreendimentos de mobilidade urbana",
+     "percentual": true,
+     "alvo": 1.35,
+     "feito": 41.97,
+     "menorMelhor": false,
+     "situacao": "duvidosa",
+     "motivo": "Marco Legal inadequado ou entrave em legislação correlata"
+    },
+    {
+     "meta": "Elevar o percentual de renovação da frota financiada dos sistemas de transporte público coletivo urbano nos municípios beneficiados",
+     "indicador": "Percentual de renovação da frota",
+     "percentual": true,
+     "alvo": 6.3,
+     "feito": 13.93,
+     "menorMelhor": false,
+     "situacao": "cumprida",
+     "motivo": "Não Há Restrições"
+    },
+    {
+     "meta": "Reduzir o déficit habitacional quantitativo",
+     "indicador": "Déficit habitacional quantitativo",
+     "percentual": false,
+     "alvo": 5832993.0,
+     "feito": 6215313.0,
+     "menorMelhor": true,
+     "situacao": "nao",
+     "motivo": "Outras"
+    },
+    {
+     "meta": "Contratar operações por meio de parcerias com estados e municípios nas linhas do MCMV",
+     "indicador": "Operações contratadas, em parceria com estados e municípios, nas linhas do MCMV",
+     "percentual": false,
+     "alvo": 20.0,
+     "feito": 29.0,
+     "menorMelhor": false,
+     "situacao": "cumprida",
+     "motivo": "Não Há Restrições"
+    },
+    {
+     "meta": "Manter o percentual de conformidade do PBQP-H",
+     "indicador": "Conformidade dos materiais, componentes e sistemas construtivos das empresas de serviços e obras com certificação do Sistema de Gestão da Qualidade, no âmbito do Programa PBQPH",
+     "percentual": false,
+     "alvo": 90.0,
+     "feito": null,
+     "menorMelhor": false,
+     "situacao": "sem-dado",
+     "motivo": "Falhas de implementação"
+    },
+    {
+     "meta": "Contratar operações por meio de arranjos institucionais e mecanismos de financiamento inovadores",
+     "indicador": "Projetos-piloto inovadores realizados em parceria com estados, municípios, órgãos e entidades públicos e privados",
+     "percentual": false,
+     "alvo": 1.0,
+     "feito": 1.0,
+     "menorMelhor": false,
+     "situacao": "cumprida",
+     "motivo": "Não Há Restrições"
+    },
+    {
+     "meta": "Elevar a participação do PIB da Construção Civil no PIB total",
+     "indicador": "Participação do Produto Interno Bruto da Construção Civil no Produto Interno Bruto (PIB) Total",
+     "percentual": false,
+     "alvo": 3.22,
+     "feito": 5.9,
+     "menorMelhor": false,
+     "situacao": "cumprida",
+     "motivo": "Não Há Restrições"
+    },
+    {
+     "meta": "Elevar o percentual de domicílios urbanos abastecidos com água por rede de distribuição ou por poço ou nascente",
+     "indicador": "Percentual de domicílios urbanos abastecidos com água por rede de distribuição ou por poço ou nascente",
+     "percentual": true,
+     "alvo": 97.4,
+     "feito": 98.0,
+     "menorMelhor": false,
+     "situacao": "cumprida",
+     "motivo": "-"
+    },
+    {
+     "meta": "Elevar o percentual de domicílios rurais atendidos por solução ou sistema adequados de esgotamento sanitário",
+     "indicador": "Percentual de domicílios rurais abastecidos com água por rede de distribuição ou por poço ou nascente",
+     "percentual": true,
+     "alvo": 74.6,
+     "feito": 74.3,
+     "menorMelhor": false,
+     "situacao": "quase",
+     "motivo": "Outras"
+    },
+    {
+     "meta": "Elevar o percentual de domicílios urbanos servidos por rede coletora ou fossa séptica para os excretas ou esgotos sanitários",
+     "indicador": "Percentual de domicílios urbanos servidos por rede coletora ou fossa séptica para os excretas ou esgotos sanitários",
+     "percentual": true,
+     "alvo": 85.1,
+     "feito": 84.7,
+     "menorMelhor": false,
+     "situacao": "quase",
+     "motivo": "Outras"
+    },
+    {
+     "meta": "Elevar o percentual de domicílios rurais servidos por rede coletora ou fossa séptica para os excretas ou esgotos sanitários",
+     "indicador": "Percentual de domicílios rurais servidos por rede coletora ou fossa séptica para os excretas ou esgotos sanitários ou outras soluções adequadas",
+     "percentual": true,
+     "alvo": 40.7,
+     "feito": 26.0,
+     "menorMelhor": false,
+     "situacao": "nao",
+     "motivo": "Outras"
+    },
+    {
+     "meta": "Elevar o percentual de domicílios não sujeitos a risco de inundações na área urbana",
+     "indicador": "Parcela de domicílios não sujeitos á situação de risco de inundação (SNIS)",
+     "percentual": false,
+     "alvo": 96.45,
+     "feito": 95.7,
+     "menorMelhor": false,
+     "situacao": "quase",
+     "motivo": "Outras"
+    },
+    {
+     "meta": "Ampliar proporção de resíduos sólidos urbanos coletados com destinação final adequada",
+     "indicador": "Proporção de Resíduos Sólidos Urbanos Coletados com destinação final adequada",
+     "percentual": true,
+     "alvo": 76.86,
+     "feito": 73.7,
+     "menorMelhor": false,
+     "situacao": "quase",
+     "motivo": "Outras"
+    },
+    {
+     "meta": "Elevar o percentual de municípios com Plano Municipal de Saneamento Básico",
+     "indicador": "Porcentagem de municípios com planos de saneamento básico (SNIS)",
+     "percentual": false,
+     "alvo": 54.9,
+     "feito": 45.3,
+     "menorMelhor": false,
+     "situacao": "nao",
+     "motivo": "Outras"
+    },
+    {
+     "meta": "Aumento do número de pessoas beneficiadas por projetos de qualificação urbana integrada",
+     "indicador": "Número de pessoas beneficiadas por intervenção urbanística - Total",
+     "percentual": false,
+     "alvo": 100000.0,
+     "feito": 3381059.0,
+     "menorMelhor": false,
+     "situacao": "duvidosa",
+     "motivo": "Não Há Restrições"
+    },
+    {
+     "meta": "Aumentar o número percentual de propostas apresentadas com enquadramento imediato aos programas do Ministério das Cidades",
+     "indicador": "Percentual de propostas encaminhadas à Plataforma Transferegov.br com enquadramento imediato, em relação ao total de propostas encaminhadas, relacionadas aos Programas do Ministério das Cidades",
+     "percentual": true,
+     "alvo": 33.0,
+     "feito": 10.16,
+     "menorMelhor": false,
+     "situacao": "nao",
+     "motivo": "Outras"
+    },
+    {
+     "meta": "Incluir temas relacionados à adaptação das cidades à mudança do clima e à transformação digital nos planos diretores e outros instrumentos de planejamento e gestão urbanos municipais ou interfederativos",
+     "indicador": "Número de cidades médias, cidades grandes e regiões metropolitanas com ações e instrumentos de planejamento que incluam adaptação das cidades à mudança do clima e à transformação digital",
+     "percentual": false,
+     "alvo": 20.0,
+     "feito": 0.0,
+     "menorMelhor": false,
+     "situacao": "nao",
+     "motivo": "Outras"
+    },
+    {
+     "meta": "Atender aglomerados subnormais com a ampliação de políticas públicas",
+     "indicador": "Taxa de Ampliação do Acesso de Políticas Públicas nas Periferias Urbanas",
+     "percentual": false,
+     "alvo": 0.97,
+     "feito": 0.14,
+     "menorMelhor": false,
+     "situacao": "nao",
+     "motivo": "Outras"
+    },
+    {
+     "meta": "Reduzir o crescimento da inadequação de domicílios",
+     "indicador": "Número de domicílios com pelo menos uma inadequação (redução do crescimento)",
+     "percentual": false,
+     "alvo": 26954503.0,
+     "feito": 26510673.0,
+     "menorMelhor": true,
+     "situacao": "cumprida",
+     "motivo": "Não Há Restrições"
+    },
+    {
+     "meta": "Apoiar iniciativas de participação popular em aglomerados subnormais e entorno imediato",
+     "indicador": "Taxa de Participação Social nos aglomerados subnormais",
+     "percentual": false,
+     "alvo": 7.0,
+     "feito": 25.0,
+     "menorMelhor": false,
+     "situacao": "cumprida",
+     "motivo": "Não Há Restrições"
+    }
+   ]
+  },
+  "58000": {
+   "nome": "Ministério da Pesca e Aquicultura",
+   "metas": [
+    {
+     "meta": "Crescimento de 10% da produção de pescado",
+     "indicador": "Produção de Pescado",
+     "percentual": false,
+     "alvo": 1332500.0,
+     "feito": null,
+     "menorMelhor": false,
+     "situacao": "sem-dado",
+     "motivo": "Outras"
+    },
+    {
+     "meta": "Crescimento em 20% do Índice de Ordenamento Pesqueiro e Aquícola",
+     "indicador": "Índice de Ordenamento Pesqueiro e Aquícola",
+     "percentual": false,
+     "alvo": 29.0,
+     "feito": 0.0,
+     "menorMelhor": false,
+     "situacao": "nao",
+     "motivo": "Outras"
+    }
+   ]
+  },
+  "63000": {
+   "nome": "Advocacia-Geral da União",
+   "metas": [
+    {
+     "meta": "A Taxa de Satisfação dos órgãos e entidades assessorados é medida por meio de pesquisa realizada anualmente ,com todos os órgãos e entidades, que avaliam, além de aspectos específicos da consultoria e assessoramento, uma percepção geral dos serviço prestados, em uma escala de 0 a 10",
+     "indicador": "Taxa de Satisfação dos Órgãos e Entidades Assessorados",
+     "percentual": false,
+     "alvo": 8.0,
+     "feito": 8.65,
+     "menorMelhor": false,
+     "situacao": "cumprida",
+     "motivo": "-"
+    },
+    {
+     "meta": "A taxa de redução de litígios (%) é calculada a partir do volume de atividades de acordos e de redução unilateral de litígios lançados no encerramento das tarefas nos processos judiciais",
+     "indicador": "Taxa de Redução de Litígios",
+     "percentual": false,
+     "alvo": 14.5,
+     "feito": 19.0,
+     "menorMelhor": false,
+     "situacao": "cumprida",
+     "motivo": "-"
+    },
+    {
+     "meta": "A taxa de sucesso judicial (%) é calculada a partir do volume de atividades no Sapiens que registram decisões judiciais favoráveis em relação ao total de atividades relacionadas a decisões judiciais registradas nos processos. Leva em consideração apenas as atividades que encerram as tarefas",
+     "indicador": "Taxa de Sucesso Judicial",
+     "percentual": false,
+     "alvo": 63.9,
+     "feito": 68.8,
+     "menorMelhor": false,
+     "situacao": "cumprida",
+     "motivo": "-"
+    }
+   ]
+  },
+  "65000": {
+   "nome": "Ministério das Mulheres",
+   "metas": [
+    {
+     "meta": "Organismos de Políticas para Mulheres restruturados com capacidade de execução de políticas públicas para mulheres de forma eficiente, eficácia e efetiva",
+     "indicador": "Organismo de Políticas para Mulheres - OPM reestruturados",
+     "percentual": false,
+     "alvo": 300.0,
+     "feito": 997.0,
+     "menorMelhor": false,
+     "situacao": "cumprida",
+     "motivo": "Não Há Restrições"
+    },
+    {
+     "meta": "Realizar ações de incentivo e definições de estratégias para promover a ampliação da participação das mulheres nos espaços de poder e decisão, nas esferas pública e privada",
+     "indicador": "Participação das mulheres nos espaços de poder e decisão",
+     "percentual": false,
+     "alvo": 39.0,
+     "feito": 49.0,
+     "menorMelhor": false,
+     "situacao": "cumprida",
+     "motivo": "Não Há Restrições"
+    },
+    {
+     "meta": "Ações de prevenção de enfrentamento a todo tipo de violência contra as mulheres",
+     "indicador": "Número de ações de prevenção",
+     "percentual": false,
+     "alvo": 44.0,
+     "feito": 73.0,
+     "menorMelhor": false,
+     "situacao": "cumprida",
+     "motivo": "Não Há Restrições"
+    },
+    {
+     "meta": "Unidades de atendimentos criadas",
+     "indicador": "Unidades de Atendimentos às Mulheres Vítimas de Violência criadas",
+     "percentual": false,
+     "alvo": 20.0,
+     "feito": 18.0,
+     "menorMelhor": false,
+     "situacao": "nao",
+     "motivo": "Não Há Restrições"
+    },
+    {
+     "meta": "Busca identificar o índice de participação das mulheres no mercado de trabalho",
+     "indicador": "Taxa de formalização das mulheres no mercado de trabalho",
+     "percentual": false,
+     "alvo": 41.7,
+     "feito": 41.7,
+     "menorMelhor": false,
+     "situacao": "cumprida",
+     "motivo": "Não Há Restrições"
+    },
+    {
+     "meta": "Busca identificar a evolução do poder de compra das mulheres, com base no crescimento percentual do rendimento habitual real usando o INPC como deflator",
+     "indicador": "Incremento percentual no rendimento real do trabalho das mulheres",
+     "percentual": false,
+     "alvo": 0.7,
+     "feito": null,
+     "menorMelhor": false,
+     "situacao": "sem-dado",
+     "motivo": "Não Há Restrições"
+    }
+   ]
+  },
+  "67000": {
+   "nome": "Ministério da Igualdade Racial",
+   "metas": [
+    {
+     "meta": "Mecanismos criados",
+     "indicador": "Número de Mecanismos criados",
+     "percentual": false,
+     "alvo": 6.0,
+     "feito": 4.0,
+     "menorMelhor": false,
+     "situacao": "nao",
+     "motivo": "Restrição de Pessoal (falta de pessoal ou falta de capacitação)"
+    },
+    {
+     "meta": "Ações realizadas",
+     "indicador": "Número de ações realizadas",
+     "percentual": false,
+     "alvo": 2.0,
+     "feito": 2.0,
+     "menorMelhor": false,
+     "situacao": "cumprida",
+     "motivo": "Não Há Restrições"
+    },
+    {
+     "meta": "Atingir 163 municípios que concentram mortes violentas intencionais, alcançando 25% deles anualmente, de maneira escalonada, de 2024 a 2027",
+     "indicador": "Número de municípios com ações de promoção da saúde da juventude negra realizadas",
+     "percentual": false,
+     "alvo": 41.0,
+     "feito": 0.0,
+     "menorMelhor": false,
+     "situacao": "nao",
+     "motivo": "Não Há Restrições"
+    },
+    {
+     "meta": "Ações de letramento racial apoiadas",
+     "indicador": "Quantidade de ações apoiadas",
+     "percentual": false,
+     "alvo": 1.0,
+     "feito": 0.0,
+     "menorMelhor": false,
+     "situacao": "nao",
+     "motivo": "Restrição de Pessoal (falta de pessoal ou falta de capacitação)"
+    },
+    {
+     "meta": "Reduzir a diferença entre a média de anos de estudo da população branca e da população negra com 25 anos de idade",
+     "indicador": "Diferença entre a média de anos de estudo da população branca e da população negra com 25 anos de idade",
+     "percentual": false,
+     "alvo": 1.6,
+     "feito": null,
+     "menorMelhor": true,
+     "situacao": "sem-dado",
+     "motivo": "Outras"
+    },
+    {
+     "meta": "Ampliar ocupação de pessoas negras em cargos em comissão e funções de confiança no Executivo Federal",
+     "indicador": "Taxa de ocupação de pessoas negras em cargos em comissão e funções de confiança no Executivo Federal",
+     "percentual": false,
+     "alvo": 30.0,
+     "feito": 30.4,
+     "menorMelhor": false,
+     "situacao": "cumprida",
+     "motivo": "Não Há Restrições"
+    },
+    {
+     "meta": "Nível de ocupação das pessoas negras no mercado de trabalho formal",
+     "indicador": "Nível de ocupação das pessoas negras no mercado de trabalho formal",
+     "percentual": false,
+     "alvo": 54.9,
+     "feito": 53.0,
+     "menorMelhor": false,
+     "situacao": "quase",
+     "motivo": "Não Há Restrições"
+    },
+    {
+     "meta": "Estratégias implementadas",
+     "indicador": "Estratégia de gestão implementada",
+     "percentual": false,
+     "alvo": 1.0,
+     "feito": 1.0,
+     "menorMelhor": false,
+     "situacao": "cumprida",
+     "motivo": "Não Há Restrições"
+    },
+    {
+     "meta": "Número de municípios que aderiram",
+     "indicador": "Adesões realizadas",
+     "percentual": false,
+     "alvo": 150.0,
+     "feito": 58.0,
+     "menorMelhor": false,
+     "situacao": "nao",
+     "motivo": "Estrutura Organizacional inadequada (Sistema, espaço físico); Outras"
+    },
+    {
+     "meta": "Ferramenta nacional de recebimento e encaminhamento de denúncia de racismo implementada",
+     "indicador": "Quantidade de ferramentadas implementadas",
+     "percentual": false,
+     "alvo": 1.0,
+     "feito": 1.0,
+     "menorMelhor": false,
+     "situacao": "cumprida",
+     "motivo": "Não Há Restrições"
+    },
+    {
+     "meta": "Ações de combate ao racismo",
+     "indicador": "Quantidade de ações de combate ao racismo no esporte realizadas",
+     "percentual": false,
+     "alvo": 1.0,
+     "feito": 0.0,
+     "menorMelhor": false,
+     "situacao": "nao",
+     "motivo": "Restrição de Pessoal (falta de pessoal ou falta de capacitação); Falhas de implementação"
+    },
+    {
+     "meta": "Ações de enfrentamento do racismo ambiental",
+     "indicador": "Quantidade de ações destinadas ao enfrentamento do racismo ambiental",
+     "percentual": false,
+     "alvo": 1.0,
+     "feito": 1.0,
+     "menorMelhor": false,
+     "situacao": "cumprida",
+     "motivo": "Não Há Restrições"
+    },
+    {
+     "meta": "Ações destinadas a apoiar a regularização fundiária",
+     "indicador": "Quantidade de ações destinadas a apoiar a regularização fundiária para a população negra",
+     "percentual": false,
+     "alvo": 1.0,
+     "feito": 0.0,
+     "menorMelhor": false,
+     "situacao": "nao",
+     "motivo": "Insuficiência Orçamentária (falta de recursos orçamentários); Restrição de Pessoal (falta de pessoal ou falta de capacitação)"
+    },
+    {
+     "meta": "Implementar a política em mais municípios",
+     "indicador": "Número de municípios com a Política Nacional de Saúde Integral da População Negra implantada e implementada",
+     "percentual": false,
+     "alvo": 10.0,
+     "feito": 0.0,
+     "menorMelhor": false,
+     "situacao": "nao",
+     "motivo": "Falhas de implementação"
+    },
+    {
+     "meta": "Ações realizadas",
+     "indicador": "Quantidade de ações voltadas às comunidades relacionadas aos patrimônios afro-brasileiros e de matriz africana",
+     "percentual": false,
+     "alvo": 1.0,
+     "feito": 1.0,
+     "menorMelhor": false,
+     "situacao": "cumprida",
+     "motivo": "Não Há Restrições"
+    },
+    {
+     "meta": "Ações destinadas ao fortalecimento da atuação internacional do Brasil para o combate ao racismo",
+     "indicador": "Quantidade de ações destinadas ao fortalecimento da atuação internacional do Brasil para o combate ao racismo",
+     "percentual": false,
+     "alvo": 2.0,
+     "feito": 2.0,
+     "menorMelhor": false,
+     "situacao": "cumprida",
+     "motivo": "Não Há Restrições"
+    }
+   ]
+  },
+  "68000": {
+   "nome": "Ministério de Portos e Aeroportos",
+   "metas": [
+    {
+     "meta": "Ampliar para 151 o número de aeroportos regionais atendidos por transporte aéreo regular de passageiros e cargas",
+     "indicador": "Número de aeroportos, com mais de 2000 passageiros processados (chegadas e partidas), por ano",
+     "percentual": false,
+     "alvo": 125.0,
+     "feito": 119.0,
+     "menorMelhor": false,
+     "situacao": "quase",
+     "motivo": "Não Há Restrições"
+    },
+    {
+     "meta": "Ampliar para 127 milhões o número de usuários do transporte aéreo",
+     "indicador": "Número de passageiros transportados - transporte aéreo (regular e não regular) com origem no território nacional",
+     "percentual": false,
+     "alvo": 118000000.0,
+     "feito": 118576392.0,
+     "menorMelhor": false,
+     "situacao": "cumprida",
+     "motivo": "Não Há Restrições"
+    },
+    {
+     "meta": "Reduzir a intensidade de emissões de CO2 da aviação civil brasileira para no máximo 0,959 Kg.CO2/RTK em 2027",
+     "indicador": "Intensidade de emissões ? [Kg.CO2/RTK]: massa de emissões geradas ponderada pela quantidade de passageiros e carga transportados",
+     "percentual": false,
+     "alvo": 0.978,
+     "feito": 0.973,
+     "menorMelhor": true,
+     "situacao": "cumprida",
+     "motivo": "-"
+    },
+    {
+     "meta": "Manter o Indicador (Média móvel, dos últimos 5 anos, do número de acidentes anuais, por milhão de decolagens, envolvendo aeronaves do transporte aéreo regular brasileiro com peso máximo de decolagem acima de 5.700 kgf) em um patamar igual ou inferior ao da média no período de 2015 a 2019 da quantidade de acidentes anuais",
+     "indicador": "Média móvel, dos últimos 5 anos, do número de acidentes anuais, por milhão de decolagens, envolvendo aeronaves do transporte aéreo regular brasileiro com peso máximo de decolagem acima de 5.700 kgf",
+     "percentual": false,
+     "alvo": 2.54,
+     "feito": 1.79,
+     "menorMelhor": true,
+     "situacao": "cumprida",
+     "motivo": "-"
+    },
+    {
+     "meta": "Aumentar de 79 para 86 as instalações portuárias disponibilizadas",
+     "indicador": "Número de instalações portuárias (IP4) disponibilizadas",
+     "percentual": false,
+     "alvo": 79.0,
+     "feito": 79.0,
+     "menorMelhor": false,
+     "situacao": "cumprida",
+     "motivo": "Não Há Restrições"
+    },
+    {
+     "meta": "Manter e operar as instalações portuárias",
+     "indicador": "Percentual de instalações portuárias (IP4) em operação",
+     "percentual": true,
+     "alvo": 100.0,
+     "feito": 87.34,
+     "menorMelhor": false,
+     "situacao": "nao",
+     "motivo": "Outras"
+    },
+    {
+     "meta": "Atingir, até 2027, 22 mil km de vias economicamente navegadas",
+     "indicador": "Extensão (em km) das hidrovias economicamente navegadas",
+     "percentual": false,
+     "alvo": 19870.0,
+     "feito": 20125.0,
+     "menorMelhor": false,
+     "situacao": "cumprida",
+     "motivo": "Não Há Restrições"
+    },
+    {
+     "meta": "Atingir nível de saturação baixa nos portos",
+     "indicador": "Adequação do nível de saturação dos complexos portuários",
+     "percentual": false,
+     "alvo": 3.2,
+     "feito": null,
+     "menorMelhor": true,
+     "situacao": "sem-dado",
+     "motivo": "Outras"
+    },
+    {
+     "meta": "Atingir a média global do IGAP de 8,0",
+     "indicador": "Média global do Índice de Gestão das Autoridades Portuárias - IGAP",
+     "percentual": false,
+     "alvo": 7.25,
+     "feito": 7.5,
+     "menorMelhor": false,
+     "situacao": "cumprida",
+     "motivo": "-"
+    },
+    {
+     "meta": "Financiar a entrega de 264 empreendimentos",
+     "indicador": "Número de empreendimentos entregues",
+     "percentual": false,
+     "alvo": 66.0,
+     "feito": 107.0,
+     "menorMelhor": false,
+     "situacao": "cumprida",
+     "motivo": "Não Há Restrições"
+    }
+   ]
+  },
+  "81000": {
+   "nome": "Ministério dos Direitos Humanos e da Cidadania",
+   "metas": [
+    {
+     "meta": "Municípios com os maiores números de mortes de jovens negros, causadas por agressão, segundo os dados do DataSus",
+     "indicador": "Quantidade de municípios que tenham aderido ao Programa Integrado e Multissetorial de Serviço de Atenção aos Direitos Humanos da Juventude Negra",
+     "percentual": false,
+     "alvo": 40.0,
+     "feito": 0.0,
+     "menorMelhor": false,
+     "situacao": "nao",
+     "motivo": "Restrição de Pessoal (falta de pessoal ou falta de capacitação)"
+    },
+    {
+     "meta": "Número de concluintes de cursos na temática dos direitos das pessoas com deficiência disponibilizados pelo MDHC",
+     "indicador": "Número de concluintes de cursos na temática dos direitos das pessoas com deficiência disponibilizados pelo MDHC",
+     "percentual": false,
+     "alvo": 270.0,
+     "feito": 11239.0,
+     "menorMelhor": false,
+     "situacao": "duvidosa",
+     "motivo": "-"
+    },
+    {
+     "meta": "Calcular número de pessoas alcançadas pelas ações de enfrentamento à violência e à discriminação contra pessoas com deficiência",
+     "indicador": "Número de pessoas alcançadas pelas ações de enfrentamento à violência e à discriminação contra pessoas com deficiência",
+     "percentual": false,
+     "alvo": 500000.0,
+     "feito": 2940491.0,
+     "menorMelhor": false,
+     "situacao": "duvidosa",
+     "motivo": "-"
+    },
+    {
+     "meta": "Aferir percentual de Prédios Públicos com Diagnóstico de Acessibilidade realizado e plano de ação para correção dos problemas identificados",
+     "indicador": "Percentual de Prédios Públicos com Diagnóstico de Acessibilidade realizado e plano de ação para correção dos problemas identificados",
+     "percentual": true,
+     "alvo": 5.0,
+     "feito": null,
+     "menorMelhor": false,
+     "situacao": "sem-dado",
+     "motivo": "Falhas de Articulação institucional"
+    },
+    {
+     "meta": "Calcular o Número de Pessoas LGBTQIA+ atendidas pelo Programa de Integração Profissional",
+     "indicador": "Número de pessoas LGBTQIA+ atendidas pelo Programa de Integração Profissional",
+     "percentual": false,
+     "alvo": 6250.0,
+     "feito": 1605.0,
+     "menorMelhor": false,
+     "situacao": "nao",
+     "motivo": "Restrição de Pessoal (falta de pessoal ou falta de capacitação)"
+    },
+    {
+     "meta": "Calcular o Percentual de aumento do número de entidades que aderiram à Rede de Proteção, Promoção e Defesa das Pessoas LGBTQIA+, tendo como base o número de parcerias firmadas pela SLGBTQIA+ em 2023",
+     "indicador": "Percentual de aumento no número de parcerias e acordos para Proteção, Promoção e Defesa de direitos humanos firmados pela SNLGBTQIA+",
+     "percentual": true,
+     "alvo": 25.0,
+     "feito": 81.0,
+     "menorMelhor": false,
+     "situacao": "cumprida",
+     "motivo": "Não Há Restrições"
+    },
+    {
+     "meta": "Medir o número de estados com pontos de apoio com serviços gratuitos para a população em situação de rua",
+     "indicador": "Número de estados com pontos de apoio com serviços gratuitos para a população em situação de rua",
+     "percentual": false,
+     "alvo": 1.0,
+     "feito": 3.0,
+     "menorMelhor": false,
+     "situacao": "duvidosa",
+     "motivo": "Não Há Restrições"
+    },
+    {
+     "meta": "Mensurar quantidade de unidades habitacionais do Programa Moradia Primeiro disponibilizadas",
+     "indicador": "Quantidade de unidades habitacionais mobiliadas do Programa Moradia Primeiro disponibilizadas",
+     "percentual": false,
+     "alvo": 500.0,
+     "feito": 0.0,
+     "menorMelhor": false,
+     "situacao": "nao",
+     "motivo": "Insuficiência de recursos não orçamentários (Subsídios, FGTS, FAT, etc.)"
+    },
+    {
+     "meta": "Calcular o número de estados com mais de 10 municípios que criaram órgãos específicos de gestão das políticas de promoção, proteção e defesa dos direitos humanos da pessoa idosa",
+     "indicador": "Número de estados com mais de 10 municípios que criaram órgãos específicos de gestão das políticas de promoção, proteção e defesa dos direitos humanos da pessoa idosa",
+     "percentual": false,
+     "alvo": 10.0,
+     "feito": 0.0,
+     "menorMelhor": false,
+     "situacao": "nao",
+     "motivo": "Outras"
+    },
+    {
+     "meta": "Calcular número de pessoas alcançadas pelas atividades de fortalecimento da cultura de respeito e valorização dos DH da pessoa idosa e de ampliação do letramento digital",
+     "indicador": "Número de pessoas alcançadas pelas atividades de fortalecimento da cultura de respeito e valorização dos DH da pessoa idosa e de ampliação do letramento digital",
+     "percentual": false,
+     "alvo": 250000.0,
+     "feito": 300000.0,
+     "menorMelhor": false,
+     "situacao": "cumprida",
+     "motivo": "-"
+    },
+    {
+     "meta": "Aferir a quantidade de Conselhos Tutelares e Conselhos de Direitos Municipais que receberam equipagem para a qualificação do atendimento ofertado",
+     "indicador": "Número de Conselhos Tutelares e Conselhos Municipais dos Direitos das Crianças e Adolescentes que receberam equipagem para a qualificação do atendimento ofertado",
+     "percentual": false,
+     "alvo": 100.0,
+     "feito": 81.0,
+     "menorMelhor": false,
+     "situacao": "nao",
+     "motivo": "-"
+    },
+    {
+     "meta": "Calcular número de programas socioeducativos equipados",
+     "indicador": "Número de programas socioeducativos equipados",
+     "percentual": false,
+     "alvo": 10.0,
+     "feito": 37.0,
+     "menorMelhor": false,
+     "situacao": "cumprida",
+     "motivo": "Outras"
+    },
+    {
+     "meta": "Aferir Percentual de estados com Programa de proteção à crianças e adolescentes ameaçadas de morte (PPCAAM) em funcionamento",
+     "indicador": "Percentual de estados com Programa de proteção a crianças e adolescentes ameçados de morte (PPCAM) em funcionamento",
+     "percentual": true,
+     "alvo": 80.0,
+     "feito": 81.5,
+     "menorMelhor": false,
+     "situacao": "cumprida",
+     "motivo": "Insuficiência Orçamentária (falta de recursos orçamentários)"
+    },
+    {
+     "meta": "Equipar Centros Integrados",
+     "indicador": "Número de Centros Integrados equipados",
+     "percentual": false,
+     "alvo": 10.0,
+     "feito": 4.0,
+     "menorMelhor": false,
+     "situacao": "nao",
+     "motivo": "Insuficiência Orçamentária (falta de recursos orçamentários); Outras"
+    },
+    {
+     "meta": "Número de ações para evitar o afastamento de crianças e adolescentes de suas famílias",
+     "indicador": "Número de ações para evitar o afastamento de crianças e adolescentes de suas famílias",
+     "percentual": false,
+     "alvo": 2.0,
+     "feito": 2.0,
+     "menorMelhor": false,
+     "situacao": "cumprida",
+     "motivo": "-"
+    },
+    {
+     "meta": "Calcular o alcance das ações de educação em direitos humanos",
+     "indicador": "Alcance das ações de educação em direitos humanos",
+     "percentual": false,
+     "alvo": 800000.0,
+     "feito": null,
+     "menorMelhor": false,
+     "situacao": "sem-dado",
+     "motivo": "-"
+    },
+    {
+     "meta": "Instalar unidades interligadas de cartório em hospitais",
+     "indicador": "Número de unidades interligadas de cartório instaladas em hospitais",
+     "percentual": false,
+     "alvo": 20.0,
+     "feito": null,
+     "menorMelhor": false,
+     "situacao": "sem-dado",
+     "motivo": "Insuficiência Orçamentária (falta de recursos orçamentários); Restrição de Pessoal (falta de pessoal ou falta de capacitação)"
+    },
+    {
+     "meta": "Calcular nº de marcos de memória mapeados e sinalizados, com perspectiva de abrangência e distribuição regional",
+     "indicador": "Número de marcos de memória mapeados e sinalizados, com perspectiva de abrangência e distribuição regional",
+     "percentual": false,
+     "alvo": 50.0,
+     "feito": 1.0,
+     "menorMelhor": false,
+     "situacao": "duvidosa",
+     "motivo": "Outras"
+    },
+    {
+     "meta": "Aferir número absoluto de órgãos colegiados de direitos humanos",
+     "indicador": "Número de órgãos colegiados de direitos humanos apoiados",
+     "percentual": false,
+     "alvo": 15.0,
+     "feito": 1.0,
+     "menorMelhor": false,
+     "situacao": "nao",
+     "motivo": "Restrição de Pessoal (falta de pessoal ou falta de capacitação)"
+    },
+    {
+     "meta": "Aferir o número de unidades da federação com PROVITA em funcionamento",
+     "indicador": "Número de unidades da federação com PROVITA em funcionamento",
+     "percentual": false,
+     "alvo": 15.0,
+     "feito": 16.0,
+     "menorMelhor": false,
+     "situacao": "cumprida",
+     "motivo": "-"
+    },
+    {
+     "meta": "Aferir número de unidades da federação com adesão ao Plano Nacional de Proteção aos Defensores de Direitos Humanos",
+     "indicador": "Número de estados com adesão ao Plano Nacional de Proteção aos Defensores de Direitos Humanos",
+     "percentual": false,
+     "alvo": 13.0,
+     "feito": 0.0,
+     "menorMelhor": false,
+     "situacao": "nao",
+     "motivo": "Insuficiência Orçamentária (falta de recursos orçamentários)"
+    },
+    {
+     "meta": "Aferir número de cadastros federais e pesquisas oficiais que passaram a incluir públicos beneficiados pelo Ministério",
+     "indicador": "Número de cadastros federais e pesquisas oficiais que passaram a incluir públicos beneficiados de ações de Direitos Humanos (observaDH)",
+     "percentual": false,
+     "alvo": 3.0,
+     "feito": 3.0,
+     "menorMelhor": false,
+     "situacao": "cumprida",
+     "motivo": "Não Há Restrições"
+    },
+    {
+     "meta": "Calcular índice de Satisfação dos usuários atendidos pelo Disque 100",
+     "indicador": "Índice de Satisfação dos usuários atendidos pelo Disque 100",
+     "percentual": false,
+     "alvo": 4.6,
+     "feito": 4.47,
+     "menorMelhor": false,
+     "situacao": "quase",
+     "motivo": "-"
+    },
+    {
+     "meta": "Aferir o número de estabelecimentos prisionais com sistema de dados padronizado de acordo com o Projeto Mandela",
+     "indicador": "Número de estabelecimentos prisionais com sistema de dados padronizado ao Projeto Mandela",
+     "percentual": false,
+     "alvo": 0.0,
+     "feito": 0.0,
+     "menorMelhor": false,
+     "situacao": "cumprida",
+     "motivo": "Insuficiência Orçamentária (falta de recursos orçamentários); Restrição de Pessoal (falta de pessoal ou falta de capacitação)"
+    }
+   ]
+  },
+  "83000": {
+   "nome": "Banco Central do Brasil",
+   "metas": [
+    {
+     "meta": "Propõe demonstrar o crescimento percentual anual das transações digitais per capita",
+     "indicador": "Taxa de ampliação de transações digitais per capita",
+     "percentual": false,
+     "alvo": 10.0,
+     "feito": 42.0,
+     "menorMelhor": false,
+     "situacao": "cumprida",
+     "motivo": "Não Há Restrições"
+    },
+    {
+     "meta": "Composta de três parcelas: As metas anuais são calculadas a partir de 3 parcelas, a saber: 2024 2025 2026 2027 Total MP Mapa (qtde de ES incluídas no mapa) 25% 50% 75% 100% 100% EC Exercícios cibernéticos entre ESs 1 1 2 2 6 WS Workshops com ESs sobre gestão do risco cibernético 2 2 2 2 8",
+     "indicador": "Índice de execução das ações para fortalecimento da gestão da resiliência cibernética no SFN",
+     "percentual": false,
+     "alvo": 22.5,
+     "feito": 17.6,
+     "menorMelhor": false,
+     "situacao": "nao",
+     "motivo": "Outras"
+    },
+    {
+     "meta": "Medir a capacidade de o BC atingir o cidadão com ações de educação financeira. O índice é formado a partir de quatro indicadores táticos: [1] Público atingido por meio de informações de Educação Financeira fornecidas pelo BC; [2] Público atingido por meio de formações e capacitações em Educação Financeira realizadas pelo BC; [3] Número de acessos ao conteúdo do Museu de Valores; e [4] Número de escolas participantes do Programa Aprender Valor",
+     "indicador": "Índice de alcance das ações de Educação Financeira do Banco Central do Brasil",
+     "percentual": false,
+     "alvo": 1000.0,
+     "feito": 1591.0,
+     "menorMelhor": false,
+     "situacao": "cumprida",
+     "motivo": "Não Há Restrições"
+    }
+   ]
+  },
+  "84000": {
+   "nome": "Ministério dos Povos Indígenas",
+   "metas": [
+    {
+     "meta": "Percentual das etapas do processo demarcatório que já foram concluídas, para as terras indígenas de ocupação tradicional já confirmadas no Brasil. As metas regionalizadas são a contribuição percentual em cada região para o aumento do índice nacional, a partir das ações regionalizadas de regularização fundiária",
+     "indicador": "Índice de Regularização Fundiária de Terras Indígenas",
+     "percentual": false,
+     "alvo": 68.46,
+     "feito": 69.46,
+     "menorMelhor": false,
+     "situacao": "cumprida",
+     "motivo": "Restrição de Pessoal (falta de pessoal ou falta de capacitação); Marco Legal inadequado ou entrave em legislação correlata"
+    },
+    {
+     "meta": "Número de terras indígenas atendidas com ações de proteção, posse plena e usufruto exclusivo",
+     "indicador": "Número de terras indígenas atendidas com ações de proteção, posse plena e usufruto exclusivo",
+     "percentual": false,
+     "alvo": 101.0,
+     "feito": 150.0,
+     "menorMelhor": false,
+     "situacao": "cumprida",
+     "motivo": "Restrição de Pessoal (falta de pessoal ou falta de capacitação)"
+    },
+    {
+     "meta": "Número de IGATIs em implementação",
+     "indicador": "Número de IGATIs em implementação",
+     "percentual": false,
+     "alvo": 15.0,
+     "feito": 37.0,
+     "menorMelhor": false,
+     "situacao": "cumprida",
+     "motivo": "-"
+    },
+    {
+     "meta": "Ampliar o número de povos indígenas contemplados por ações de salvaguarda do patrimônio linguístico e cultural",
+     "indicador": "Número de povos indígenas com ações de salvaguarda do patrimônio linguístico e cultural realizadas",
+     "percentual": false,
+     "alvo": 155.0,
+     "feito": 251.0,
+     "menorMelhor": false,
+     "situacao": "cumprida",
+     "motivo": "-"
+    },
+    {
+     "meta": "Número de povos indígenas com representantes em espaços relacionados aos direitos indígenas e nas políticas públicas que lhes são afetas",
+     "indicador": "Número de povos indígenas representados",
+     "percentual": false,
+     "alvo": 30.0,
+     "feito": 51.0,
+     "menorMelhor": false,
+     "situacao": "cumprida",
+     "motivo": "-"
+    },
+    {
+     "meta": "Número de documentos produzidos pela Funai contendo propostas de melhorias para o acesso culturalmente adequado dos povos indígenas aos seus direitos e às políticas e serviços públicos",
+     "indicador": "Número de documentos para a melhoria da acessibilidade",
+     "percentual": false,
+     "alvo": 5.0,
+     "feito": 0.0,
+     "menorMelhor": false,
+     "situacao": "nao",
+     "motivo": "-"
+    },
+    {
+     "meta": "Número de diagnósticos da educação escolar indígena",
+     "indicador": "Número de diagnósticos da educação escolar indígena",
+     "percentual": false,
+     "alvo": 15.0,
+     "feito": 8.0,
+     "menorMelhor": false,
+     "situacao": "nao",
+     "motivo": "Outras"
+    },
+    {
+     "meta": "Ampliar o acesso à plataforma digital de comunicação e divulgação de conteúdos relacionados aos sistemas indígenas de vida, voltados para públicos diversos indígenas e não-indígenas",
+     "indicador": "Número de acessos à plataforma digital de informações sobre povos indígenas",
+     "percentual": false,
+     "alvo": 200000.0,
+     "feito": 226000.0,
+     "menorMelhor": false,
+     "situacao": "cumprida",
+     "motivo": "-"
+    }
+   ]
+  }
+ }
+}

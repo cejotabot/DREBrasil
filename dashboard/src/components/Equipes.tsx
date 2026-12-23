@@ -22,6 +22,7 @@ export function Equipes(props: { equipes: Equipe[] }) {
           <TableRow>
             <TableHead class="pl-4">Equipe</TableHead>
             <TableHead class="text-right">Pagou do autorizado</TableHead>
+            <TableHead class="hidden text-right sm:table-cell">Metas 2024</TableHead>
             <TableHead class="hidden text-right md:table-cell">Verba autorizada</TableHead>
             <TableHead class="hidden text-right md:table-cell">Pago sobre 2024</TableHead>
             <TableHead class="hidden pr-4 text-right sm:table-cell">Situação</TableHead>
@@ -31,7 +32,8 @@ export function Equipes(props: { equipes: Equipe[] }) {
           <For each={lista()}>{(e) => (
             <TableRow>
               <TableCell class="w-full min-w-36 py-3 pl-4 font-medium whitespace-normal">
-                {e.ficha ? <a class="underline underline-offset-4" href={e.ficha}>{e.nome} ›</a> : e.nome}
+                <a class="underline underline-offset-4" href={`/equipe/${e.cod}`}>{e.nome} ›</a>
+                <div class="mt-1 text-xs font-normal text-muted-foreground sm:hidden">{e.metas.avaliadas ? `Metas 2024: ${e.metas.cumpridas} de ${e.metas.avaliadas}` : ""}</div>
               </TableCell>
               <TableCell class="text-right tabular-nums">
                 <div class="font-semibold">{pct(e.uso, 0)}</div>
@@ -39,6 +41,9 @@ export function Equipes(props: { equipes: Equipe[] }) {
                   <div class={`h-full rounded-full ${e.atencao ? "bg-atencao" : "bg-serie"}`} style={{ width: `${Math.min(100, e.uso * 100)}%` }} />
                 </div>
                 {e.atencao && <div class="mt-1 text-xs text-atencao sm:hidden">! menos da metade</div>}
+              </TableCell>
+              <TableCell class="hidden text-right whitespace-nowrap tabular-nums sm:table-cell">
+                {e.metas.avaliadas ? `${e.metas.cumpridas} de ${e.metas.avaliadas}` : <span class="text-muted-foreground">sem dado</span>}
               </TableCell>
               <TableCell class="hidden text-right tabular-nums md:table-cell">{moeda(e.autorizado)}</TableCell>
               <TableCell class="hidden text-right tabular-nums md:table-cell">{e.variacao === null ? "—" : sinal(e.variacao)}</TableCell>

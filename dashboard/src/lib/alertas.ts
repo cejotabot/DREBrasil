@@ -1,5 +1,5 @@
 /**
- * Alertas, equipes e a ficha da Saúde, calculados no build. Cada alerta sai de uma regra fixa, escrita na tela:
+ * Alertas, equipes e as fichas, calculados no build. Cada alerta sai de uma regra fixa, escrita na tela:
  * pede explicação, não acusa. Só usar no servidor (.astro): importa os JSON inteiros.
  */
 import atual from "../../public/data/explorer/2025.json";
@@ -8,6 +8,7 @@ import { moeda, num, pct } from "./formato";
 import { ANO, bruta, limite, meta, ref } from "./painel";
 import anos from "../../public/data/explorer/anos.json";
 import divida from "../../public/data/federal/divida.json";
+import ppa from "../dados/ppa2024.json";
 
 export interface Alerta {
   id: string; titulo: string; numero: string; regra: string;
@@ -17,6 +18,9 @@ export interface Alerta {
 const LAI = "Com base na Lei de Acesso à Informação (Lei nº 12.527/2011), peço as seguintes informações.";
 const pedido = (fato: string, perguntas: string[], url: string) =>
   `${LAI}\n\n${fato}\n\n${perguntas.map((p, i) => `${i + 1}. ${p}`).join("\n")}\n\nFonte do dado: ${url}`;
+
+type Situacao = "cumprida" | "quase" | "nao" | "duvidosa" | "sem-dado";
+interface MetaPpa { meta: string; indicador: string; percentual: boolean; alvo: number | null; feito: number | null; menorMelhor: boolean; situacao: string; motivo: string }
 
 interface Doc { colunas: string[]; dims: Record<string, Record<string, string>>; linhas: (string | number)[][] }
 const REFIN = new Set(["841", "842"]);
@@ -40,46 +44,59 @@ const DADOS = "https://orcamentobrasileiro.com.br/explorer";
 /** Abaixo disto, pede explicação. Só para quem teve ao menos R$ 1 bilhão autorizado. */
 const POUCO = 0.5, MINIMO_AUTORIZADO = 1e9;
 
+const escreve = (v: number | null, percentual: boolean) => (v === null ? "—" : `${num(v, 2)}${percentual ? "%" : ""}`);
+
+/** Metas do PPA de um órgão, prontas para a tela. */
+export function metasDe(orgao: string) {
+  const o = (ppa.orgaos as Record<string, { nome: string; metas: MetaPpa[] }>)[orgao];
+  return (o?.metas ?? []).map((m) => {
+    const alvo = (m.menorMelhor ? "no máximo " : "") + escreve(m.alvo, m.percentual);
+    const feito = escreve(m.feito, m.percentual);
+    return {
+      nome: m.meta, indicador: m.indicador, situacao: m.situacao as Situacao, alvo, feito,
+      motivo: /^(n[aã]o h[aá] restri|outras$)/i.test(m.motivo) ? "" : m.motivo,
+      pergunta: pedido(
+        `No monitoramento do PPA ${ppa.ano}, ${o.nome} tinha a meta "${m.meta}" (indicador: ${m.indicador}). Previsto para ${ppa.ano}: ${alvo}. Alcançado: ${feito}.`,
+        ["Quais os motivos para a meta não ter sido alcançada?", "Que medidas foram tomadas, com quais prazos e responsáveis?", `Qual o resultado dessa meta em ${ANO}?`],
+        ppa.url),
+    };
+  });
+}
+export type MetaTela = ReturnType<typeof metasDe>[number];
+
+/** Conta só o que dá para julgar: ficam fora as metas sem dado e as não verificáveis. */
+export function placar(metas: MetaTela[]) {
+  const conta = (s: Situacao) => metas.filter((m) => m.situacao === s).length;
+  const cumpridas = conta("cumprida"), quase = conta("quase"), nao = conta("nao");
+  return { cumpridas, quase, nao, avaliadas: cumpridas + quase + nao, fora: conta("duvidosa") + conta("sem-dado") };
+}
+
+const todas = Object.keys(ppa.orgaos).flatMap(metasDe);
+const geral = placar(todas);
 const porOrgao = somar(atual as Doc, "orgao"), antes = somar(anterior as Doc, "orgao");
 export const equipes = [...porOrgao]
   .filter(([, t]) => t.autorizado >= MINIMO_AUTORIZADO)
   .map(([cod, t]) => {
     const a = antes.get(cod)?.pago ?? 0;
     return {
-      cod, nome: (atual as Doc).dims.orgao[cod], ...t, uso: t.pago / t.autorizado,
+      cod, nome: (atual as Doc).dims.orgao[cod], ...t, uso: t.pago / t.autorizado, metas: placar(metasDe(cod)),
       variacao: a > 0 ? t.pago / (a * inflacao) - 1 : null, atencao: t.pago / t.autorizado < POUCO,
-      ficha: cod === ref.saude.orgao ? "/saude" : null,
     };
   })
   .sort((a, b) => b.autorizado - a.autorizado);
 export type Equipe = (typeof equipes)[number];
-
-export const metas = ref.saude.metas.map((m) => {
-  const razao = m.menorMelhor ? m.meta / m.feito : m.feito / m.meta;
-  const situacao: "cumprida" | "quase" | "nao" = razao >= 1 ? "cumprida" : razao >= 0.95 ? "quase" : "nao";
-  const escreve = (v: number) => `${num(v, 2)}${m.unidade}`;
-  const sinalMeta = m.menorMelhor ? "no máximo " : "";
-  return {
-    nome: m.nome, nota: m.nota, razao, situacao,
-    antes: escreve(m.antes), meta: sinalMeta + escreve(m.meta), feito: escreve(m.feito),
-    pergunta: pedido(
-      `No Relatório Anual de Gestão ${ANO} do Ministério da Saúde, a meta "${m.nome}" era de ${sinalMeta}${escreve(m.meta)}, e o resultado foi ${escreve(m.feito)}.`,
-      ["Quais foram os motivos para a meta não ter sido alcançada?", "Que medidas foram tomadas, com quais prazos e responsáveis?", "Quanto foi gasto em 2025 nas ações ligadas a essa meta?"],
-      ref.saude.url),
-  };
-});
-const naoCumpridas = metas.filter((m) => m.situacao === "nao");
 
 const fracos = equipes.filter((e) => e.atencao);
 const dez = (a: number) => divida.dbgg_pib[divida.meses.indexOf(`${a}-12`)]!;
 
 export const alertas: Alerta[] = [
   {
-    id: "metas", titulo: "Metas da Saúde não cumpridas", numero: `${naoCumpridas.length} de ${metas.length}`,
-    regra: "Resultado mais de 5% distante da meta, entre as metas levantadas.", fonte: { nome: ref.saude.fonte, url: ref.saude.url }, ver: "/saude",
+    id: "metas", titulo: `Metas de ${ppa.ano} não cumpridas`, numero: `${geral.nao} de ${geral.avaliadas}`,
+    regra: `Metas do PPA com resultado mais de 5% distante do previsto. Outras ${geral.fora} não dá para julgar.`,
+    fonte: { nome: "Monitoramento do PPA, Ministério do Planejamento", url: ppa.url }, ver: "#equipes",
     pergunta: pedido(
-      `No Relatório Anual de Gestão ${ANO}, estas metas do Ministério da Saúde não foram alcançadas:\n${naoCumpridas.map((m) => `- ${m.nome}: meta ${m.meta}, resultado ${m.feito}`).join("\n")}`,
-      ["Quais os motivos de cada uma?", "Que medidas foram tomadas, com quais prazos e responsáveis?"], ref.saude.url),
+      `No monitoramento do PPA ${ppa.ano}, ${geral.nao} de ${geral.avaliadas} metas com dado comparável ficaram mais de 5% distantes do previsto.`,
+      ["Quais foram as metas, por órgão, e os motivos?", "Que correções foram feitas no plano?", `Quando será publicado o resultado de ${ANO}?`], ppa.url),
   },
   {
     id: "obras", titulo: "Obras federais paradas", numero: num(ref.obras.paradas, 0),
@@ -119,17 +136,23 @@ export const emOrdem = [
   ref.minimos.educacao.percentual >= 100 && { titulo: "Mínimo da educação", detalhe: `${num(ref.minimos.educacao.percentual, 0)}% do exigido` },
 ].filter((x): x is { titulo: string; detalhe: string } => Boolean(x));
 
-const s = ref.saude;
-const totalSaude = porOrgao.get(s.orgao)!;
 const nomesSub = (atual as Doc).dims.subfuncao;
-const subAntes = somar(anterior as Doc, "subfuncao", s.orgao);
-export const saude = {
-  ...totalSaude,
-  variacao: totalSaude.pago / (antes.get(s.orgao)!.pago * inflacao) - 1,
-  destinos: [...somar(atual as Doc, "subfuncao", s.orgao)]
-    .sort((a, b) => b[1].pago - a[1].pago).slice(0, 6)
-    .map(([cod, t]) => ({
-      nome: nomesSub[cod], ...t,
-      variacao: (subAntes.get(cod)?.pago ?? 0) > 0 ? t.pago / (subAntes.get(cod)!.pago * inflacao) - 1 : null,
-    })),
-};
+/** Dinheiro de um órgão: totais, variação real e maiores destinos. */
+export function ficha(orgao: string) {
+  const total = porOrgao.get(orgao)!;
+  const anteriorPago = antes.get(orgao)?.pago ?? 0;
+  const subAntes = somar(anterior as Doc, "subfuncao", orgao);
+  return {
+    ...total, nome: (atual as Doc).dims.orgao[orgao],
+    variacao: anteriorPago > 0 ? total.pago / (anteriorPago * inflacao) - 1 : null,
+    destinos: [...somar(atual as Doc, "subfuncao", orgao)]
+      .sort((a, b) => b[1].pago - a[1].pago).slice(0, 6)
+      .map(([cod, t]) => ({
+        nome: nomesSub[cod], ...t,
+        variacao: (subAntes.get(cod)?.pago ?? 0) > 0 ? t.pago / (subAntes.get(cod)!.pago * inflacao) - 1 : null,
+      })),
+  };
+}
+/** Órgãos com ficha: os da tabela e os que têm metas no PPA e orçamento. */
+export const comFicha = [...new Set([...equipes.map((e) => e.cod), ...Object.keys(ppa.orgaos).filter((c) => porOrgao.has(c))])];
+export { ppa };

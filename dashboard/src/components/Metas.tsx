@@ -1,32 +1,45 @@
-import { For } from "solid-js";
+import { createSignal, For, Show } from "solid-js";
 import { Selo } from "@/components/Alertas";
 import { Cobrar } from "@/components/Cobrar";
 import { Card } from "@/components/ui/card";
+import type { MetaTela } from "@/lib/alertas";
 
-interface Meta { nome: string; nota: string; situacao: "cumprida" | "quase" | "nao"; antes: string; meta: string; feito: string; pergunta: string }
-const SITUACAO = { nao: ["alto", "Não cumpriu"], quase: ["atencao", "Quase"], cumprida: ["ok", "Cumpriu"] } as const;
-const ORDEM = { nao: 0, quase: 1, cumprida: 2 };
+const SITUACAO = {
+  nao: ["alto", "Não cumpriu"], quase: ["atencao", "Quase"], cumprida: ["ok", "Cumpriu"],
+  duvidosa: ["neutro", "Não verificável"], "sem-dado": ["neutro", "Sem dado"],
+} as const;
+const ORDEM = { nao: 0, quase: 1, cumprida: 2, duvidosa: 3, "sem-dado": 4 };
+const LIMITE = 10;
 
-export function Metas(props: { metas: Meta[] }) {
+export function Metas(props: { metas: MetaTela[] }) {
+  const [todas, setTodas] = createSignal(false);
+  const ordenadas = () => [...props.metas].sort((a, b) => ORDEM[a.situacao] - ORDEM[b.situacao]);
   return (
     <Card class="gap-0 py-0">
       <ul class="divide-y">
-        <For each={[...props.metas].sort((a, b) => ORDEM[a.situacao] - ORDEM[b.situacao])}>{(m) => (
-          <li class="grid gap-3 p-4 md:grid-cols-[1fr_7rem_18rem_6rem] md:items-center">
+        <For each={todas() ? ordenadas() : ordenadas().slice(0, LIMITE)}>{(m) => (
+          <li class="grid gap-3 p-4 md:grid-cols-[1fr_8rem_14rem_6rem] md:items-center">
             <div>
-              <h3 class="font-medium">{m.nome}</h3>
-              {m.nota && <p class="text-xs text-muted-foreground">{m.nota}</p>}
+              <h3 class="text-sm font-medium">{m.nome}</h3>
+              <p class="mt-1 text-xs text-muted-foreground">Medido por: {m.indicador}</p>
+              <Show when={m.motivo}><p class="mt-1 text-xs"><span class="font-medium">Motivo declarado:</span> {m.motivo}</p></Show>
             </div>
             <div><Selo tom={SITUACAO[m.situacao][0]}>{SITUACAO[m.situacao][1]}</Selo></div>
-            <dl class="grid grid-cols-3 gap-2 text-right text-sm tabular-nums">
-              <div><dt class="text-xs text-muted-foreground">Em 2024</dt><dd>{m.antes}</dd></div>
-              <div><dt class="text-xs text-muted-foreground">Prometido</dt><dd>{m.meta}</dd></div>
-              <div><dt class="text-xs text-muted-foreground">Entregue</dt><dd class="text-base font-semibold">{m.feito}</dd></div>
+            <dl class="grid grid-cols-2 gap-2 text-right text-sm tabular-nums">
+              <div><dt class="text-xs text-muted-foreground">Previsto</dt><dd>{m.alvo}</dd></div>
+              <div><dt class="text-xs text-muted-foreground">Alcançado</dt><dd class="text-base font-semibold">{m.feito}</dd></div>
             </dl>
-            <div class="md:text-right">{m.situacao !== "cumprida" && <Cobrar assunto={m.nome} pergunta={m.pergunta} />}</div>
+            <div class="md:text-right">
+              <Show when={m.situacao === "nao" || m.situacao === "quase"}><Cobrar assunto={m.nome} pergunta={m.pergunta} /></Show>
+            </div>
           </li>
         )}</For>
       </ul>
+      <Show when={props.metas.length > LIMITE}>
+        <button type="button" class="m-3 min-h-11 rounded-md border text-sm font-medium hover:bg-accent" aria-expanded={todas()} onClick={() => setTodas(!todas())}>
+          {todas() ? `Mostrar só ${LIMITE}` : `Ver todas as ${props.metas.length} metas`}
+        </button>
+      </Show>
     </Card>
   );
 }

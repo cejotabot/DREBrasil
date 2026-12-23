@@ -4,8 +4,8 @@ const { titulo } = Astro.props;
 const MENU: [grupo: string, itens: [href: string | null, nome: string][]][] = [
   ["", [["/", "Início"]]],
   ["Caixa", [["/numeros", "Resumo do ano"], ["/arrecadacao", "Arrecadação"], ["/gastos", "Gastos"]]],
-  ["Equipes", [["/saude", "Saúde"]]],
-  ["Em breve", [[null, "Metas"], [null, "Pendências"], [null, "Auditoria"]]],
+  ["Equipes", [["/#equipes", "Todas as fichas"], ["/equipe/36000", "Saúde"], ["/equipe/26000", "Educação"]]],
+  ["Em breve", [[null, "Pendências"], [null, "Auditoria"]]],
 ];
 const atual = Astro.url.pathname.replace(/\/$/, "") || "/";
 ---
@@ -26,7 +26,7 @@ const atual = Astro.url.pathname.replace(/\/$/, "") || "/";
       <div class="flex items-center justify-between gap-3 px-4 pt-4 pb-2">
         <div>
           <p class="font-semibold tracking-tight">Painel do Brasil</p>
-          <p class="text-xs text-muted-foreground">Você é o chefe · 2025</p>
+          <p class="text-xs text-muted-foreground">Protótipo não oficial · 2025</p>
         </div>
         <button id="tema" type="button" class="min-h-11 rounded-md border px-3 text-sm font-medium whitespace-nowrap hover:bg-accent">Tema</button>
       </div>

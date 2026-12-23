@@ -4,9 +4,9 @@ import { Badge } from "@/components/ui/badge";
 import { Card } from "@/components/ui/card";
 import type { Alerta } from "@/lib/alertas";
 
-export const Selo = (props: { tom: "ok" | "atencao" | "alto"; children: string }) => (
-  <Badge variant="outline" class={{ ok: "border-ok/40 bg-ok/10 text-ok", atencao: "border-atencao/40 bg-atencao/10 text-atencao", alto: "border-destructive/40 bg-destructive/10 text-destructive" }[props.tom]}>
-    <span aria-hidden="true">{{ ok: "✓", atencao: "!", alto: "✕" }[props.tom]}</span>{props.children}
+export const Selo = (props: { tom: "ok" | "atencao" | "alto" | "neutro"; children: string }) => (
+  <Badge variant="outline" class={{ ok: "border-ok/40 bg-ok/10 text-ok", atencao: "border-atencao/40 bg-atencao/10 text-atencao", alto: "border-destructive/40 bg-destructive/10 text-destructive", neutro: "text-muted-foreground" }[props.tom]}>
+    <span aria-hidden="true">{{ ok: "✓", atencao: "!", alto: "✕", neutro: "?" }[props.tom]}</span>{props.children}
   </Badge>
 );
 
