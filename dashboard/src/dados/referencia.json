@@ -1,0 +1,141 @@
+{
+  "observacao": "Números que não estão nos arquivos do Orçamento Brasileiro, copiados das fontes indicadas. Ano 2025.",
+  "limite": {
+    "pago_milhoes": 2232539.8,
+    "fonte": "Planilha da LC 200, resumos, \"Total Geral\", registrada em docs/regra-fiscal.md",
+    "url": "https://github.com/orcamento-brasileiro/orcamento-brasileiro/blob/main/docs/regra-fiscal.md"
+  },
+  "minimos": {
+    "saude": {
+      "percentual": 103.03,
+      "aplicado": 234547815461.42,
+      "minimo": 227660324513.86
+    },
+    "educacao": {
+      "percentual": 106.38,
+      "aplicado": 129886727831.27,
+      "minimo": 122095107806.27
+    },
+    "fonte": "Tesouro Nacional, Siconfi, RREO Anexo 14 da União, 6º bimestre de 2025",
+    "url": "https://www.gov.br/fazenda/pt-br/assuntos/noticias/2026/janeiro/gasto-da-uniao-com-manutencao-e-desenvolvimento-do-ensino-atinge-106-4-do-minimo-constitucional"
+  },
+  "tcu": {
+    "resultado": "Aprovadas com ressalvas",
+    "url": "https://portal.tcu.gov.br/imprensa/noticias/tcu-aprova-com-ressalvas-as-contas-do-presidente-da-republica-de-2025"
+  },
+  "obras": {
+    "paradas": 4215,
+    "acompanhadas": 22414,
+    "quando": "abril de 2026",
+    "url": "https://espacodopovo.com.br/obras-paralisadas-tcu-4215/"
+  },
+  "saude": {
+    "orgao": "36000",
+    "fonte": "Ministério da Saúde, Relatório Anual de Gestão 2025",
+    "url": "https://bvsms.saude.gov.br/bvs/publicacoes/relatorio_anual_gestao_2025.pdf",
+    "observacao": "Metas escolhidas e digitadas à mão a partir do relatório; o relatório tem mais indicadores.",
+    "responsaveis": "Nísia Trindade (até março de 2025) e Alexandre Padilha (desde março de 2025)",
+    "responsaveisUrl": "https://agenciabrasil.ebc.com.br/saude/noticia/2026-12/lula-anuncia-que-padilha-permanecera-frente-do-ministerio-da-saude",
+    "metas": [
+      {
+        "nome": "População coberta pela atenção primária",
+        "unidade": "%",
+        "antes": 72,
+        "meta": 75,
+        "feito": 70.6,
+        "menorMelhor": false,
+        "nota": ""
+      },
+      {
+        "nome": "População coberta por saúde bucal",
+        "unidade": "%",
+        "antes": 45,
+        "meta": 50,
+        "feito": 39.9,
+        "menorMelhor": false,
+        "nota": ""
+      },
+      {
+        "nome": "Cidades com vacinação infantil adequada",
+        "unidade": "%",
+        "antes": 45.66,
+        "meta": 50,
+        "feito": 34.96,
+        "menorMelhor": false,
+        "nota": ""
+      },
+      {
+        "nome": "Casos de malária na Amazônia",
+        "unidade": "",
+        "antes": 138618,
+        "meta": 76200,
+        "feito": 117916,
+        "menorMelhor": true,
+        "nota": ""
+      },
+      {
+        "nome": "Vacinas e soros entregues, sobre o pedido pelos estados",
+        "unidade": "%",
+        "antes": 96.39,
+        "meta": 100,
+        "feito": 92,
+        "menorMelhor": false,
+        "nota": ""
+      },
+      {
+        "nome": "Transplantes de órgãos e córneas",
+        "unidade": "",
+        "antes": 26521,
+        "meta": 27881,
+        "feito": 27728,
+        "menorMelhor": false,
+        "nota": ""
+      },
+      {
+        "nome": "Leitos de UTI adulto pagos pelo Ministério",
+        "unidade": "",
+        "antes": 22658,
+        "meta": 23300,
+        "feito": 22913,
+        "menorMelhor": false,
+        "nota": ""
+      },
+      {
+        "nome": "Gestantes com pré-natal iniciado cedo e 6 consultas",
+        "unidade": "%",
+        "antes": 46,
+        "meta": 52,
+        "feito": 51.65,
+        "menorMelhor": false,
+        "nota": "Dado de janeiro a abril de 2025."
+      },
+      {
+        "nome": "Equipes multiprofissionais",
+        "unidade": "",
+        "antes": 3448,
+        "meta": 4600,
+        "feito": 6291,
+        "menorMelhor": false,
+        "nota": ""
+      },
+      {
+        "nome": "Vagas médicas preenchidas na atenção primária",
+        "unidade": "",
+        "antes": 26468,
+        "meta": 27000,
+        "feito": 27329,
+        "menorMelhor": false,
+        "nota": ""
+      },
+      {
+        "nome": "Famílias do Bolsa Família acompanhadas pela saúde",
+        "unidade": "%",
+        "antes": 80.78,
+        "meta": 80,
+        "feito": 83.45,
+        "menorMelhor": false,
+        "nota": ""
+      }
+    ]
+  }
+}

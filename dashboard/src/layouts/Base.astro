@@ -1,0 +1,67 @@
+---
+import "../styles/global.css";
+const { titulo } = Astro.props;
+const MENU: [grupo: string, itens: [href: string | null, nome: string][]][] = [
+  ["", [["/", "Início"]]],
+  ["Caixa", [["/numeros", "Resumo do ano"], ["/arrecadacao", "Arrecadação"], ["/gastos", "Gastos"]]],
+  ["Equipes", [["/saude", "Saúde"]]],
+  ["Em breve", [[null, "Metas"], [null, "Pendências"], [null, "Auditoria"]]],
+];
+const atual = Astro.url.pathname.replace(/\/$/, "") || "/";
+---
+<!doctype html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{titulo} · Painel do Brasil</title>
+    <script is:inline>
+      const guardado = localStorage.getItem("tema");
+      document.documentElement.dataset.kbTheme = guardado || (matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light");
+    </script>
+  </head>
+  <body>
+    <div class="lg:flex">
+    <header class="border-b bg-card lg:sticky lg:top-0 lg:h-dvh lg:w-60 lg:shrink-0 lg:overflow-y-auto lg:border-r lg:border-b-0">
+      <div class="flex items-center justify-between gap-3 px-4 pt-4 pb-2">
+        <div>
+          <p class="font-semibold tracking-tight">Painel do Brasil</p>
+          <p class="text-xs text-muted-foreground">Você é o chefe · 2025</p>
+        </div>
+        <button id="tema" type="button" class="min-h-11 rounded-md border px-3 text-sm font-medium whitespace-nowrap hover:bg-accent">Tema</button>
+      </div>
+      <nav aria-label="Telas" class="flex flex-wrap gap-1 px-2 pb-2 lg:block lg:pt-2">
+        {MENU.map(([grupo, itens]) => (
+          <div class="contents lg:mb-4 lg:block">
+            {grupo && <p class="hidden px-2 pb-1 text-xs font-medium text-muted-foreground lg:block">{grupo}</p>}
+            {itens.map(([href, nome]) => href ? (
+              <a href={href} aria-current={atual === href ? "page" : undefined}
+                class="flex min-h-11 items-center rounded-md px-3 text-sm font-medium whitespace-nowrap text-muted-foreground hover:bg-accent aria-[current]:bg-muted aria-[current]:text-foreground lg:min-h-10">{nome}</a>
+            ) : (
+              <span class="hidden min-h-9 items-center px-3 text-sm text-muted-foreground/70 lg:flex">{nome}</span>
+            ))}
+          </div>
+        ))}
+      </nav>
+      <p class="hidden px-4 pb-4 text-xs text-muted-foreground lg:block">Protótipo não oficial.</p>
+    </header>
+    <div class="min-w-0 flex-1">
+    <main class="mx-auto max-w-6xl px-4 py-6">
+      <h1 class="sr-only">{titulo}</h1>
+      <slot />
+      <footer class="mt-8 border-t pt-4 text-xs text-muted-foreground">
+        Dados publicados pelo <a class="underline" href="https://orcamentobrasileiro.com.br/dados">Orçamento Brasileiro</a>,
+        a partir do Portal da Transparência e de outras fontes oficiais. <slot name="nota" />
+      </footer>
+    </main>
+    </div>
+    </div>
+    <script is:inline>
+      document.getElementById("tema").onclick = () => {
+        const d = document.documentElement.dataset;
+        d.kbTheme = d.kbTheme === "dark" ? "light" : "dark";
+        localStorage.setItem("tema", d.kbTheme);
+      };
+    </script>
+  </body>
+</html>
