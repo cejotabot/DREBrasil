@@ -10,7 +10,7 @@ export function Mapa(props: { itens: Bloco[]; abrir?: (cod: string) => void }) {
   let caixa!: HTMLDivElement;
   onMount(() => {
     // no quadro seguinte, para o redimensionamento não disparar outro no mesmo ciclo
-    const o = new ResizeObserver(([e]) => requestAnimationFrame(() => setLargura(e.contentRect.width)));
+    const o = new ResizeObserver(([e]) => requestAnimationFrame(() => e.contentRect.width && setLargura(e.contentRect.width)));
     o.observe(caixa);
     onCleanup(() => o.disconnect());
   });

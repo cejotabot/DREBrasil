@@ -2,7 +2,7 @@
 import Base from "../../layouts/Base.astro";
 import { Bloco, Indicador } from "../../components/Cartoes";
 import { Metas } from "../../components/Metas";
-import { Rosca } from "../../components/Graficos";
+import { Barras } from "../../components/Graficos";
 import { comFicha, ficha, metasDe, placar, ppa } from "../../lib/alertas";
 import { ref } from "../../lib/painel";
 import { moeda, num, pct, sinal } from "../../lib/formato";
@@ -49,8 +49,8 @@ const situacoes = [["Cumpriu", p.cumpridas, "bg-bom"], ["Quase", p.quase, "bg-al
     </div>
 
     <div class="grid gap-4 lg:grid-cols-2">
-      <Bloco titulo="Destino do dinheiro" nota="Maiores destinos, 2025.">
-        <Rosca fatias={fatias} centro={moeda(d.pago)} sub="pago" />
+      <Bloco titulo="Destino do dinheiro" nota={`Parte de cada um nos ${moeda(d.pago)} pagos em 2025.`}>
+        <Barras fatias={fatias} />
       </Bloco>
       {metas.length > 0 && (
         <Bloco titulo={`Metas de ${ppa.ano}`} nota="Quantas em cada situação.">

@@ -93,7 +93,7 @@ export const alertas: Alerta[] = [
   {
     id: "metas", titulo: `Metas de ${ppa.ano} não cumpridas`, numero: `${geral.nao} de ${geral.avaliadas}`,
     regra: `Metas do PPA com resultado mais de 5% distante do previsto. Outras ${geral.fora} não dá para julgar.`,
-    fonte: { nome: "Monitoramento do PPA, Ministério do Planejamento", url: ppa.url }, ver: "#equipes",
+    fonte: { nome: "Monitoramento do PPA, Ministério do Planejamento", url: ppa.url }, ver: "#metas",
     pergunta: pedido(
       `No monitoramento do PPA ${ppa.ano}, ${geral.nao} de ${geral.avaliadas} metas com dado comparável ficaram mais de 5% distantes do previsto.`,
       ["Quais foram as metas, por órgão, e os motivos?", "Que correções foram feitas no plano?", `Quando será publicado o resultado de ${ANO}?`], ppa.url),
@@ -115,7 +115,7 @@ export const alertas: Alerta[] = [
   ...(dez(ANO) > dez(ANO - 1) ? [{
     id: "divida", titulo: "A dívida cresceu mais que a economia", numero: `${num(dez(ANO))}% do PIB`,
     regra: `Dívida bruta em relação ao PIB subiu de dezembro de ${ANO - 1} (${num(dez(ANO - 1))}%) a dezembro de ${ANO}. Hoje: ${num(bruta.ultimo)}%.`,
-    fonte: { nome: "Banco Central", url: "https://orcamentobrasileiro.com.br/divida" }, ver: "/numeros",
+    fonte: { nome: "Banco Central", url: "https://orcamentobrasileiro.com.br/divida" }, ver: "#dinheiro",
     pergunta: pedido(
       `A dívida bruta do governo geral passou de ${num(dez(ANO - 1))}% para ${num(dez(ANO))}% do PIB entre dezembro de ${ANO - 1} e dezembro de ${ANO}.`,
       ["Quais fatores explicam o aumento e quanto cada um pesou?", "Qual a trajetória prevista e que medidas a sustentam?"], "https://orcamentobrasileiro.com.br/divida"),

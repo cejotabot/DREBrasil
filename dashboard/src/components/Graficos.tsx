@@ -32,7 +32,7 @@ export function Linhas(props: { anos: number[]; series: { nome: string; valores:
   let caixa!: HTMLDivElement;
   onMount(() => {
     // no quadro seguinte, para o redimensionamento não disparar outro no mesmo ciclo
-    const o = new ResizeObserver(([e]) => requestAnimationFrame(() => setLargura(e.contentRect.width)));
+    const o = new ResizeObserver(([e]) => requestAnimationFrame(() => e.contentRect.width && setLargura(e.contentRect.width)));
     o.observe(caixa);
     onCleanup(() => o.disconnect());
   });
@@ -94,41 +94,25 @@ export function Linhas(props: { anos: number[]; series: { nome: string; valores:
   );
 }
 
-/** Rosca com até 6 fatias; a legenda ao lado traz nome e percentual de cada uma. */
-export function Rosca(props: { fatias: Fatia[]; centro: string; sub: string }) {
+/** Parte de um todo em barras, na ordem recebida ("Outros" por último). Todas partem do zero. */
+export function Barras(props: { fatias: (Fatia & { cor?: string })[] }) {
   const total = () => props.fatias.reduce((t, f) => t + f.valor, 0);
-  const R = 42, C = 2 * Math.PI * R;
-  const arcos = () => {
-    let antes = 0;
-    return props.fatias.map((f) => {
-      const parte = f.valor / total(), arco = { tam: Math.max(0, parte * C - 0.8), inicio: antes * C };
-      antes += parte;
-      return arco;
-    });
-  };
+  const maior = () => Math.max(...props.fatias.map((f) => f.valor)) || 1;
   return (
-    <div class="flex flex-col items-center gap-4">
-      <div class="relative size-44">
-        <svg viewBox="0 0 100 100" class="size-full -rotate-90" aria-hidden="true">
-          <For each={arcos()}>{(a, i) => (
-            <circle cx="50" cy="50" r={R} fill="none" stroke={CORES[i()]} stroke-width="13" stroke-dasharray={`${a.tam} ${C - a.tam}`} stroke-dashoffset={-a.inicio}><title>{`${props.fatias[i()].nome}: ${moeda(props.fatias[i()].valor)}`}</title></circle>
-          )}</For>
-        </svg>
-        <div class="absolute inset-0 grid place-content-center text-center">
-          <span class="text-lg font-semibold tabular-nums">{props.centro}</span>
-          <span class="text-xs text-muted-foreground">{props.sub}</span>
-        </div>
-      </div>
-      <ul class="w-full space-y-1.5 text-sm">
-        <For each={props.fatias}>{(f, i) => (
-          <li class="flex items-center gap-2">
-            <span class="size-2.5 shrink-0 rounded-sm" style={{ background: CORES[i()] }} aria-hidden="true" />
-            <span class="min-w-0 flex-1 truncate">{f.nome}</span>
-            <span class="font-semibold tabular-nums">{pct(f.valor / total(), 0)}</span>
-          </li>
-        )}</For>
-      </ul>
-    </div>
+    <ul class="space-y-3">
+      <For each={props.fatias}>{(f) => (
+        <li>
+          <div class="flex items-baseline gap-2 text-sm">
+            <span class="min-w-0 flex-1 font-medium">{f.nome}</span>
+            <span class="whitespace-nowrap text-muted-foreground tabular-nums">{moeda(f.valor)}</span>
+            <span class="w-10 text-right font-semibold tabular-nums">{pct(f.valor / total(), 0)}</span>
+          </div>
+          <div class="mt-1 h-2 rounded-full bg-muted" aria-hidden="true">
+            <div class="h-full min-w-1 rounded-full" style={{ width: `${(f.valor / maior()) * 100}%`, background: f.cor ?? (f.nome.startsWith("Outros") ? "var(--c-resto)" : "var(--c1)") }} />
+          </div>
+        </li>
+      )}</For>
+    </ul>
   );
 }
 

@@ -3,13 +3,16 @@ import Base from "../layouts/Base.astro";
 import { Cobrar } from "../components/Cobrar";
 import { Equipes } from "../components/Equipes";
 import { Bloco, Indicador } from "../components/Cartoes";
-import { Arco, Faisca, Linhas, Rosca } from "../components/Graficos";
+import { Arco, Barras, Faisca, Linhas } from "../components/Graficos";
 import { Placar } from "../components/Placar";
 import { alertas, emOrdem, equipes, metasDe, placar, ppa } from "../lib/alertas";
 import { ANOS, arrecadado, deOndeVeio, dividaAnual, emprestado, pago, paraOndeFoi, razao } from "../lib/graficos";
-import { bruta, despesa, limite, meta, receita, ref } from "../lib/painel";
+import { bruta, despesa, limite, meta, porTipo, receita, ref, resultado } from "../lib/painel";
 import { moeda, num, sinal } from "../lib/formato";
 
+const ABAS = [["dinheiro", "Dinheiro"], ["regras", "Regras"], ["metas", "Metas"], ["equipes", "Equipes"]] as const;
+const CORES_TIPO: Record<string, string> = { obr: "bg-tipo-1", esc: "bg-tipo-2", eme: "bg-tipo-3", fin: "bg-tipo-4", sem: "bg-muted-foreground" };
+const veio = deOndeVeio.map((f) => (f.nome.startsWith("Empréstimos") ? { ...f, cor: "var(--c3)" } : f));
 const variou = (s: number[]) => `${sinal(razao(s))} sobre 2024`;
 const linhas = Object.entries(ppa.orgaos)
   .map(([cod, o]) => ({ cod, nome: o.nome, ...placar(metasDe(cod)) }))
@@ -27,17 +30,13 @@ const linhas = Object.entries(ppa.orgaos)
       <Indicador titulo="Dívida nova" valor={moeda(receita.divida)} href="/arrecadacao#tipo/credito" legenda={variou(emprestado)}>
         <Faisca valores={emprestado} anos={ANOS} />
       </Indicador>
-      <Indicador titulo="Dívida sobre o PIB" valor={`${num(bruta.dezembro)}%`} href="/numeros" legenda={`Em dezembro de 2025. Hoje: ${num(bruta.ultimo)}%.`}>
+      <Indicador titulo="Dívida sobre o PIB" valor={`${num(bruta.dezembro)}%`} href="/#dinheiro" legenda={`Em dezembro de 2025. Hoje: ${num(bruta.ultimo)}%.`}>
         <Faisca valores={dividaAnual} anos={ANOS} />
       </Indicador>
     </div>
 
-    <div class="grid gap-4 xl:grid-cols-3">
-      <Bloco titulo="Entrou e saiu desde 2014" nota="Em reais de 2025, já corrigidos pela inflação. A diferença entre as linhas não é o déficit oficial." class="min-w-0 xl:col-span-2">
-        <Linhas client:load anos={ANOS} series={[{ nome: "Arrecadado", valores: arrecadado }, { nome: "Pago", valores: pago }]} />
-      </Bloco>
       <Bloco titulo={`Precisa da sua atenção (${alertas.length})`} nota="Cada alerta segue uma regra. Toque no número para ver.">
-        <ul class="divide-y">
+        <ul class="divide-y xl:grid xl:grid-cols-2 xl:gap-x-10 xl:divide-y-0">
           {alertas.map((a) => (
             <li class="flex items-center gap-3 py-3 first:pt-0">
               <span class="grid size-6 shrink-0 place-content-center rounded-full bg-atencao/15 text-sm font-bold text-atencao" aria-hidden="true">!</span>
@@ -52,16 +51,43 @@ const linhas = Object.entries(ppa.orgaos)
           ))}
         </ul>
       </Bloco>
+
+    <nav id="abas" aria-label="Partes do painel" class="grid scroll-mt-20 grid-cols-4 gap-1 rounded-lg border bg-card p-1">
+      {ABAS.map(([id, nome]) => (
+        <a href={`#${id}`} data-para={id} class="grid min-h-11 place-content-center rounded-md text-sm font-medium hover:bg-accent aria-[current]:bg-primary aria-[current]:text-primary-foreground">{nome}</a>
+      ))}
+    </nav>
+
+    <div data-aba="dinheiro" class="grid gap-4 lg:grid-cols-2">
+      <Bloco titulo="Entrou e saiu desde 2014" nota="Em reais de 2025, já corrigidos pela inflação. A diferença entre as linhas não é o déficit oficial." class="min-w-0 lg:col-span-2">
+        <Linhas client:load anos={ANOS} series={[{ nome: "Arrecadado", valores: arrecadado }, { nome: "Pago", valores: pago }]} />
+      </Bloco>
+      <Bloco titulo="De onde veio" nota={`${moeda(receita.total + receita.divida)} em 2025, com empréstimos.`}>
+        <Barras fatias={veio} />
+      </Bloco>
+      <Bloco titulo="Para onde foi" nota={`${moeda(despesa)} pagos em 2025, por área.`}>
+        <Barras fatias={paraOndeFoi} />
+      </Bloco>
+      <Bloco titulo="Quanto dá para escolher" nota="Do que foi pago, pelo tipo de despesa.">
+        <div class="flex h-4 gap-0.5 overflow-hidden rounded-md" aria-hidden="true">
+          {porTipo.map((t) => <div class={CORES_TIPO[t.cod]} style={`width:${(t.valor / despesa) * 100}%`} />)}
+        </div>
+        <ul class="mt-4 space-y-3">
+          {porTipo.map((t) => (
+            <li class="flex items-center gap-2 text-sm">
+              <span class={`size-3 shrink-0 rounded-sm ${CORES_TIPO[t.cod]}`} aria-hidden="true" />
+              <span class="flex-1">{t.nome}</span>
+              <span class="text-lg font-semibold tabular-nums">{num((t.valor / despesa) * 100)}%</span>
+            </li>
+          ))}
+        </ul>
+      </Bloco>
+      <Indicador titulo="Resultado com juros" valor={`${num(resultado.nominal)}%`} href="https://orcamentobrasileiro.com.br/contas"
+        legenda={`Do PIB em 2025. Sem os juros: ${num(resultado.primario)}%. Negativo é déficit.`} />
     </div>
 
-    <div class="grid gap-4 md:grid-cols-2 xl:grid-cols-3">
-      <Bloco titulo="De onde veio" nota="2025, com empréstimos.">
-        <Rosca fatias={deOndeVeio} centro={moeda(receita.total + receita.divida)} sub="entrou" />
-      </Bloco>
-      <Bloco titulo="Para onde foi" nota="2025, por área.">
-        <Rosca fatias={paraOndeFoi} centro={moeda(despesa)} sub="pago" />
-      </Bloco>
-      <Bloco titulo="Regras de 2025" nota={`${emOrdem.length} de 4 em ordem. O traço marca 100%.`} class="md:col-span-2 xl:col-span-1">
+    <div data-aba="regras">
+      <Bloco titulo="Regras de 2025" nota={`${emOrdem.length} de 4 em ordem. O traço marca 100%.`} class="mx-auto w-full max-w-xl">
         <div class="grid grid-cols-2 gap-x-3 gap-y-6">
           <Arco titulo="Saúde" valor={ref.minimos.saude.percentual} max={120} ok={ref.minimos.saude.percentual >= 100} detalhe="do mínimo" />
           <Arco titulo="Educação" valor={ref.minimos.educacao.percentual} max={120} ok={ref.minimos.educacao.percentual >= 100} detalhe="do mínimo" />
@@ -75,14 +101,28 @@ const linhas = Object.entries(ppa.orgaos)
       </Bloco>
     </div>
 
+    <div data-aba="metas">
     <Bloco titulo={`Metas de ${ppa.ano} por ministério`} nota="Resultado informado pelo governo no monitoramento do PPA. Cada meta conta como uma, seja grande ou pequena.">
       <Placar client:load linhas={linhas} />
     </Bloco>
+    </div>
 
-    <section aria-labelledby="equipes" class="scroll-mt-20">
-      <h2 id="equipes" class="text-lg font-semibold">Sua equipe: ministérios e órgãos</h2>
+    <section data-aba="equipes" aria-labelledby="titulo-equipes">
+      <h2 id="titulo-equipes" class="text-lg font-semibold">Sua equipe: ministérios e órgãos</h2>
       <p class="mb-3 text-sm text-muted-foreground">Com ao menos R$ 1 bilhão autorizado. A Fazenda inclui juros, amortização e repasses a estados.</p>
       <Equipes client:load equipes={equipes} />
     </section>
   </div>
+
+  <script is:inline>
+    const nomes = [...document.querySelectorAll("[data-aba]")].map((s) => s.dataset.aba);
+    const mostrar = (rolar) => {
+      const h = location.hash.slice(1), aba = nomes.includes(h) ? h : nomes[0];
+      for (const s of document.querySelectorAll("[data-aba]")) s.hidden = s.dataset.aba !== aba;
+      for (const a of document.querySelectorAll("[data-para]")) a.toggleAttribute("aria-current", a.dataset.para === aba);
+      if (rolar && nomes.includes(h)) document.getElementById("abas").scrollIntoView();
+    };
+    addEventListener("hashchange", () => mostrar(true));
+    mostrar(Boolean(location.hash));
+  </script>
 </Base>
