@@ -1,128 +1,74 @@
 ---
 import Base from "../layouts/Base.astro";
-import { Cobrar } from "../components/Cobrar";
-import { Equipes } from "../components/Equipes";
-import { Bloco, Indicador } from "../components/Cartoes";
-import { Arco, Barras, Faisca, Linhas } from "../components/Graficos";
-import { Placar } from "../components/Placar";
-import { alertas, emOrdem, equipes, metasDe, placar, ppa } from "../lib/alertas";
-import { ANOS, arrecadado, deOndeVeio, dividaAnual, emprestado, pago, paraOndeFoi, razao } from "../lib/graficos";
-import { bruta, despesa, limite, meta, porTipo, receita, ref, resultado } from "../lib/painel";
-import { moeda, num, sinal } from "../lib/formato";
+import { Icone } from "../components/Icone";
+import { Painel } from "../components/Painel";
+import { alertas } from "../lib/alertas";
+import { ANOS, decideTudo, foi, resumir, totalFoi, totalVeio, veio } from "../lib/temas";
+import { deCem, moeda } from "../lib/formato";
 
-const ABAS = [["dinheiro", "Dinheiro"], ["regras", "Regras"], ["metas", "Metas"], ["equipes", "Equipes"]] as const;
-const CORES_TIPO: Record<string, string> = { obr: "bg-tipo-1", esc: "bg-tipo-2", eme: "bg-tipo-3", fin: "bg-tipo-4", sem: "bg-muted-foreground" };
-const veio = deOndeVeio.map((f) => (f.nome.startsWith("Empréstimos") ? { ...f, cor: "var(--c3)" } : f));
-const variou = (s: number[]) => `${sinal(razao(s))} sobre 2024`;
-const linhas = Object.entries(ppa.orgaos)
-  .map(([cod, o]) => ({ cod, nome: o.nome, ...placar(metasDe(cod)) }))
-  .sort((a, b) => (b.avaliadas + b.fora) - (a.avaliadas + a.fora));
+const temas = foi.map((t) => ({ ...t, itens: resumir(t.itens, 4) }));
+/** Os três maiores juntos, em cada R$ 100. */
+const tres = deCem(foi.slice(0, 3).reduce((s, t) => s + t.parte, 0));
+const emprestado = veio.find((t) => t.id === "emprestimos")!.valor;
+const livres = Math.round(decideTudo.governo * 100);
+const QUEM: [nome: string, texto: string, parte: number, cor: string][] = [
+  ["A lei", "Aposentadorias, salários, repasses e pisos. Só muda se o Congresso mudar a lei.", decideTudo.lei, "bg-tinta dark:bg-[#6f8cab]"],
+  ["A dívida", "Juros e devolução do que já foi emprestado.", decideTudo.divida, "bg-nota"],
+  ["O governo", "Escolhe obras, programas e prioridades.", decideTudo.governo, "bg-cobrar"],
+  ["Deputados e senadores", "Escolhem por meio de emendas.", decideTudo.emendas, "bg-tipo-3"],
+];
+const sobra = totalVeio - totalFoi;
+const CONTA: [titulo: string, total: number, partes: [nome: string, valor: number, cor: string][]][] = [
+  ["Entrou", totalVeio, [["Impostos e outras receitas", totalVeio - emprestado, "bg-nota"], ["Emprestado", emprestado, "bg-verde"]]],
+  ["Saiu", totalVeio, [["Gastos do ano", totalFoi, "bg-tinta dark:bg-[#6f8cab]"], ["Contas antigas e caixa", sobra, "bg-nota-clara"]]],
+];
 ---
-<Base titulo="Visão do chefe">
-  <div class="space-y-4">
-    <div class="grid grid-cols-2 gap-3 xl:grid-cols-4">
-      <Indicador titulo="Arrecadado" valor={moeda(receita.total)} href="/arrecadacao" legenda={`${variou(arrecadado)}. Sem empréstimos.`}>
-        <Faisca valores={arrecadado} anos={ANOS} />
-      </Indicador>
-      <Indicador titulo="Pago" valor={moeda(despesa)} href="/gastos" legenda={`${variou(pago)}. Sem a rolagem da dívida.`}>
-        <Faisca valores={pago} anos={ANOS} />
-      </Indicador>
-      <Indicador titulo="Dívida nova" valor={moeda(receita.divida)} href="/arrecadacao#tipo/credito" legenda={variou(emprestado)}>
-        <Faisca valores={emprestado} anos={ANOS} />
-      </Indicador>
-      <Indicador titulo="Dívida sobre o PIB" valor={`${num(bruta.dezembro)}%`} href="/#dinheiro" legenda={`Em dezembro de 2025. Hoje: ${num(bruta.ultimo)}%.`}>
-        <Faisca valores={dividaAnual} anos={ANOS} />
-      </Indicador>
-    </div>
+<Base titulo="Para onde foi">
+  <Painel client:load lado="foi" titulo={`De cada R$ 100 que o governo gastou, ${tres} foram para INSS, dívida e repasses.`}
+    apoio="É o dinheiro do governo federal em 2025. Toque em um pedaço da nota ou da lista para ver o que tem dentro."
+    temas={temas} anos={ANOS} total={totalFoi} destaque={3} marco={`Até aqui, já foram ${tres} de cada R$ 100.`} />
 
-      <Bloco titulo={`Precisa da sua atenção (${alertas.length})`} nota="Cada alerta segue uma regra. Toque no número para ver.">
-        <ul class="divide-y xl:grid xl:grid-cols-2 xl:gap-x-10 xl:divide-y-0">
-          {alertas.map((a) => (
-            <li class="flex items-center gap-3 py-3 first:pt-0">
-              <span class="grid size-6 shrink-0 place-content-center rounded-full bg-atencao/15 text-sm font-bold text-atencao" aria-hidden="true">!</span>
-              <div class="min-w-0 flex-1">
-                <p class="text-sm leading-tight font-medium" title={a.regra}>{a.titulo}</p>
-                <p class="mt-0.5 text-sm">
-                  <a class="font-semibold underline underline-offset-4" href={a.ver ?? a.fonte.url} title={a.regra}>{a.numero}</a>
-                </p>
-              </div>
-              <Cobrar client:load assunto={a.titulo} pergunta={a.pergunta} />
-            </li>
-          ))}
-        </ul>
-      </Bloco>
-
-    <nav id="abas" aria-label="Partes do painel" class="grid scroll-mt-20 grid-cols-4 gap-1 rounded-lg border bg-card p-1">
-      {ABAS.map(([id, nome]) => (
-        <a href={`#${id}`} data-para={id} class="grid min-h-11 place-content-center rounded-md text-sm font-medium hover:bg-accent aria-[current]:bg-primary aria-[current]:text-primary-foreground">{nome}</a>
-      ))}
-    </nav>
-
-    <div data-aba="dinheiro" class="grid gap-4 lg:grid-cols-2">
-      <Bloco titulo="Entrou e saiu desde 2014" nota="Em reais de 2025, já corrigidos pela inflação. A diferença entre as linhas não é o déficit oficial." class="min-w-0 lg:col-span-2">
-        <Linhas client:load anos={ANOS} series={[{ nome: "Arrecadado", valores: arrecadado }, { nome: "Pago", valores: pago }]} />
-      </Bloco>
-      <Bloco titulo="De onde veio" nota={`${moeda(receita.total + receita.divida)} em 2025, com empréstimos.`}>
-        <Barras fatias={veio} />
-      </Bloco>
-      <Bloco titulo="Para onde foi" nota={`${moeda(despesa)} pagos em 2025, por área.`}>
-        <Barras fatias={paraOndeFoi} />
-      </Bloco>
-      <Bloco titulo="Quanto dá para escolher" nota="Do que foi pago, pelo tipo de despesa.">
-        <div class="flex h-4 gap-0.5 overflow-hidden rounded-md" aria-hidden="true">
-          {porTipo.map((t) => <div class={CORES_TIPO[t.cod]} style={`width:${(t.valor / despesa) * 100}%`} />)}
-        </div>
-        <ul class="mt-4 space-y-3">
-          {porTipo.map((t) => (
-            <li class="flex items-center gap-2 text-sm">
-              <span class={`size-3 shrink-0 rounded-sm ${CORES_TIPO[t.cod]}`} aria-hidden="true" />
-              <span class="flex-1">{t.nome}</span>
-              <span class="text-lg font-semibold tabular-nums">{num((t.valor / despesa) * 100)}%</span>
-            </li>
-          ))}
-        </ul>
-      </Bloco>
-      <Indicador titulo="Resultado com juros" valor={`${num(resultado.nominal)}%`} href="https://orcamentobrasileiro.com.br/contas"
-        legenda={`Do PIB em 2025. Sem os juros: ${num(resultado.primario)}%. Negativo é déficit.`} />
-    </div>
-
-    <div data-aba="regras">
-      <Bloco titulo="Regras de 2025" nota={`${emOrdem.length} de 4 em ordem. O traço marca 100%.`} class="mx-auto w-full max-w-xl">
-        <div class="grid grid-cols-2 gap-x-3 gap-y-6">
-          <Arco titulo="Saúde" valor={ref.minimos.saude.percentual} max={120} ok={ref.minimos.saude.percentual >= 100} detalhe="do mínimo" />
-          <Arco titulo="Educação" valor={ref.minimos.educacao.percentual} max={120} ok={ref.minimos.educacao.percentual >= 100} detalhe="do mínimo" />
-          <Arco titulo="Limite de gastos" valor={limite.uso * 100} max={120} ok={limite.uso <= 1} detalhe="do teto usado" />
-          <div class="content-center text-center">
-            <p class="text-2xl font-semibold">{moeda(meta.valor)}</p>
-            <p class="mt-1 text-sm font-medium">Meta fiscal</p>
-            <p class="text-xs text-muted-foreground"><span class={meta.cumprida ? "text-ok" : "text-atencao"}>{meta.cumprida ? "✓ " : "! "}</span>piso de {moeda(meta.piso)}</p>
+  <section aria-labelledby="quem" class="mt-14">
+    <h2 id="quem" class="max-w-2xl text-2xl font-bold tracking-tight sm:text-3xl">O governo só escolhe o destino de R$ {livres} em cada R$ 100.</h2>
+    <p class="mt-2 text-muted-foreground">O resto já está decidido antes de o ano começar.</p>
+    <div class="mt-5 flex h-7 gap-0.5" aria-hidden="true">{QUEM.map(([, , parte, cor]) => <div class={`rounded-[3px] ${cor}`} style={`flex:${parte} 1 0`} />)}</div>
+    <ul class="mt-5 grid gap-x-8 gap-y-5 sm:grid-cols-2 lg:grid-cols-4">
+      {QUEM.map(([nome, texto, parte, cor]) => (
+        <li class="flex gap-3 lg:block">
+          <p class="numero w-16 shrink-0 text-2xl font-bold">{deCem(parte)}</p>
+          <div>
+            <p class="flex items-center gap-2 font-medium"><span class={`size-3 shrink-0 rounded-[3px] ${cor}`} aria-hidden="true" />{nome}</p>
+            <p class="mt-1 text-sm text-muted-foreground">{texto}</p>
           </div>
+        </li>
+      ))}
+    </ul>
+  </section>
+
+  <section aria-labelledby="conta" class="mt-14">
+    <h2 id="conta" class="max-w-2xl text-2xl font-bold tracking-tight sm:text-3xl">Para pagar tudo, o governo pegou {moeda(emprestado)} emprestados.</h2>
+    <p class="mt-2 text-muted-foreground">O que entrou e o que saiu em 2025, na mesma escala.</p>
+    <div class="mt-5 space-y-6">
+      {CONTA.map(([titulo, total, partes]) => (
+        <div>
+          <p class="mb-1.5 flex justify-between font-medium"><span>{titulo}</span><span class="numero font-semibold">{moeda(total)}</span></p>
+          <div class="flex h-9 gap-0.5 sm:h-11" aria-hidden="true">{partes.map(([, valor, cor]) => <div class={`rounded-[5px] ${cor}`} style={`flex:${valor} 1 0`} />)}</div>
+          <ul class="mt-1.5 flex justify-between gap-4 text-sm">
+            {partes.map(([nome, valor, cor], i) => (
+              <li class={i ? "text-right" : ""}>
+                <span class="numero block text-base font-semibold sm:text-lg">{moeda(valor)}</span>
+                <span class={`flex items-center gap-1.5 text-muted-foreground ${i ? "justify-end" : ""}`}><span class={`size-3 shrink-0 rounded-[3px] ${cor}`} aria-hidden="true" />{nome}</span>
+              </li>
+            ))}
+          </ul>
         </div>
-      </Bloco>
+      ))}
     </div>
+    <p class="mt-3 text-sm text-muted-foreground">“Contas antigas e caixa” é a diferença entre os dois lados. Ainda vamos apurar do que ela é feita.</p>
+  </section>
 
-    <div data-aba="metas">
-    <Bloco titulo={`Metas de ${ppa.ano} por ministério`} nota="Resultado informado pelo governo no monitoramento do PPA. Cada meta conta como uma, seja grande ou pequena.">
-      <Placar client:load linhas={linhas} />
-    </Bloco>
-    </div>
-
-    <section data-aba="equipes" aria-labelledby="titulo-equipes">
-      <h2 id="titulo-equipes" class="text-lg font-semibold">Sua equipe: ministérios e órgãos</h2>
-      <p class="mb-3 text-sm text-muted-foreground">Com ao menos R$ 1 bilhão autorizado. A Fazenda inclui juros, amortização e repasses a estados.</p>
-      <Equipes client:load equipes={equipes} />
-    </section>
-  </div>
-
-  <script is:inline>
-    const nomes = [...document.querySelectorAll("[data-aba]")].map((s) => s.dataset.aba);
-    const mostrar = (rolar) => {
-      const h = location.hash.slice(1), aba = nomes.includes(h) ? h : nomes[0];
-      for (const s of document.querySelectorAll("[data-aba]")) s.hidden = s.dataset.aba !== aba;
-      for (const a of document.querySelectorAll("[data-para]")) a.toggleAttribute("aria-current", a.dataset.para === aba);
-      if (rolar && nomes.includes(h)) document.getElementById("abas").scrollIntoView();
-    };
-    addEventListener("hashchange", () => mostrar(true));
-    mostrar(Boolean(location.hash));
-  </script>
+  <a href="/cobrar" class="mt-14 flex items-center gap-4 rounded-2xl bg-cobrar p-5 text-[#0e2138] outline-offset-2 outline-ring hover:brightness-105 focus-visible:outline-3 sm:p-7">
+    <Icone nome="cobrar" class="size-9 shrink-0" />
+    <span><span class="numero block text-xl leading-tight font-bold sm:text-2xl">{alertas.length} pontos pedem explicação</span><span class="mt-1 block text-sm sm:text-base">Veja quais são e peça uma resposta ao governo.</span></span>
+  </a>
 </Base>

@@ -1,26 +1,15 @@
 ---
 import "../styles/global.css";
-const { titulo } = Astro.props;
-const ICONES = {
-  inicio: "M3 3h7v9H3zM14 3h7v5h-7zM14 12h7v9h-7zM3 16h7v5H3z",
-  entra: "M12 3v12m0 0 5-5m-5 5-5-5M4 21h16",
-  sai: "M12 15V3m0 0 5 5m-5-5L7 8M4 21h16",
-  equipes: "M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2M9 11a4 4 0 1 0 0-8 4 4 0 0 0 0 8M22 21v-2a4 4 0 0 0-3-3.9M16 3.1a4 4 0 0 1 0 7.8",
-  saude: "M22 12h-4l-3 9L9 3l-3 9H2",
-  educacao: "M22 10 12 5 2 10l10 5 10-5zM6 12v5c0 1.5 3 3 6 3s6-1.500 6-3v-5",
-};
-const MENU: [grupo: string, itens: [href: string, nome: string, icone: keyof typeof ICONES][]][] = [
-  ["Painel", [["/", "Início", "inicio"]]],
-  ["Caixa", [["/arrecadacao", "Arrecadação", "entra"], ["/gastos", "Gastos", "sai"]]],
-  ["Equipes", [["/#equipes", "Todas as fichas", "equipes"], ["/equipe/36000", "Saúde", "saude"], ["/equipe/26000", "Educação", "educacao"]]],
-];
+import { Busca } from "../components/Busca";
+import { Icone } from "../components/Icone";
+const { titulo, cabecalho = false } = Astro.props;
 const atual = Astro.url.pathname.replace(/\/$/, "") || "/";
-const BARRA: [href: string, nome: string, icone: keyof typeof ICONES, ativo: boolean][] = [
-  ["/", "Início", "inicio", atual === "/"],
-  ["/arrecadacao", "Arrecadação", "entra", atual === "/arrecadacao"],
-  ["/gastos", "Gastos", "sai", atual === "/gastos"],
-  ["/#equipes", "Equipes", "equipes", atual.startsWith("/equipe")],
+const TELAS: [href: string, nome: string, curto: string, icone: string, ativo: boolean][] = [
+  ["/", "Para onde foi", "Para onde foi", "foi", atual === "/" || atual.startsWith("/tema/foi")],
+  ["/de-onde-veio", "De onde veio", "De onde veio", "veio", atual === "/de-onde-veio" || atual.startsWith("/tema/veio")],
+  ["/cobrar", "Cobrar", "Cobrar", "cobrar", atual === "/cobrar" || atual.startsWith("/equipe")],
 ];
+const DADOS: [href: string, nome: string][] = [["/gastos", "Todos os gastos"], ["/arrecadacao", "Toda a arrecadação"]];
 ---
 <!doctype html>
 <html lang="pt-BR">
@@ -35,87 +24,68 @@ const BARRA: [href: string, nome: string, icone: keyof typeof ICONES, ativo: boo
     </script>
   </head>
   <body>
+    <a href="#conteudo" class="sr-only focus:not-sr-only focus:fixed focus:top-2 focus:left-2 focus:z-50 focus:rounded-md focus:bg-card focus:p-3">Pular para o conteúdo</a>
     <div class="lg:flex">
-      <div id="fundo" class="fixed inset-0 z-30 hidden bg-black/50 lg:!hidden"></div>
-      <aside id="lateral" class="lateral fixed inset-y-0 left-0 z-40 flex w-64 -translate-x-full flex-col overflow-y-auto bg-[#111827] text-slate-200 transition-transform max-lg:invisible lg:sticky lg:top-0 lg:h-dvh lg:shrink-0 lg:translate-x-0">
-        <div class="flex h-16 items-center gap-3 border-b border-white/10 px-4">
-          <span class="grid size-9 shrink-0 place-content-center rounded-lg bg-[#257de0] text-sm font-bold text-white" aria-hidden="true">BR</span>
-          <div class="rotulo min-w-0">
-            <p class="truncate font-semibold text-white">Painel do Brasil</p>
-            <p class="truncate text-xs text-slate-400">Você é o chefe</p>
-          </div>
-        </div>
-        <nav aria-label="Telas" class="flex-1 space-y-4 p-3">
-          {MENU.map(([grupo, itens]) => (
-            <div>
-              <p class="rotulo px-3 pb-1 text-[11px] font-semibold tracking-wider text-slate-500 uppercase">{grupo}</p>
-              {itens.map(([href, nome, icone]) => (
-                <a href={href} title={nome} aria-current={atual === href ? "page" : undefined}
-                  class="flex min-h-11 items-center gap-3 rounded-lg px-3 text-sm font-medium text-slate-300 hover:bg-white/10 aria-[current]:bg-[#257de0] aria-[current]:text-white">
-                  <svg viewBox="0 0 24 24" class="size-5 shrink-0" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d={ICONES[icone]} /></svg>
-                  <span class="rotulo whitespace-nowrap">{nome}</span>
-                </a>
-              ))}
-            </div>
+      <aside class="lateral sticky top-0 hidden h-dvh w-60 shrink-0 flex-col bg-tinta text-[#c6d6e6] lg:flex">
+        <a href="/" class="flex h-16 items-center gap-3 px-4 outline-ring focus-visible:outline-2">
+          <svg viewBox="0 0 40 28" class="w-10 shrink-0" aria-hidden="true"><path d="M2 2h22v22H2z" fill="#4b9bee" /><path d="M27 5h11v22H27z" fill="#c3d6e8" /></svg>
+          <span class="rotulo"><span class="numero block leading-tight font-semibold text-white">Painel do Brasil</span><span class="block text-xs">Você é o chefe</span></span>
+        </a>
+        <nav aria-label="Telas" class="flex-1 space-y-1 p-3">
+          {TELAS.map(([href, nome, , icone, ativo]) => (
+            <a href={href} title={nome} aria-current={ativo ? "page" : undefined}
+              class="flex min-h-12 items-center gap-3 rounded-lg px-3.5 font-medium outline-ring hover:bg-white/10 focus-visible:outline-2 aria-[current]:bg-white/15 aria-[current]:text-white">
+              <Icone nome={icone} class="size-5 shrink-0" /><span class="rotulo whitespace-nowrap">{nome}</span>
+            </a>
           ))}
+          <div class="rotulo mt-6 border-t border-white/15 pt-4">
+            <p class="px-3.5 pb-1 text-sm">Dados completos</p>
+            {DADOS.map(([href, nome]) => (
+              <a href={href} aria-current={atual === href ? "page" : undefined} class="flex min-h-10 items-center rounded-lg px-3.5 text-sm outline-ring hover:bg-white/10 focus-visible:outline-2 aria-[current]:bg-white/15 aria-[current]:text-white">{nome}</a>
+            ))}
+          </div>
         </nav>
-        <p class="rotulo border-t border-white/10 p-4 text-xs text-slate-400">Protótipo não oficial.</p>
       </aside>
       <div class="min-w-0 flex-1">
-        <header class="sticky top-0 z-20 flex h-16 items-center gap-3 border-b bg-card px-3 sm:px-5">
-          <button id="menu" type="button" class="grid size-11 place-content-center rounded-md border hover:bg-accent" aria-label="Abrir ou fechar o menu" aria-controls="lateral">
+        <div class="sticky top-0 z-20 flex h-14 items-center gap-3 bg-background/95 px-4 backdrop-blur-sm sm:px-6 lg:h-16">
+          <button id="menu" type="button" class="hidden size-11 place-content-center rounded-lg outline-ring hover:bg-secondary focus-visible:outline-2 lg:grid" aria-label="Recolher ou abrir o menu">
             <svg viewBox="0 0 24 24" class="size-5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="M4 6h16M4 12h16M4 18h16" /></svg>
           </button>
-          <div class="min-w-0 flex-1">
-            <h1 class="truncate text-base font-semibold">{titulo}</h1>
-            <p class="truncate text-xs text-muted-foreground">Protótipo não oficial · 2025</p>
-          </div>
-          <button id="tema" type="button" class="min-h-11 rounded-md border px-3 text-sm font-medium hover:bg-accent">Tema</button>
-        </header>
-        <main class="mx-auto max-w-7xl p-3 pb-24 sm:p-5 sm:pb-24 lg:pb-5">
+          <a href="/" class="numero flex min-h-11 items-center gap-2 font-semibold lg:hidden">
+            <svg viewBox="0 0 40 28" class="w-8" aria-hidden="true"><path d="M2 2h22v22H2z" class="fill-nota" /><path d="M27 5h11v22H27z" class="fill-nota-clara" /></svg>Painel do Brasil
+          </a>
+          <div class="lg:flex-1"><Busca client:idle /></div>
+          <p class="ml-auto rounded-full bg-secondary px-3 py-1 text-xs text-muted-foreground"><span class="sm:hidden">Protótipo</span><span class="hidden sm:inline">Protótipo: números em conferência</span></p>
+          <button id="tema" type="button" class="grid size-11 place-content-center rounded-lg outline-ring hover:bg-secondary focus-visible:outline-2" aria-label="Trocar entre tema claro e escuro">
+            <svg viewBox="0 0 24 24" class="size-5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 14.500A8.500 8.500 0 1 1 9.500 4a7 7 0 0 0 10.500 10.500z" /></svg>
+          </button>
+        </div>
+        <main id="conteudo" class="mx-auto max-w-6xl px-4 pt-3 pb-28 sm:px-6 lg:pb-10">
+          {cabecalho && <h1 class="mb-4 text-3xl font-bold tracking-tight">{titulo}</h1>}
           <slot />
-          <footer class="mt-8 border-t pt-4 text-xs text-muted-foreground">
-            Dados publicados pelo <a class="underline" href="https://orcamentobrasileiro.com.br/dados">Orçamento Brasileiro</a>,
-            a partir do Portal da Transparência e de outras fontes oficiais. <slot name="nota" />
+          <footer class="mt-12 space-y-2 border-t pt-4 text-sm text-muted-foreground">
+            <p>Protótipo não oficial. Os números são de preenchimento e ainda serão conferidos nas fontes do governo.</p>
+            <p>Dados do <a class="underline" href="https://orcamentobrasileiro.com.br/dados">Orçamento Brasileiro</a>, a partir do Portal da Transparência. <slot name="nota" /></p>
+            <p class="lg:hidden">{DADOS.map(([href, nome]) => <a class="mr-4 inline-flex min-h-11 items-center underline" href={href}>{nome}</a>)}</p>
           </footer>
         </main>
       </div>
     </div>
-    <nav aria-label="Atalhos" class="fixed inset-x-0 bottom-0 z-20 grid grid-cols-4 border-t bg-card pb-[env(safe-area-inset-bottom)] lg:hidden">
-      {BARRA.map(([href, nome, icone, ativo]) => (
-        <a href={href} data-barra={href} aria-current={ativo ? "page" : undefined}
-          class="flex min-h-14 flex-col items-center justify-center gap-0.5 text-xs font-medium text-muted-foreground aria-[current]:text-[var(--c1)]">
-          <svg viewBox="0 0 24 24" class="size-5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d={ICONES[icone]} /></svg>
-          {nome}
+    <nav aria-label="Telas" class="fixed inset-x-0 bottom-0 z-20 grid grid-cols-4 border-t bg-card pb-[env(safe-area-inset-bottom)] lg:hidden">
+      {TELAS.map(([href, , curto, icone, ativo]) => (
+        <a href={href} aria-current={ativo ? "page" : undefined} class="relative flex min-h-15 flex-col items-center justify-center gap-1 text-xs font-medium text-muted-foreground -outline-offset-2 outline-ring focus-visible:outline-2 aria-[current]:font-semibold aria-[current]:text-serie">
+          <Icone nome={icone} />{curto}
         </a>
       ))}
+      <button type="button" id="buscar" class="flex min-h-15 flex-col items-center justify-center gap-1 text-xs font-medium text-muted-foreground -outline-offset-2 outline-ring focus-visible:outline-2"><Icone nome="buscar" />Buscar</button>
     </nav>
     <script is:inline>
-      // no Início, a aba Equipes marca o atalho Equipes
-      const marcar = () => {
-        if (location.pathname !== "/") return;
-        const alvo = location.hash === "#equipes" ? "/#equipes" : "/";
-        for (const a of document.querySelectorAll("[data-barra]")) a.toggleAttribute("aria-current", a.dataset.barra === alvo);
-      };
-      addEventListener("hashchange", marcar);
-      marcar();
-    </script>
-    <script is:inline>
-      const raiz = document.documentElement.dataset, lateral = document.getElementById("lateral"), fundo = document.getElementById("fundo");
-      const gaveta = (aberta) => {
-        lateral.classList.toggle("-translate-x-full", !aberta);
-        lateral.classList.toggle("max-lg:invisible", !aberta);
-        fundo.classList.toggle("hidden", !aberta);
-      };
+      const raiz = document.documentElement.dataset;
       document.getElementById("menu").onclick = () => {
-        if (matchMedia("(min-width: 1024px)").matches) {
-          raiz.menu = raiz.menu === "fechado" ? "aberto" : "fechado";
-          localStorage.setItem("menu", raiz.menu);
-        } else gaveta(lateral.classList.contains("-translate-x-full"));
+        raiz.menu = raiz.menu === "fechado" ? "aberto" : "fechado";
+        localStorage.setItem("menu", raiz.menu);
       };
-      fundo.onclick = () => gaveta(false);
-      lateral.addEventListener("click", (e) => e.target.closest("a") && gaveta(false));
-      addEventListener("keydown", (e) => e.key === "Escape" && gaveta(false));
+      document.getElementById("buscar").onclick = () => document.dispatchEvent(new Event("abrir-busca"));
       document.getElementById("tema").onclick = () => {
         raiz.kbTheme = raiz.kbTheme === "dark" ? "light" : "dark";
         localStorage.setItem("tema", raiz.kbTheme);

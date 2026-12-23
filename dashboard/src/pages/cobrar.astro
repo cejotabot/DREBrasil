@@ -1,0 +1,81 @@
+---
+import Base from "../layouts/Base.astro";
+import { Cobrar } from "../components/Cobrar";
+import { Equipes } from "../components/Equipes";
+import { Arco } from "../components/Graficos";
+import { Placar } from "../components/Placar";
+import { alertas, emOrdem, equipes, metasDe, placar, ppa } from "../lib/alertas";
+import { limite, meta, ref } from "../lib/painel";
+import { moeda } from "../lib/formato";
+
+const ABAS = [["alertas", "Alertas"], ["regras", "Regras"], ["metas", "Metas"], ["equipes", "Ministérios"]] as const;
+const linhas = Object.entries(ppa.orgaos)
+  .map(([cod, o]) => ({ cod, nome: o.nome, ...placar(metasDe(cod)) }))
+  .sort((a, b) => (b.avaliadas + b.fora) - (a.avaliadas + a.fora));
+---
+<Base titulo="Cobrar">
+  <header class="max-w-3xl">
+    <h1 class="text-[1.750rem] leading-[1.120] font-bold tracking-tight sm:text-5xl">O dinheiro é seu. Você pode pedir explicação.</h1>
+    <p class="mt-3 text-base text-muted-foreground sm:text-lg">Escolha um ponto e toque em Cobrar: o texto do pedido já vem pronto. Por lei, o órgão tem 20 dias para responder, com até 10 a mais.</p>
+  </header>
+
+  <nav id="abas" aria-label="Partes desta tela" class="mt-6 grid scroll-mt-16 grid-cols-4 gap-1 rounded-lg bg-secondary p-1 sm:max-w-xl">
+    {ABAS.map(([id, nome]) => (
+      <a href={`#${id}`} data-para={id} class="grid min-h-11 place-content-center rounded-md text-sm font-medium text-muted-foreground outline-ring focus-visible:outline-2 aria-[current]:bg-card aria-[current]:font-semibold aria-[current]:text-foreground aria-[current]:shadow-sm">{nome}</a>
+    ))}
+  </nav>
+
+  <div class="mt-5">
+    <ul data-aba="alertas" class="divide-y overflow-hidden rounded-2xl bg-card">
+      {alertas.map((a) => (
+        <li class="grid grid-cols-[minmax(0,1fr)_auto] items-center gap-x-4 gap-y-1 p-4 sm:grid-cols-[11rem_minmax(0,1fr)_auto] sm:p-5">
+          <p class="numero col-span-2 text-2xl font-bold sm:col-span-1 sm:text-3xl">{a.numero}</p>
+          <div class="min-w-0">
+            <h2 class="leading-snug font-semibold">{a.titulo}</h2>
+            <p class="mt-1 text-sm text-muted-foreground">{a.regra}{" "}<a class="underline" href={a.ver ?? a.fonte.url}>{a.ver ? "Ver detalhes" : a.fonte.nome}</a></p>
+          </div>
+          <Cobrar client:load assunto={a.titulo} pergunta={a.pergunta} />
+        </li>
+      ))}
+    </ul>
+
+    <section data-aba="regras" class="rounded-2xl bg-card p-5 sm:p-8">
+      <h2 class="text-xl font-semibold">O governo cumpriu {emOrdem.length} de 4 regras em 2025</h2>
+      <p class="mt-1 text-sm text-muted-foreground">O traço marca 100%: o mínimo que a lei exige ou o máximo que ela permite.</p>
+      <div class="mt-6 grid grid-cols-2 gap-x-4 gap-y-8 lg:grid-cols-4">
+        <Arco titulo="Gasto com saúde" valor={ref.minimos.saude.percentual} max={120} ok={ref.minimos.saude.percentual >= 100} detalhe="do mínimo exigido" />
+        <Arco titulo="Gasto com educação" valor={ref.minimos.educacao.percentual} max={120} ok={ref.minimos.educacao.percentual >= 100} detalhe="do mínimo exigido" />
+        <Arco titulo="Limite de gastos" valor={limite.uso * 100} max={120} ok={limite.uso <= 1} detalhe="do máximo permitido" />
+        <div class="content-center text-center">
+          <p class="numero text-3xl font-bold">{moeda(meta.valor)}</p>
+          <p class="mt-1 text-sm font-medium">Meta de resultado</p>
+          <p class="text-xs text-muted-foreground"><span class={meta.cumprida ? "text-ok" : "text-atencao"}>{meta.cumprida ? "✓ " : "! "}</span>podia chegar a {moeda(meta.piso)}</p>
+        </div>
+      </div>
+    </section>
+
+    <section data-aba="metas" class="rounded-2xl bg-card p-4 sm:p-6">
+      <h2 class="text-xl font-semibold">O que cada ministério prometeu e entregou em {ppa.ano}</h2>
+      <p class="mt-1 mb-5 text-sm text-muted-foreground">Resultado informado pelo próprio governo. Cada meta conta como uma, seja grande ou pequena.</p>
+      <Placar client:load linhas={linhas} />
+    </section>
+
+    <section data-aba="equipes">
+      <Equipes client:load equipes={equipes} />
+      <p class="mt-3 text-sm text-muted-foreground">Só quem podia gastar ao menos R$ 1 bilhão. A Fazenda inclui juros, dívida e repasses a estados.</p>
+    </section>
+  </div>
+
+  <script is:inline>
+    const nomes = [...document.querySelectorAll("[data-aba]")].map((s) => s.dataset.aba);
+    const mostrar = (rolar) => {
+      const h = location.hash.slice(1), aba = nomes.includes(h) ? h : nomes[0];
+      for (const s of document.querySelectorAll("[data-aba]")) s.hidden = s.dataset.aba !== aba;
+      for (const a of document.querySelectorAll("[data-para]")) a.toggleAttribute("aria-current", a.dataset.para === aba);
+      const abas = document.getElementById("abas");
+      if (rolar && abas.getBoundingClientRect().top < 0) abas.scrollIntoView();
+    };
+    addEventListener("hashchange", () => mostrar(true));
+    mostrar(false);
+  </script>
+</Base>

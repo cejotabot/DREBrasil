@@ -115,7 +115,7 @@ export const alertas: Alerta[] = [
   ...(dez(ANO) > dez(ANO - 1) ? [{
     id: "divida", titulo: "A dívida cresceu mais que a economia", numero: `${num(dez(ANO))}% do PIB`,
     regra: `Dívida bruta em relação ao PIB subiu de dezembro de ${ANO - 1} (${num(dez(ANO - 1))}%) a dezembro de ${ANO}. Hoje: ${num(bruta.ultimo)}%.`,
-    fonte: { nome: "Banco Central", url: "https://orcamentobrasileiro.com.br/divida" }, ver: "#dinheiro",
+    fonte: { nome: "Banco Central", url: "https://orcamentobrasileiro.com.br/divida" }, ver: "/tema/foi/divida",
     pergunta: pedido(
       `A dívida bruta do governo geral passou de ${num(dez(ANO - 1))}% para ${num(dez(ANO))}% do PIB entre dezembro de ${ANO - 1} e dezembro de ${ANO}.`,
       ["Quais fatores explicam o aumento e quanto cada um pesou?", "Qual a trajetória prevista e que medidas a sustentam?"], "https://orcamentobrasileiro.com.br/divida"),

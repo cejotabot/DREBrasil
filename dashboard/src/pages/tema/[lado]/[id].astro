@@ -1,0 +1,19 @@
+---
+import Base from "../../../layouts/Base.astro";
+import { Ficha } from "../../../components/Ficha";
+import { equipes, metasDe, placar } from "../../../lib/alertas";
+import { ANOS, lados, type Lado } from "../../../lib/temas";
+
+export function getStaticPaths() {
+  return (Object.keys(lados) as Lado[]).flatMap((lado) => lados[lado].map((t, i, ts) => ({
+    params: { lado, id: t.id },
+    props: { lado, totais: ANOS.map((_, k) => ts.reduce((s, x) => s + x.serie[k], 0)), tema: t, lugar: i + 1, anterior: ts[i - 1], proximo: ts[i + 1], total: ts.reduce((s, x) => s + x.valor, 0), antes: ts.slice(0, i).reduce((s, x) => s + x.valor, 0) },
+  })));
+}
+const { lado, totais, tema, lugar, anterior, proximo, total, antes } = Astro.props;
+const orgao = tema.orgao ? { cod: tema.orgao, nome: equipes.find((e) => e.cod === tema.orgao)?.nome ?? "", metas: placar(metasDe(tema.orgao)) } : undefined;
+const curto = (t?: { id: string; nome: string }) => (t ? { id: t.id, nome: t.nome } : undefined);
+---
+<Base titulo={tema.nome}>
+  <Ficha client:load lado={lado} tema={tema} lugar={lugar} anos={ANOS} totais={totais} total={total} antes={antes} orgao={orgao} anterior={curto(anterior)} proximo={curto(proximo)} />
+</Base>

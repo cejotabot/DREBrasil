@@ -1,11 +1,19 @@
 @import "tailwindcss";
 @import "@fontsource-variable/geist";
+@import "@fontsource-variable/gabarito";
 
 @custom-variant dark (&:is([data-kb-theme="dark"] *));
 
 /* Tema neutro do shadcn, mais as cores de dado (serie, tipos) e de estado (ok, atenção). */
 @theme inline {
   --font-sans: "Geist Variable", system-ui, sans-serif;
+  --font-titulo: "Gabarito Variable", "Geist Variable", system-ui, sans-serif;
+  --color-tinta: var(--tinta);
+  --color-nota: var(--nota);
+  --color-nota-clara: var(--nota-clara);
+  --color-nota-texto: var(--nota-texto);
+  --color-verde: var(--verde);
+  --color-cobrar: var(--cobrar);
   --radius-xl: calc(var(--radius) + 4px);
   --color-background: var(--background);
   --color-foreground: var(--foreground);
@@ -38,22 +46,22 @@
 :root {
   color-scheme: light;
   --radius: 0.625rem;
-  --background: oklch(0.965 0.004 260);
-  --foreground: oklch(0.145 0 0);
-  --card: oklch(1 0 0);
-  --card-foreground: oklch(0.145 0 0);
-  --primary: oklch(0.205 0 0);
-  --primary-foreground: oklch(0.985 0 0);
-  --secondary: oklch(0.97 0 0);
-  --secondary-foreground: oklch(0.205 0 0);
-  --muted: oklch(0.955 0 0);
-  --muted-foreground: oklch(0.51 0 0);
-  --accent: oklch(0.97 0 0);
-  --accent-foreground: oklch(0.205 0 0);
+  --background: #edf2f6;
+  --foreground: #0e2138;
+  --card: #ffffff;
+  --card-foreground: #0e2138;
+  --primary: #10263f;
+  --primary-foreground: #f5f9fc;
+  --secondary: #e3ebf2;
+  --secondary-foreground: #0e2138;
+  --muted: #e3ebf2;
+  --muted-foreground: #4c6078;
+  --accent: #eaf1f7;
+  --accent-foreground: #0e2138;
   --destructive: oklch(0.577 0.245 27.325);
-  --border: oklch(0.915 0 0);
-  --ring: oklch(0.6 0 0);
-  --serie: #2a62d6;
+  --border: #d5e0ea;
+  --ring: #1d64b0;
+  --serie: #1d64b0;
   --ok: #116b3f;
   --atencao: #8a5300;
   --tipo-1: #2a62d6;
@@ -63,24 +71,30 @@
   --c1: #257de0; --c2: #f47230; --c3: #00b894; --c4: #f2a600; --c5: #ee7fac; --c-resto: #b4b4b4;
   --bom: #0ca30c; --alerta: #fab219; --critico: #d03b3b;
   --bloco: #1c5cab; --bloco-resto: #6b6b6b;
+  --tinta: #10263f;
+  --nota: #1d64b0;
+  --nota-clara: #c3d6e8;
+  --nota-texto: #0e2138;
+  --verde: #00805f;
+  --cobrar: #ffcb3d;
 }
 
 [data-kb-theme="dark"] {
   color-scheme: dark;
-  --background: oklch(0.145 0 0);
-  --foreground: oklch(0.985 0 0);
-  --card: oklch(0.195 0 0);
-  --card-foreground: oklch(0.985 0 0);
-  --primary: oklch(0.922 0 0);
-  --primary-foreground: oklch(0.205 0 0);
-  --secondary: oklch(0.269 0 0);
-  --secondary-foreground: oklch(0.985 0 0);
-  --muted: oklch(0.269 0 0);
-  --muted-foreground: oklch(0.72 0 0);
-  --accent: oklch(0.3 0 0);
-  --accent-foreground: oklch(0.985 0 0);
+  --background: #091524;
+  --foreground: #eef4fa;
+  --card: #10213a;
+  --card-foreground: #eef4fa;
+  --primary: #e3edf7;
+  --primary-foreground: #0e2138;
+  --secondary: #1d3350;
+  --secondary-foreground: #eef4fa;
+  --muted: #1d3350;
+  --muted-foreground: #a5b8cd;
+  --accent: #182d49;
+  --accent-foreground: #eef4fa;
   --border: oklch(1 0 0 / 12%);
-  --serie: #6b96f5;
+  --serie: #4b9bee;
   --ok: #4ccb8a;
   --atencao: #f0b24a;
   --tipo-1: #6b96f5;
@@ -89,15 +103,33 @@
   --tipo-4: #94a0ae;
   --c1: #338ced; --c2: #e76624; --c3: #00a888; --c4: #d28e05; --c5: #e24d8b; --c-resto: #5c5c5c;
   --bloco: #2467b8; --bloco-resto: #525252;
+  --ring: #7db8f5;
+  --tinta: #0c1b2f;
+  --nota: #2a74c4;
+  --nota-clara: #2a4362;
+  --nota-texto: #eef4fa;
+  --verde: #0e7f5e;
 }
 
 @layer base {
   * { @apply border-border; }
   body { @apply bg-background text-foreground font-sans antialiased; }
+  h1, h2, h3, .numero { font-family: var(--font-titulo); }
+  h1, h2 { text-wrap: balance; }
 }
 
 /* Menu recolhido no computador: ficam só os ícones. */
 @media (min-width: 1024px) {
   [data-menu="fechado"] .lateral { width: 4.75rem; }
   [data-menu="fechado"] .lateral .rotulo { display: none; }
+}
+
+/* A nota chega inteira e é cortada uma vez, ao abrir a página. */
+@media (prefers-reduced-motion: no-preference) {
+  .cedula > * { animation: cortar 0.7s cubic-bezier(0.2, 0.8, 0.2, 1) 0.25s backwards; }
+  .cedula > *:last-child { animation-name: cortar-resto; }
+  @keyframes cortar { from { margin-inline-end: 0; border-radius: 0; } }
+  @keyframes cortar-resto { from { transform: none; border-radius: 0; } }
+  .surge { animation: surgir 0.2s ease-out; }
+  @keyframes surgir { from { opacity: 0; } }
 }

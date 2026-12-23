@@ -18,7 +18,7 @@ export function Cobrar(props: { assunto: string; pergunta: string }) {
   };
   return (
     <Dialog onOpenChange={() => setAviso("")}>
-      <DialogTrigger class={`${botao} bg-primary text-primary-foreground hover:bg-primary/85`} aria-label={`Cobrar: ${props.assunto}`}>Cobrar</DialogTrigger>
+      <DialogTrigger class={`${botao} border-transparent bg-cobrar font-semibold text-[#0e2138] hover:bg-cobrar/85`} aria-label={`Cobrar: ${props.assunto}`}>Cobrar</DialogTrigger>
       <DialogPortal>
         <DialogContent class="max-h-[90dvh] overflow-y-auto">
           <DialogHeader>

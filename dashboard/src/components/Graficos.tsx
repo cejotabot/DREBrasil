@@ -4,26 +4,6 @@ import type { Fatia } from "@/lib/graficos";
 
 const CORES = ["var(--c1)", "var(--c2)", "var(--c3)", "var(--c4)", "var(--c5)", "var(--c-resto)"];
 
-/** Linha pequena dentro de um indicador; o número escrito é a informação principal.
- *  Sem área preenchida: a base não é zero, e a área faria a variação parecer maior. */
-export function Faisca(props: { valores: number[]; anos: number[] }) {
-  const escala = () => {
-    const min = Math.min(...props.valores), faixa = Math.max(...props.valores) - min || 1;
-    return props.valores.map((v) => 28 - ((v - min) / faixa) * 24);
-  };
-  return (
-    <div aria-hidden="true">
-      <div class="relative h-9">
-        <svg viewBox="0 0 100 32" preserveAspectRatio="none" class="size-full overflow-visible">
-          <polyline points={escala().map((y, i) => `${(i / (props.valores.length - 1)) * 100},${y}`).join(" ")} fill="none" stroke="var(--c1)" stroke-width="2" vector-effect="non-scaling-stroke" />
-        </svg>
-        <span class="absolute right-0 size-2 translate-x-1/2 -translate-y-1/2 rounded-full bg-[var(--c1)] ring-2 ring-card" style={{ top: `${(escala().at(-1)! / 32) * 100}%` }} />
-      </div>
-      <div class="flex justify-between text-xs text-muted-foreground"><span>{props.anos[0]}</span><span>{props.anos.at(-1)}</span></div>
-    </div>
-  );
-}
-
 /** Linhas por ano, com leitura ao passar o dedo ou o mouse. A tabela abaixo repete os números. */
 export function Linhas(props: { anos: number[]; series: { nome: string; valores: number[]; cor?: string }[] }) {
   const cor = (k: number) => props.series[k].cor ?? CORES[k];

@@ -1,0 +1,13 @@
+---
+import Base from "../layouts/Base.astro";
+import { Painel } from "../components/Painel";
+import { deCem } from "../lib/formato";
+import { ANOS, resumir, totalVeio, veio } from "../lib/temas";
+const divida = veio.find((t) => t.id === "emprestimos")!.parte;
+const temas = veio.map((t) => ({ ...t, itens: resumir(t.itens, 4) }));
+---
+<Base titulo="De onde veio">
+  <Painel client:load lado="veio" titulo={`De cada R$ 100 que entraram, ${deCem(divida)} foram emprestados.`}
+    apoio="O resto veio de impostos, contribuições e do que o governo tem. Toque em um pedaço para ver quem paga."
+    temas={temas} anos={ANOS} total={totalVeio} destaque={3} />
+</Base>
