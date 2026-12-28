@@ -24,6 +24,10 @@ Só aparece com `?exemplo` no endereço, e com **pessoas e votos inventados**: `
 
 Página para apresentar os jogos a alguém e pedir opinião pelo WhatsApp. Fica fora dos buscadores.
 
+## As três apresentações (`/apresentacoes/`)
+
+O mesmo formato, com as palavras, o rio e a DRE.
+
 ## Qual das duas? (`/cidade/`)
 
 Duas cidades reais, uma área por vez: a pessoa vê o preço, escolhe, e só então vê o resultado. São 5 perguntas.

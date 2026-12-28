@@ -1,0 +1,34 @@
+---
+// Página para mostrar as três formas de ver a mesma conta e pedir opinião.
+import "../styles/mostra.css";
+import Base from "../layouts/Base.astro";
+import Palavra from "../components/Palavra";
+import { FALTA, GASTOS, reais, RECEITA, TOTAL } from "../lib/contas";
+const opiniao = ["Vi as três!", "", "Entendi melhor com: ", "Não entendi: ", "Mandaria para um amigo: "].join("\n");
+---
+<Base titulo="O dinheiro do governo, de três jeitos" previa="previa-apresentacoes.jpg" chamada="Palavras, rio ou DRE: qual você entende melhor?" cor="#ffffff" descricao="A mesma conta do governo federal em 2025, mostrada de três jeitos.">
+  <meta name="robots" content="noindex" slot="head" />
+  <main class="jogos">
+    <header><h1>O dinheiro do governo, de três jeitos</h1><p>A conta é a mesma: o governo federal em 2025. Veja as três e diga qual você entendeu melhor.</p></header>
+    <div class="tres">
+      <a href="/" class="sai">
+        <span class="cena palavras-cena" aria-hidden="true">{GASTOS.slice(0, 4).map((g) => <i style={`flex-grow:${g.v}`}><Palavra t={g.palavra} /></i>)}</span>
+        <h2>Em palavras</h2><p>Quanto maior a palavra, mais dinheiro.</p><span class="botao cheio">Ver as palavras</span>
+      </a>
+      <a href="/rio/" class="azul">
+        <span class="cena foto-rio" aria-hidden="true"></span>
+        <h2>Como um rio</h2><p>A água sai da represa, passa por cada gasto e acaba antes do fim.</p><span class="botao cheio">Descer o rio</span>
+      </a>
+      <a href="/dre/" class="cinza">
+        <span class="cena mini-dre" aria-hidden="true"><span>Entrou <b>{reais(RECEITA.v)}</b></span><span>Saiu <b>{reais(TOTAL)}</b></span><span>Faltou <b>{reais(FALTA)}</b></span></span>
+        <h2>Como uma empresa</h2><p>A DRE, que mostra se uma empresa deu lucro ou prejuízo, ano a ano.</p><span class="botao cheio">Abrir a DRE</span>
+      </a>
+    </div>
+    <section class="opiniao">
+      <h2>E aí, o que achou?</h2>
+      <ul><li>Com qual você entendeu melhor?</li><li>O que você não entendeu?</li><li>Qual você mandaria para um amigo?</li></ul>
+      <a class="botao cheio grande" target="_blank" rel="noopener" href={`https://wa.me/?text=${encodeURIComponent(opiniao)}`}>Responder no WhatsApp</a>
+      <p>A mensagem já abre começada. É só completar e escolher quem mandou este link para você.</p>
+    </section>
+  </main>
+</Base>

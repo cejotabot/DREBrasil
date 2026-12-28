@@ -9,7 +9,7 @@ const f=document.querySelector('iframe');f.onload=()=>setTimeout(()=>{const d=f.
 if(c){const i=d.createElement('img');i.src=c.toDataURL();i.style.cssText=c.style.cssText+';position:absolute;top:0;left:0;width:100%%';c.after(i)}},2200)</script>"""
 JOGO = ".controle,.acoes-topo{display:none!important}.campo{margin-bottom:28px!important}.jogo-topo{padding-top:20px!important}.marcada{background-color:transparent!important}.entrou{background:var(--entra)!important;box-shadow:none!important}"
 FOTOS = {"rio-do-dinheiro.png": ("/rio/cartaz/", 540, 960, 2, ""), "previa-rio.png": ("/rio/", 1200, 630, 1, ""), "previa.png": ("/", 1200, 630, 1, ""), "previa-jogo.png": ("/jogo/", 1200, 630, 1, JOGO),
-         "previa-jogos.png": ("/jogos/", 1200, 630, 1, ""), "previa-cidade.png": ("/cidade/cartaz/", 1200, 630, 1, "")}
+         "previa-apresentacoes.png": ("/apresentacoes/", 1200, 630, 1, ""), "previa-jogos.png": ("/jogos/", 1200, 630, 1, ""), "previa-cidade.png": ("/cidade/cartaz/", 1200, 630, 1, "")}
 
 class Servidor(http.server.SimpleHTTPRequestHandler):
     def log_message(self, *a): pass
