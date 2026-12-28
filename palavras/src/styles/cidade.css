@@ -1,0 +1,59 @@
+html:has(.cidade) { background: #b9a8ff; } html:has(.campea) { background: #25d0b4; }
+.cidade { --sai: #b9a8ff; background: var(--sai); min-height: 100svh; display: flex; flex-direction: column; gap: 0.75rem; max-width: 46rem; margin-inline: auto; padding: clamp(1rem, 3svh, 2.5rem) max(1rem, env(safe-area-inset-left)) 2.5rem; }
+.cidade.campea { background: var(--entra); }
+.cidade h1 { font-size: clamp(1.875rem, 1.3rem + 2.6vw, 3.25rem); } .cidade h1:focus { outline: none; } .cidade h2 { font-size: 1.375rem; }
+.cidade .miudo { font-size: 0.875rem; } .cidade .acoes { display: flex; flex-wrap: wrap; gap: 0.625rem; margin: 0.25rem 0; } .cidade > .botao { align-self: flex-start; }
+.passos { display: grid; gap: 0.75rem; padding-left: 1.375rem; font-size: 1.125rem; margin: 0.5rem 0; } .passos li::marker { font-weight: 800; }
+.verba p { font-size: 1rem; } .verba b { font-size: 1.375rem; font-weight: 800; font-variant-numeric: tabular-nums; }
+.verba div { height: 0.875rem; border: 2px solid var(--tinta); margin-top: 0.25rem; } .verba i { display: block; height: 100%; background: var(--entra); transition: width 0.4s; }
+.regua-pontos b { font-size: 1.375rem; font-weight: 800; font-variant-numeric: tabular-nums; margin-right: 0.375rem; }
+.regua-pontos > div { position: relative; height: 1.5rem; border: 2px solid var(--tinta); margin-top: 0.25rem; background: #fff; } .regua-pontos i { position: absolute; inset: 0 auto 0 0; background: var(--tinta); transition: width 0.4s; }
+.regua-pontos span { position: absolute; top: 50%; transform: translate(-50%, -50%); width: 1.25rem; height: 1.25rem; display: grid; place-items: center; background: var(--sai); border: 2px solid var(--tinta); font-size: 0.75rem; font-weight: 800; line-height: 1; } .regua-pontos .passei { background: var(--entra); }
+.ultima { min-height: 1.4em; font-weight: 700; font-size: 0.9375rem; }
+.dica { background: #fff; padding: 0.75rem 1rem; }
+.tabela { list-style: none; display: grid; gap: 0.25rem; } .tabela li { position: relative; display: flex; justify-content: space-between; gap: 1rem; padding: 0.375rem 0.625rem; background: rgb(255 255 255 / 0.35); isolation: isolate; font-weight: 600; } .tabela i { position: absolute; inset: 0 auto 0 0; background: rgb(255 255 255 / 0.6); z-index: -1; } .tabela b { font-weight: 800; font-variant-numeric: tabular-nums; }
+.tabela .eu { background: rgb(29 11 51 / 0.7); color: #fff; font-weight: 800; } .tabela .eu i { background: var(--tinta); }
+.rodada { font-weight: 700; margin-top: 0.25rem; margin-bottom: -0.5rem; }
+.sorteada { overflow-wrap: anywhere; } .sorteada span { font-weight: 500; }
+.ofertas { display: grid; gap: 0.375rem; }
+.oferta { display: grid; grid-template-columns: 3.25rem minmax(0, 1fr) auto; gap: 0.75rem; align-items: center; text-align: left; background: #fff; border: 2px solid var(--tinta); padding: 0.375rem 0.75rem 0.375rem 0.375rem; min-height: 3.5rem; }
+.oferta b { font-weight: 800; } .oferta small { display: block; font-size: 0.8125rem; line-height: 1.25; }
+.oferta:disabled { background: transparent; border-style: dashed; cursor: not-allowed; }
+.nota { position: relative; height: 2.75rem; display: grid; place-content: center; justify-items: center; background: #e6dfff; overflow: hidden; } .nota i { position: absolute; inset: auto 0 0; background: var(--entra); } .nota small { position: relative; font-size: 0.6875rem; line-height: 1; } .nota b { position: relative; font-size: 1.25rem; line-height: 1; font-variant-numeric: tabular-nums; }
+.preco { font-weight: 700; text-align: right; white-space: nowrap; font-variant-numeric: tabular-nums; } .preco small { font-weight: 500; }
+@media (hover: hover) { .oferta:enabled:hover { background: #efeaff; } }
+.skyline { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 0.375rem; margin-top: 0.75rem; }
+.skyline li { min-width: 0; font-size: 0.75rem; line-height: 1.2; } .skyline b { display: block; font-size: 1.25rem; font-weight: 800; margin-top: 0.25rem; } .skyline li > span { overflow-wrap: anywhere; hyphens: auto; }
+.terreno { height: 11rem; display: flex; align-items: flex-end; border-bottom: 4px solid var(--tinta); } .terreno svg { width: 100%; fill: currentColor; animation: sobe 0.5s cubic-bezier(0.2, 0.8, 0.2, 1); transform-origin: bottom; }
+.vaga .terreno { background: repeating-linear-gradient(-45deg, transparent 0 8px, rgb(29 11 51 / 0.12) 8px 10px); }
+@keyframes sobe { from { transform: scaleY(0); } }
+.placar-duelo { width: 100%; border-collapse: collapse; table-layout: fixed; background: #fff; } .placar-duelo th, .placar-duelo td { padding: 0.5rem; text-align: left; vertical-align: top; border-bottom: 1px solid rgb(29 11 51 / 0.2); overflow-wrap: anywhere; font-weight: 700; } .placar-duelo th:first-child { width: 42%; }
+.placar-duelo thead th { font-size: 0.8125rem; } .placar-duelo td { font-size: 1.375rem; font-weight: 500; font-variant-numeric: tabular-nums; } .placar-duelo .ganha { background: var(--entra); font-weight: 900; } .placar-duelo small { display: block; font-size: 0.75rem; font-weight: 500; line-height: 1.2; }
+.contra { display: grid; gap: 0.625rem; border-top: 3px solid var(--tinta); padding-top: 0.75rem; margin-top: 0.75rem; }
+.contra .nome { display: grid; gap: 0.25rem; max-width: 18rem; } .contra .nome input { min-height: 2.75rem; border: 2px solid var(--tinta); background: #fff; padding: 0 0.75rem; }
+.origens { display: grid; } .origens li { display: grid; padding: 0.25rem 0; font-size: 0.875rem; } .origens a { font-size: 1.0625rem; font-weight: 700; min-height: 2.75rem; display: inline-flex; align-items: center; justify-self: start; }
+.regras { margin-top: 0.75rem; } .regras summary { min-height: 2.75rem; display: flex; align-items: center; font-weight: 700; text-decoration: underline; text-underline-offset: 3px; cursor: pointer; } .regras p, .regras li { margin-bottom: 0.625rem; }
+.ao-rio.montar { background: #b9a8ff; color: var(--tinta); } .ao-rio.montar .botao { border-color: var(--tinta); color: #fff; background: var(--tinta); }
+@media (prefers-reduced-motion: reduce) { .terreno svg { animation: none; } .verba i { transition: none; } }
+@media (max-width: 30rem) { .cidade .grande { width: 100%; padding-inline: 0.75rem; font-size: 1.0625rem; } }
+@media (max-width: 23rem) { .skyline li { font-size: 0.625rem; } }
+
+/* Qual das duas? */
+.passo-topo { display: flex; justify-content: space-between; align-items: center; gap: 0.75rem; flex-wrap: wrap; } .passo-topo b { font-weight: 800; font-variant-numeric: tabular-nums; }
+.quadrados { list-style: none; display: flex; gap: 0.25rem; } .quadrados i { display: grid; place-items: center; width: 1.875rem; height: 1.875rem; border: 2px solid var(--tinta); font-style: normal; font-weight: 800; } .quadrados .certo i { background: var(--entra); } .quadrados .errado i { background: #fff; } .quadrados .agora i { box-shadow: 0 0 0 2px var(--tinta); }
+.campea .quadrados .certo i { background: #fff; }
+.par { display: grid; grid-template-columns: 1fr 1fr; gap: 0.625rem; }
+.carta { position: relative; display: flex; flex-direction: column; gap: 0.375rem; min-width: 0; text-align: left; background: #fff; border: 3px solid var(--tinta); padding: 0.75rem; color: var(--tinta); }
+.carta:disabled { cursor: default; } .carta small { font-size: 0.8125rem; line-height: 1.25; font-weight: 500; } .carta.melhor { background: var(--entra); }
+@media (hover: hover) { .carta:enabled:hover { background: #efeaff; } }
+.lote { height: clamp(7rem, 22svh, 13rem); display: flex; align-items: flex-end; justify-content: center; border-bottom: 4px solid var(--tinta); } .lote b { align-self: center; font-size: 5.5rem; line-height: 1; font-weight: 900; } .lote svg { width: 70%; fill: currentColor; animation: sobe 0.6s cubic-bezier(0.2, 0.8, 0.2, 1); transform-origin: bottom; }
+.nome-cidade { font-size: clamp(1.0625rem, 0.9rem + 0.9vw, 1.5rem); font-weight: 800; line-height: 1.1; overflow-wrap: break-word; hyphens: auto; }
+.resultado b { display: block; font-size: clamp(1.5rem, 1.2rem + 1.4vw, 2.25rem); font-weight: 900; line-height: 1.1; } .resultado small, .custa small { display: block; }
+.custa { margin-top: auto; padding-top: 0.375rem; border-top: 1px solid rgb(29 11 51 / 0.3); } .custa b { font-size: 1.1875rem; font-weight: 800; font-variant-numeric: tabular-nums; }
+.selo { position: absolute; top: 0; right: 0; background: var(--tinta); color: #fff; font-size: 0.75rem; font-weight: 700; padding: 0.125rem 0.5rem; }
+.revela { background: #fff; padding: 0.875rem 1rem; display: grid; gap: 0.5rem; } .licao { font-size: 1.1875rem; font-weight: 800; line-height: 1.2; }
+.duas .origens li { grid-template-columns: 1fr; padding: 0.5rem 0; } .duas .origens li > span:first-child { font-weight: 800; }
+@media (prefers-reduced-motion: reduce) { .lote svg { animation: none; } }
+.viu .lote { height: 7rem; }
+.duas > .grande { position: sticky; bottom: max(0.75rem, env(safe-area-inset-bottom)); width: 100%; box-shadow: 0 0 0 0.375rem var(--sai); }
+@media (max-width: 22.5rem) { .par { gap: 0.5rem; } .carta { padding: 0.5rem; } .nome-cidade { font-size: 0.9375rem; } }

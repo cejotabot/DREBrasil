@@ -1,0 +1,48 @@
+---
+// Página para apresentar os três jogos a alguém e pedir opinião.
+import Base from "../layouts/Base.astro";
+import Palavra from "../components/Palavra";
+import { FALTA, GASTOS, LETRAS, reais } from "../lib/contas";
+import { INFO } from "../lib/cidades";
+const opiniao = ["Joguei os três!", "", "Gostei mais de: ", "Não entendi: ", "Mandaria para um amigo: "].join("\n");
+const alturas = [62, 88, 45, 74, 30];
+---
+<Base titulo="Três jogos com o dinheiro do Brasil" previa="previa-jogos.jpg" chamada="Jogue os três e diga qual é o melhor." cor="#ffffff" descricao="Três jogos com dados reais do dinheiro público.">
+  <meta name="robots" content="noindex" slot="head" />
+  <main class="jogos">
+    <header><h1>Três jogos com o dinheiro do Brasil</h1><p>São testes, feitos com dados reais. Jogue os três e diga o que achou.</p></header>
+    <div class="tres">
+      <a href="/cidade/" class="lilas">
+        <span class="cena duas-cartas" aria-hidden="true"><b>?</b><b>?</b></span>
+        <h2>Qual das duas?</h2><p>Duas cidades, uma pergunta. Quem gasta mais vai melhor?</p><span class="botao cheio">Responder 5 perguntas</span>
+      </a>
+      <a href="/jogo/" class="sai">
+        <span class="cena palavras-cena" aria-hidden="true">{GASTOS.slice(0, 4).map((g) => <i style={`flex-grow:${g.v}`}><Palavra t={g.palavra} /></i>)}</span>
+        <h2>Tente fechar a conta</h2><p>Faltaram {reais(FALTA)} ao governo em 2025. O que você cortaria?</p><span class="botao cheio">Fechar a conta</span>
+      </a>
+      <a href="/cidade/dificil/" class="entra">
+        <span class="cena predios" aria-hidden="true">{INFO.map((a, i) => { const l = LETRAS[a.palavra]!; return <svg style={`height:${alturas[i]}%`} viewBox={`0 0 ${l.h} ${l.w}`} preserveAspectRatio="none"><path transform={`translate(0 ${l.w}) rotate(-90)`} d={l.d} /></svg>; })}</span>
+        <h2>Monte sua cidade</h2><p>Junte o melhor de várias cidades sem estourar o dinheiro. É o mais difícil.</p><span class="botao cheio">Montar a cidade</span>
+      </a>
+    </div>
+    <section class="opiniao">
+      <h2>E aí, o que achou?</h2>
+      <ul><li>De qual você gostou mais?</li><li>O que você não entendeu?</li><li>Qual você mandaria para um amigo?</li></ul>
+      <a class="botao cheio grande" target="_blank" rel="noopener" href={`https://wa.me/?text=${encodeURIComponent(opiniao)}`}>Responder no WhatsApp</a>
+      <p>A mensagem já abre começada. É só completar e escolher quem mandou este link para você.</p>
+    </section>
+  </main>
+</Base>
+<style is:global>
+  .jogos { background: #fff; min-height: 100svh; } .jogos header { padding: clamp(1.25rem, 4svh, 2.25rem) var(--lado); display: grid; gap: 0.375rem; }
+  .jogos h1 { font-size: clamp(1.75rem, 1.1rem + 3vw, 3.5rem); } .jogos header p { font-size: 1.0625rem; }
+  .tres { display: grid; } .tres > a { display: flex; flex-direction: column; align-items: flex-start; gap: 0.625rem; padding: 1.25rem var(--lado) 1.75rem; text-decoration: none; } .lilas { background: #b9a8ff; }
+  .tres h2 { font-size: clamp(1.75rem, 1.4rem + 1.2vw, 2.25rem); } .tres p { font-size: 1.0625rem; max-width: 34ch; } .tres .botao { margin-top: auto; }
+  .cena { display: flex; width: 100%; height: 11rem; margin-bottom: 0.25rem; }
+  .duas-cartas { gap: 0.625rem; } .duas-cartas b { flex: 1; display: grid; place-items: center; background: #fff; border: 3px solid var(--tinta); font-size: 6rem; font-weight: 900; line-height: 1; }
+  .palavras-cena { flex-direction: column; gap: 4px; } .palavras-cena i { flex: 1 1 0; min-height: 0; }
+  .predios { align-items: flex-end; gap: 0.5rem; border-bottom: 4px solid var(--tinta); } .predios svg { flex: 1 1 0; min-width: 0; fill: currentColor; }
+  .opiniao { padding: 2.5rem var(--lado) 3.5rem; display: grid; gap: 1rem; justify-items: start; } .opiniao h2 { font-size: clamp(1.75rem, 1.4rem + 1.6vw, 2.75rem); } .opiniao li { font-size: 1.1875rem; font-weight: 700; padding: 0.25rem 0; } .opiniao p { max-width: 44ch; }
+  @media (min-width: 56rem) { .tres { grid-template-columns: repeat(3, 1fr); } .tres > a { padding: 1.5rem; } .tres > a:first-child { padding-left: var(--lado); } .tres > a:last-child { padding-right: var(--lado); } }
+  @media (hover: hover) { .tres > a:hover .botao { background: #fff; color: var(--tinta); } }
+</style>

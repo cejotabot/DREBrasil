@@ -1,6 +1,8 @@
 import { createEffect, createMemo, createSignal, For, on, onCleanup, onMount, Show } from "solid-js";
 import Palavra from "./Palavra";
 import Comparar from "./Comparar";
+import Social from "./Social";
+import { comExemplo, ligado, minha } from "@/lib/social";
 import { cartaz, cartazGrupo, frase, mensagem, resumir, sinal, type Mudanca } from "@/lib/cartaz";
 import { AJUSTES, GASTOS, reais, RECEITA, TEXTO, TOTAL } from "@/lib/contas";
 import { FAIXA, faltaDe, fazerLink, IDS, inicio, jeito, juntar, lerLink, limparNome, VALOR, type Pessoa } from "@/lib/desafio";
@@ -12,9 +14,10 @@ export default function Jogo() {
   const receita = () => (RECEITA.v * pct().receita!) / 100;
   const falta = () => gasto() - receita() - AJUSTES;
   /** Quem mandou o desafio e quem jogou antes, do mais novo ao mais antigo. */
-  const [grupo, setGrupo] = createSignal<Pessoa[]>([]), [nome, setNome] = createSignal(""), [podeImagem, setPodeImagem] = createSignal(false), [origem, setOrigem] = createSignal("");
+  const [grupo, setGrupo] = createSignal<Pessoa[]>([]), [nome, setNome] = createSignal(""), [podeImagem, setPodeImagem] = createSignal(false), [origem, setOrigem] = createSignal(""), [votada, setVotada] = createSignal(false);
   onMount(() => {
     setOrigem(location.origin);
+    if (ligado()) void minha().then((m) => setVotada(!!m));
     try { setNome(limparNome(localStorage.getItem("nome") ?? "")); } catch { /* sem armazenamento */ }
     setPodeImagem(!!navigator.canShare?.({ files: [new File([""], "a.png", { type: "image/png" })] }));
     const l = lerLink(location.search);
@@ -88,7 +91,7 @@ export default function Jogo() {
   return (
     <div class="jogo" classList={{ fechou: falta() <= 0 }}>
       <header class="jogo-topo">
-        <div class="acoes-topo"><Show when={passos().length && mexeu()}><button type="button" class="voltar" onClick={desfazer}>Desfazer</button></Show><a href="/" class="voltar">Sair</a></div>
+        <div class="acoes-topo"><Show when={passos().length && mexeu()}><button type="button" class="voltar" onClick={desfazer}>Desfazer</button></Show><Show when={votada() && !mexeu()}><a href={comExemplo("/todos/")} class="voltar">Meus votos</a></Show><a href="/" class="voltar">Sair</a></div>
         <h1>Tente fechar a conta</h1>
         <p class="placar" aria-live="polite">{falta() > 0 ? <>Faltam {reais(falta())}</> : <>Fechou! Sobram {reais(falta())}</>}</p>
       </header>
@@ -140,6 +143,7 @@ export default function Jogo() {
               </div>
               <p class="miudo">Quem abrir o link vê {outros().length ? "as propostas de vocês" : "a sua proposta"}, faz a própria conta e compara. O nome e as escolhas vão no link.</p>
               <p role="status">{aviso()}</p>
+              <Social conta={pct()} fechou={falta() <= 0} />
               <Show when={outros().length}><h3>Você e {quem()}</h3><Comparar eu pessoas={[{ nome: "Você", conta: pct() }, ...outros()]} /></Show>
               <h3>Sua conta{jeito(pct()) && `: ${jeito(pct())}`}</h3>
               <p class="frase">{frase(resumo())}</p>

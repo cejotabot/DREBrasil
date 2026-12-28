@@ -137,3 +137,33 @@ table { width: 100%; max-width: 44rem; border-collapse: collapse; font-variant-n
 th, td { text-align: right; padding: 0.5rem 0 0.5rem 0.75rem; border-bottom: 1px solid rgb(255 255 255 / 0.25); font-weight: 500; }
 th:first-child { text-align: left; padding-left: 0; }
 @media (prefers-reduced-motion: reduce) { *, *::before, *::after { transition: none !important; } }
+
+/* Parte social */
+.faixa { background: var(--tinta); color: #fff; font-size: 0.875rem; font-weight: 700; padding: 0.5rem var(--lado); position: sticky; top: 0; z-index: 2; }
+.dentro .faixa { max-width: none; }
+.somar { margin: 1.5rem 0; padding: 1rem; background: #fff; }
+.somar .botao { margin-top: 0.75rem; }
+.social .topo { margin: 0; } .social .dentro-caixa { min-height: calc(100% - 2.25rem); }
+.social h2:focus { outline: none; }
+.votacao, .maioria { display: grid; gap: 0.75rem; width: 100%; max-width: 46rem; margin-inline: auto; justify-items: stretch; }
+.votacao h2, .maioria h1, .maioria > h2 { font-size: clamp(1.75rem, 1.2rem + 2.4vw, 3rem); }
+.todos { min-height: 100svh; background: var(--sai); } .todos .maioria { padding: clamp(1.25rem, 4svh, 3rem) var(--lado) 3rem; max-width: 60rem; }
+.conta { position: relative; display: flex; gap: 0.5rem; height: 20rem; }
+.conta.alta { height: clamp(30rem, 68svh, 44rem); }
+.conta .entrou { cursor: default; outline: 2px solid var(--tinta); outline-offset: -2px; }
+.linha-conta { position: relative; display: grid; grid-template-columns: minmax(0, 1fr) 3.75rem; column-gap: 0.5rem; align-items: center; padding: 1.5px 0; min-height: 0; }
+.alta .linha-conta { grid-template-columns: minmax(0, 1fr) 10.25rem; }
+.conta .limite { right: 4rem; } .conta.alta .limite { right: 10.5rem; }
+.linha-conta .palavra { position: absolute; inset: 1.5px auto 1.5px 0; height: calc(100% - 3px); width: calc(100% - 4.25rem); }
+.alta .linha-conta .palavra { width: calc(100% - 10.75rem); }
+.linha-conta > span { grid-column: 2; font-size: 0.8125rem; font-weight: 700; line-height: 1; white-space: nowrap; font-variant-numeric: tabular-nums; }
+.linha-conta.marcada { background: rgb(255 255 255 / 0.45); }
+.detalhe { background: #fff; padding: 0.75rem 1rem; display: grid; gap: 0.25rem; }
+.urna { display: grid; grid-template-columns: 1fr 1fr; gap: 0.625rem; position: sticky; bottom: 0; background: var(--sai); padding: 0.625rem 0 max(0.25rem, env(safe-area-inset-bottom)); }
+.urna .botao { background: #fff; color: var(--tinta); min-height: 3.5rem; font-size: 1.125rem; }
+.pular { grid-column: 1 / -1; min-height: 2.75rem; background: none; border: 0; font-weight: 700; text-decoration: underline; text-underline-offset: 3px; }
+.abrir { height: 3rem; border: 3px solid var(--tinta); } .abrir i { display: block; height: 100%; background: var(--tinta); }
+.bloco { display: grid; gap: 0.5rem; border-top: 3px solid var(--tinta); padding-top: 0.25rem; margin-top: 0.75rem; }
+.bloco .acoes { margin: 0; }
+/* "Fechou! Sobram R$ 000 bi" é mais comprido que "Faltam" e precisa caber numa linha. */
+@media (max-width: 600px) { .fechou .placar { font-size: 5.8vw; line-height: 1.75rem; } }

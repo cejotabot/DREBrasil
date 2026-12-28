@@ -1,0 +1,12 @@
+---
+// Só para fotografar a prévia do link (scripts/gerar-imagens.py).
+import Base from "../../layouts/Base.astro";
+import { CIDADES, reaisInteiros } from "../../lib/cidades";
+const par = ["Paulínia", "Maringá"].map((n) => CIDADES.find((c) => c.n === n)!);
+---
+<Base titulo="Qual das duas?" previa="previa-cidade.jpg" chamada=""><meta name="robots" content="noindex" slot="head" /><main class="previa-cidade"><h1>Onde a escola ensina melhor?</h1><div>{par.map((c) => <section><b>?</b><p>{c.n}</p><small>gasta {reaisInteiros(c.r[0]!)} por morador</small></section>)}</div></main></Base>
+<style is:global>
+  .previa-cidade { background: #b9a8ff; width: 1200px; height: 630px; padding: 44px 56px; overflow: hidden; } .previa-cidade h1 { font-size: 67px; white-space: nowrap; letter-spacing: -0.03em; }
+  .previa-cidade div { display: grid; grid-template-columns: 1fr 1fr; gap: 28px; margin-top: 32px; } .previa-cidade section { background: #fff; border: 5px solid var(--tinta); height: 410px; padding: 20px 28px; display: flex; flex-direction: column; justify-content: flex-end; }
+  .previa-cidade b { font-size: 220px; line-height: 0.9; font-weight: 900; text-align: center; margin-bottom: auto; } .previa-cidade p { font-size: 58px; font-weight: 800; line-height: 1.1; } .previa-cidade small { font-size: 30px; font-weight: 600; }
+</style>

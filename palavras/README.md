@@ -11,3 +11,30 @@ As contas do governo federal em 2025 em palavras gigantes: quanto mais alta a pa
 - Ao mudar de endereço, troque `SITE` em `src/lib/contas.ts`: as prévias de link dependem dele.
 - O desafio não usa servidor: as propostas (até 6) e os nomes vão no próprio link, `?p=70-60-...~Ana&p=...`. A ordem dos números está em `src/lib/desafio.ts` e não pode mudar. O nome passa por um filtro, porque chega pelo endereço.
 - `npm run site` gera o site completo, com a DRE (`../dre`) dentro de `/dre/`. É esse `dist/` que se publica.
+
+## Parte social (ainda sem servidor)
+
+Só aparece com `?exemplo` no endereço, e com **pessoas e votos inventados**: `/jogo/?exemplo`, `/todos/?exemplo`,
+`?exemplo=pouca` (menos de 100 propostas) e `?exemplo=fecha` (a conta da maioria fecha).
+
+- `src/lib/maioria.ts`: as regras (maioria, aprovação, sorteio). Teste: `npm run regras`.
+- `src/lib/social.ts`: as funções que o servidor vai atender. Hoje respondem com o exemplo.
+
+## Os três jogos (`/jogos/`)
+
+Página para apresentar os jogos a alguém e pedir opinião pelo WhatsApp. Fica fora dos buscadores.
+
+## Qual das duas? (`/cidade/`)
+
+Duas cidades reais, uma área por vez: a pessoa vê o preço, escolhe, e só então vê o resultado. São 5 perguntas.
+
+- `src/lib/regras-duas.ts`: escolhe os pares e soma os acertos. Não força pares surpreendentes.
+- `src/lib/duas.ts`: as perguntas, o que cada uma ensina, o convite e a imagem.
+
+## Monte sua cidade, o modo difícil (`/cidade/dificil/`)
+
+A pessoa junta áreas de cidades reais, com R$ 3.500 por morador. Cada área vale de 0 a 100 pontos, e ganha de cada uma das 5 rivais que somar menos.
+
+- `npm run cidades`: baixa os números de novo (334 cidades com mais de 100 mil moradores) do projeto Orçamento Brasileiro.
+- `src/lib/regras-cidade.ts`: pontos, sorteio, rivais e leitura do link. `npm run regras` testa e confere a dificuldade.
+- O desafio do dia usa a data de Brasília como semente. Atualizar os dados muda os sorteios e os links antigos.

@@ -16,7 +16,7 @@ const MAXIMO = 6;
 /** Só letras, números e poucos sinais: o nome chega pelo endereço, então não dá para confiar nele. */
 export const limparNome = (n: string) => n.normalize("NFC").replace(/[^\p{L}\p{N} '-]/gu, "").replace(/\s+/g, " ").trim().slice(0, 14);
 
-function lerConta(t: string, sep: string): Conta | undefined {
+export function lerConta(t: string, sep: string): Conta | undefined {
   const c = t.split(sep).map((n) => (/^\d{1,3}$/.test(n) ? +n : NaN));
   if (c.length !== ORDEM.length || !c.every((n, i) => n >= FAIXA(ORDEM[i]!)[0] && n <= FAIXA(ORDEM[i]!)[1])) return;
   return Object.fromEntries(ORDEM.map((id, i) => [id, c[i]!]));

@@ -51,6 +51,6 @@ const gastos = Object.entries(GASTOS).map(([id, t]) => ({ id, palavra: usa(t), v
 const receita = { v: L.receita.v, itens: confere("receita", itens("receita")) }, ajustes = L.ajustes.v, falta = -L.resultado.v;
 const conta = gastos.reduce((a, g) => a + g.v, 0) - receita.v - ajustes;
 if (Math.abs(conta - falta) > 1) throw Error(`não fecha: ${conta} != ${falta}`);
-["ENTROU", "FALTOU"].forEach(usa);
+["ENTROU", "FALTOU", "SEGURANÇA", "ÁGUA", "CONTAS"].forEach(usa);
 fs.writeFileSync(new URL("../src/dados/contas.json", import.meta.url), JSON.stringify({ gastos, receita, ajustes, falta, letras }));
 console.log("ok, falta", falta, "| maior desenho", Math.max(...Object.values(letras).map((l) => l.d.length)));

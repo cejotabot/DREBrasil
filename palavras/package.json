@@ -8,8 +8,11 @@
   "scripts": {
     "dev": "astro dev",
     "build": "astro build",
-    "check": "astro check", "site": "npm --prefix ../dre run build && astro build && node scripts/juntar-dre.mjs",
-    "dados": "node scripts/gerar-dados.mjs"
+    "check": "astro check",
+    "site": "npm --prefix ../dre run build && astro build && node scripts/juntar-dre.mjs",
+    "dados": "node scripts/gerar-dados.mjs",
+    "regras": "node scripts/testar-regras.mjs && node scripts/testar-cidade.mjs && node scripts/testar-duas.mjs",
+    "cidades": "python3 scripts/gerar-cidades.py"
   },
   "dependencies": {
     "@astrojs/solid-js": "^7.1.6",

@@ -1,5 +1,6 @@
 import { FALTA, GASTOS, LETRAS, RECEITA, reais, TEXTO, TOTAL } from "./contas";
-import { briga, combina, faltaDe, jeito, juntar, pcTexto, type Pessoa } from "./desafio";
+import { briga, combina, faltaDe, jeito, juntar, pcTexto, type Conta, type Pessoa } from "./desafio";
+import { porCem, type Apuracao } from "./maioria";
 
 export interface Mudanca { id: string; nome: string; pc: number; v: number }
 export interface Resumo { cortes: Mudanca[]; altas: Mudanca[]; iguais: string[]; receita: Mudanca; falta: number }
@@ -120,5 +121,33 @@ export async function cartazGrupo(todos: Pessoa[]): Promise<Blob> {
   linha("Falta a sua. Jogue e compare:", L, 1250, 44);
   linha(`${location.host}/jogo`, L, 1292, 34);
   linha("Linha branca: o que entra. Governo federal, valores de 2025. Fonte: Tesouro Nacional.", L, 1328, 21, 500);
+  return new Promise((ok, erro) => c.toBlob((b) => (b ? ok(b) : erro(new Error("sem imagem"))), "image/png"));
+}
+
+export function conviteVoto(c: Conta, link: string) {
+  const r = resumir(c, faltaDe(c));
+  return ["Fechei a conta do Brasil e botei em votação. Passa ou não passa?", "", ...[...r.cortes, ...r.altas].map((m) => `• ${m.nome}: ${sinal(m)}`), ...(r.receita.v ? [`• Arrecadação: ${sinal(r.receita)}`] : []), "", "Vote aqui:", link].join("\n");
+}
+
+/** A conta da maioria em 1080 x 1350. Enquanto os dados forem inventados, a imagem diz isso. */
+export async function cartazMaioria(a: Apuracao): Promise<Blob> {
+  await document.fonts.load('800 60px "Anybody Variable"').catch(() => {});
+  const c = document.createElement("canvas"), x = c.getContext("2d")!, falta = faltaDe(a.conta), L = 56, larg = 968, tinta = "#1d0b33";
+  c.width = 1080; c.height = 1350; x.fillStyle = falta <= 0 ? "#25d0b4" : "#ff8fc0"; x.fillRect(0, 0, 1080, 1350);
+  const linha = (t: string, X: number, y: number, px: number, peso = 800, max = larg) => { for (; ; px -= 1) { x.font = `${peso} ${px}px "Anybody Variable", sans-serif`; if (x.measureText(t).width <= max || px < 14) break; } x.fillText(t, X, y); };
+  x.fillStyle = tinta; x.fillRect(0, 0, 1080, 48); x.fillStyle = "#fff"; linha("DADOS DE EXEMPLO: pessoas e votos inventados", L, 33, 25, 700); x.fillStyle = tinta;
+  linha(falta > 0 ? "Cada um fechou a sua." : "A conta da maioria", L, 128, 66); linha(falta > 0 ? `Juntos, faltam ${reais(falta)}.` : "do Brasil fechou.", L, 200, 66);
+  linha("Só vale o corte que pelo menos metade das pessoas fez.", L, 248, 30, 600);
+  const gasto = GASTOS.reduce((s, g) => s + (g.v * a.conta[g.id]!) / 100, 0), entra = (RECEITA.v * a.conta.receita!) / 100, k = 850 / Math.max(TOTAL, gasto, entra);
+  let y = 278;
+  for (const g of GASTOS) {
+    const h = (g.v * a.conta[g.id]! * k) / 100, l = LETRAS[g.palavra]!, n = a.contagem[g.id]!, corta = n.cortou >= n.aumentou;
+    if (h >= 4) { x.save(); x.translate(L, y + 1); x.scale(640 / l.w, (h - 4) / l.h); x.fill(new Path2D(l.d)); x.restore(); }
+    x.textBaseline = "middle"; linha(`${porCem(corta ? n.cortou : n.aumentou, a.total)} de 100 ${corta ? "cortaram" : "aumentaram"}`, L + 664, y + h / 2 + 1, Math.min(30, Math.max(18, h * 0.8)), 700, larg - 664); x.textBaseline = "alphabetic";
+    y += h;
+  }
+  x.fillStyle = "#fff"; x.fillRect(L, 278 + entra * k - 3, 650, 6); x.fillStyle = tinta;
+  linha("Linha branca: o que entra.", L, 1176, 27, 600); linha("E você, cortaria o quê?", L, 1232, 46); linha(`Jogue: ${location.host}/jogo`, L, 1274, 32);
+  linha(`${a.total} propostas. É quem jogou, não é pesquisa. Valores de 2025, Tesouro Nacional.`, L, 1316, 22, 500);
   return new Promise((ok, erro) => c.toBlob((b) => (b ? ok(b) : erro(new Error("sem imagem"))), "image/png"));
 }
