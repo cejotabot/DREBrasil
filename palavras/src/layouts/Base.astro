@@ -1,0 +1,19 @@
+---
+import "@fontsource-variable/anybody/wght.css";
+import "../styles/global.css";
+import { SITE } from "../lib/contas";
+interface Props { titulo: string; previa: string; chamada: string }
+const { titulo, previa, chamada } = Astro.props;
+---
+<!doctype html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="utf-8" /><meta name="viewport" content="width=device-width, viewport-fit=cover" />
+    <title>{titulo}</title>
+    <meta name="description" content="Quanto maior a palavra, mais dinheiro. As contas do governo federal em 2025, e um jogo para tentar fechar a conta." />
+    <meta property="og:title" content={titulo} /><meta property="og:description" content={chamada} /><meta property="og:type" content="website" />
+    <meta property="og:image" content={`${SITE}/${previa}`} /><meta property="og:image:width" content="1200" /><meta property="og:image:height" content="630" /><meta name="twitter:card" content="summary_large_image" />
+    <meta name="theme-color" content="#ff8fc0" /><link rel="icon" href="/icone.svg" type="image/svg+xml" />
+  </head>
+  <body><slot /></body>
+</html>

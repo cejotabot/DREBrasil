@@ -1,0 +1,39 @@
+---
+import Base from "../layouts/Base.astro";
+import { linha, type Id } from "../lib/dre";
+const PARES: [Id, string][] = [
+  ["receita", "Numa empresa, vem das vendas. No governo, quase tudo é imposto e contribuição."],
+  ["repasses", "Numa empresa, são impostos e devoluções. No governo, é a parte de estados e municípios."],
+  ["liquida", "O que sobra para pagar as próprias contas."],
+  ["primario", "Mostra se a operação se paga, sem contar a dívida."],
+  ["juros", "Nos dois casos, é o custo do dinheiro emprestado."],
+  ["resultado", "Empresa busca lucro. Governo não: ele existe para prestar serviço. Mas, se falta todo ano, a dívida cresce."],
+];
+---
+<Base titulo="Como ler">
+  <h1 class="text-[1.750rem] leading-tight font-medium tracking-tight sm:text-4xl">Como ler a DRE do governo</h1>
+  <p class="mt-2 max-w-2xl text-suave">DRE é a Demonstração do Resultado do Exercício. Toda empresa faz uma por ano: começa no que entrou, desconta os gastos e termina no lucro ou no prejuízo.</p>
+  <section class="mt-6 rounded-xl bg-cartao shadow-cartao">
+    <h2 class="px-4 pt-5 pb-3 text-lg font-medium tracking-tight sm:px-6">Empresa e governo, lado a lado</h2>
+    <dl class="divide-y divide-linha border-t border-linha">
+      {PARES.map(([id, texto]) => (
+        <div class="grid gap-x-6 gap-y-1 px-4 py-4 sm:grid-cols-[1fr_1fr_2fr] sm:px-6">
+          <dt class="text-suave">{linha(id).empresa}</dt><dd class="font-medium">{linha(id).nome}</dd><dd class="text-sm sm:text-base">{texto}</dd>
+        </div>
+      ))}
+    </dl>
+  </section>
+  <section class="mt-4 rounded-xl bg-cartao p-4 shadow-cartao sm:p-6">
+    <h2 class="text-lg font-medium tracking-tight">De onde vêm os números</h2>
+    <ul class="mt-3 max-w-prose list-disc space-y-2.5 pl-5">
+      <li>Tudo na DRE vem do <a class="link" href="https://www.tesourotransparente.gov.br/ckan/dataset/resultado-do-tesouro-nacional">Resultado do Tesouro Nacional</a>, tabelas 1.2 e 2.2. O total é o do Tesouro; o que mudamos foi o nome e o agrupamento das linhas.</li>
+      <li>A conta inclui o Tesouro, o INSS e o Banco Central. Estados, municípios e estatais ficam de fora.</li>
+      <li>Receitas e gastos entram quando o dinheiro entra ou sai. Os juros entram quando são devidos, mesmo que ainda não tenham sido pagos. Uma DRE de empresa registra tudo quando é devido, por isso esta é uma adaptação.</li>
+      <li>Pegar emprestado não é receita, e devolver o que pegou não é gasto. Só os juros entram.</li>
+      <li>Saúde e Educação não incluem os salários dos servidores, porque o Tesouro publica a folha inteira numa linha só.</li>
+      <li>Os valores principais são os de cada época. As variações e os gráficos por ano descontam a inflação (IPCA).</li>
+      <li>2026 vai até setembro, último mês com os juros publicados.</li>
+      <li>O valor da dívida vem do <a class="link" href="https://www.tesourotransparente.gov.br/publicacoes/relatorio-mensal-da-divida-rmd/2026/10">Relatório Mensal da Dívida</a>, do Tesouro.</li>
+    </ul>
+  </section>
+</Base>

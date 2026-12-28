@@ -1,0 +1,59 @@
+---
+import "@fontsource/barlow-condensed/latin-500.css";
+import "@fontsource/barlow-condensed/latin-700.css";
+import "../../styles/rio.css";
+import { br, entrou, falta, GASTOS, p, reais, seco, v, vezes } from "../../lib/rio-dados";
+import { SITE } from "../../lib/contas";
+---
+<!doctype html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="utf-8" /><meta name="viewport" content="width=device-width, viewport-fit=cover" />
+    <title>O rio do dinheiro do governo</title>
+    <meta property="og:title" content="O dinheiro do governo acabou antes de pagar tudo" /><meta property="og:description" content="Desça o rio e veja para onde foram os R$ 2,9 trilhões de 2025." />
+    <meta property="og:image" content={`${SITE}/previa-rio.jpg`} /><meta name="twitter:card" content="summary_large_image" />
+    <meta name="description" content="O dinheiro do governo federal em 2025 como a água de uma represa: desça o rio e veja para onde ele vai e onde acaba." />
+    <meta name="theme-color" content="#0b5c70" /><link rel="icon" href="/icone.svg" type="image/svg+xml" />
+  </head>
+  <body>
+    <main id="cena" data-total={entrou}>
+      <canvas id="agua" aria-hidden="true"></canvas><canvas id="mata" aria-hidden="true"></canvas>
+      <header class="represa">
+        <h1>Em 2025, entraram {reais(v("receita"))} na represa do governo</h1>
+        <p>Desça o rio. A largura é o dinheiro.</p>
+        <div id="muro" aria-hidden="true"></div>
+      </header>
+      {GASTOS.map(([id, nome, txt], i) => (
+        <section class="trecho" data-gasto={id === "outras" ? v(id) - seco : v(id)} data-lado={i % 2 ? "d" : "e"} style={`--w:${Math.sqrt(v(id) / v("inss")).toFixed(2)}`}>
+          <div class="placa"><h2>{nome}</h2><p class="valor">{reais(v(id))}</p><p>{txt}</p></div><span data-corte></span>
+        </section>
+      ))}
+      <section class="seca">
+        <h2>A água acabou</h2>
+        <p>Ainda faltavam {reais(falta)}. O governo pediu emprestado.</p>
+        <div id="caminhoes" aria-hidden="true">
+          {[0, 1, 2].map((i) => (
+            <svg viewBox="0 0 120 46" class={`pipa p${i}`}><path d="M6 10h84v30H6z" fill="#1c0d08" opacity=".45" /><rect x="2" y="5" width="82" height="30" rx="13" fill="#f3efe6" /><rect x="2" y="9" width="82" height="7" rx="3.500" fill="#fff" /><path d="M28 5v30M56 5v30" stroke="#b9b2a4" stroke-width="2" /><circle cx="42" cy="20" r="5" fill="#8d8678" /><rect x="88" y="4" width="27" height="32" rx="5" fill="#d8a511" /><rect x="103" y="7" width="8" height="26" rx="3" fill="#22323a" /></svg>
+          ))}
+        </div>
+      </section>
+      <section class="trecho" data-gasto={v("juros")} data-lado="e" data-divida>
+        <div class="placa"><h2>Juros</h2><p class="valor">{reais(v("juros"))}</p><p>O custo da dívida, pago com água emprestada.</p></div><span data-corte></span>
+      </section>
+      <section id="lago" data-vezes={vezes}>
+        <div><h2>A dívida toda: {reais(p.divida.v)}</h2><p>Neste lago cabem {br(vezes)} represas como aquela do começo.</p></div>
+        <p class="fundo">Você ainda está dentro da dívida.</p>
+      </section>
+    </main>
+    <section class="convite">
+      <h2>E você, cortaria o quê?</h2>
+      <p>No jogo, você aperta e estica os gastos até a conta caber no que entrou.</p>
+      <a href="/jogo/">Tentar fechar a conta</a><a href="/rio-do-dinheiro.jpg" download>Baixar a imagem do rio</a>
+    </section>
+    <footer>
+      <p>Protótipo, não é um site oficial. Valores do governo federal em 2025. Fonte: <a href="https://www.tesourotransparente.gov.br/ckan/dataset/resultado-do-tesouro-nacional">Resultado do Tesouro Nacional</a>.</p>
+      <p>A ordem do rio é nossa: na vida real, o dinheiro não sai em fila. Deixamos os juros por último porque o Tesouro também faz a conta primeiro sem eles.</p>
+    </footer>
+    <script>import { iniciar } from "../../lib/rio"; iniciar();</script>
+  </body>
+</html>

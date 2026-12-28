@@ -1,0 +1,28 @@
+---
+// Página usada só para gerar a imagem de divulgação (scripts/gerar-imagens.sh).
+import "@fontsource/barlow-condensed/latin-500.css";
+import "@fontsource/barlow-condensed/latin-700.css";
+import "../../styles/rio.css";
+import { br, entrou, falta, GASTOS, p, reais, seco, v, vezes } from "../../lib/rio-dados";
+---
+<!doctype html>
+<html lang="pt-BR">
+  <head><meta charset="utf-8" /><meta name="viewport" content="width=540" /><meta name="robots" content="noindex" /><title>Cartaz do rio</title></head>
+  <body class="cartaz">
+    <main id="cena" data-total={entrou} data-compacto data-nitidez="2">
+      <canvas id="agua" aria-hidden="true"></canvas><canvas id="mata" aria-hidden="true"></canvas>
+      <header class="represa"><h1>Entraram {reais(v("receita"))}.<br />Olha onde o dinheiro acabou.</h1><p>Governo federal em 2025. A largura do rio é o dinheiro.</p><div id="muro"></div></header>
+      {GASTOS.map(([id, nome], i) => (
+        <section class="trecho" style={`top:${246 + i * 65}px`} data-gasto={id === "outras" ? v(id) - seco : v(id)} data-lado={i % 2 ? "d" : "e"}><div class="placa"><h2>{nome}</h2><p class="valor">{reais(v(id))}</p></div><span data-corte></span></section>
+      ))}
+      <section class="seca"><h2>A água acabou</h2><p>Faltaram {reais(falta)}, pagos com dinheiro emprestado</p>
+        <div id="caminhoes">{[0, 1].map((i) => (
+          <svg viewBox="0 0 120 46" class={`pipa p${i}`}><path d="M6 10h84v30H6z" fill="#1c0d08" opacity=".45" /><rect x="2" y="5" width="82" height="30" rx="13" fill="#f3efe6" /><rect x="2" y="9" width="82" height="7" rx="3.500" fill="#fff" /><path d="M28 5v30M56 5v30" stroke="#b9b2a4" stroke-width="2" /><circle cx="42" cy="20" r="5" fill="#8d8678" /><rect x="88" y="4" width="27" height="32" rx="5" fill="#d8a511" /><rect x="103" y="7" width="8" height="26" rx="3" fill="#22323a" /></svg>
+        ))}</div>
+      </section>
+      <section class="trecho" style="top:778px" data-gasto={v("juros")} data-lado="d" data-divida><div class="placa"><h2>Juros</h2><p class="valor">{reais(v("juros"))}</p></div><span data-corte></span></section>
+      <section id="lago" data-vezes={vezes}><h2>A dívida toda: {reais(p.divida.v)}</h2><p>São {br(vezes)} anos de tudo o que entra. Fonte: Tesouro Nacional.</p></section>
+    </main>
+    <script>import { iniciar } from "../../lib/rio"; iniciar();</script>
+  </body>
+</html>

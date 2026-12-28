@@ -1,0 +1,59 @@
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+html { -webkit-text-size-adjust: 100%; background: #8f4425; }
+body { font-family: "Barlow Condensed", system-ui, sans-serif; font-weight: 500; font-size: 1.25rem; line-height: 1.25; color: #fff; -webkit-font-smoothing: antialiased; }
+h1, h2 { font-weight: 700; line-height: 0.95; text-wrap: balance; }
+a { color: inherit; } :focus-visible { outline: 3px solid #fff; outline-offset: 3px; }
+#cena { --lado: max(1rem, calc(50vw - 27rem)); position: relative; overflow: hidden; background: linear-gradient(rgb(22 66 26 / 0.55), rgb(40 60 20 / 0.25) 30%, transparent 55%, rgb(214 160 104 / 0.35) 78%, rgb(60 20 16 / 0.35)), var(--chao, none), #a5502c; }
+#agua { position: absolute; inset: 0 auto auto 0; width: 100%; pointer-events: none; will-change: transform; }
+#cena > :not(#agua, #mata) { position: relative; }
+.represa { height: 86svh; min-height: 30rem; padding: clamp(2rem, 9svh, 6rem) var(--lado) 0; }
+.represa h1 { font-size: clamp(3rem, min(1.6rem + 6.4vw, 11.5svh), 6.5rem); max-width: 11ch; text-shadow: 0 2px 18px rgb(3 40 52 / 0.6); }
+.represa p { margin-top: 1rem; font-size: clamp(1.375rem, 1.2rem + 0.7vw, 1.875rem); text-shadow: 0 1px 10px rgb(3 40 52 / 0.8); }
+#muro { position: absolute; inset: auto 0 -3.75rem; height: 122px; }
+#mata { position: absolute; inset: 0 auto auto 0; width: 100%; pointer-events: none; }
+.represa + .trecho { padding-top: 3.25rem; }
+.trecho { min-height: 43rem; display: flow-root; }
+.placa { width: min(46vw, 25rem); margin: 3.5rem var(--lado) 0; text-shadow: 0 1px 2px rgb(40 12 4 / 0.9), 0 0 14px rgb(60 20 8 / 0.9); }
+[data-lado="d"] .placa { margin-left: auto; text-align: right; }
+.placa h2 { font-size: clamp(2.125rem, 1.4rem + 3.2vw, 4rem); }
+.valor { font-size: clamp(1.75rem, 1.2rem + 2.2vw, 2.75rem); font-weight: 700; margin: 0.25rem 0 0.375rem; white-space: nowrap; }
+[data-corte] { display: block; height: 1px; margin-top: 0.75rem; }
+.seca { min-height: 40rem; padding: 5rem var(--lado) 0; text-shadow: 0 1px 2px rgb(40 12 4 / 0.9), 0 0 14px rgb(60 20 8 / 0.9); }
+.seca h2 { font-size: clamp(4rem, 2rem + 9vw, 9rem); line-height: 0.88; }
+.seca p { font-size: clamp(1.5rem, 1.2rem + 1vw, 2.125rem); max-width: 22ch; margin-top: 1rem; }
+#caminhoes { position: absolute; bottom: 9rem; left: 0; width: 100%; height: 11rem; }
+.pipa { position: absolute; width: 104px; }
+.p0 { left: calc(var(--leito, 50%) - 142px); top: 34px; } .p1 { left: calc(var(--leito, 50%) + 38px); top: 58px; transform: scaleX(-1); } .p2 { left: calc(var(--leito, 50%) - 146px); top: 96px; }
+#lago { min-height: 100svh; padding: 7rem var(--lado) 3rem; display: flex; flex-direction: column; justify-content: space-between; text-shadow: 0 1px 12px rgb(40 4 20 / 0.9); }
+#lago h2 { font-size: clamp(3rem, 1.6rem + 6vw, 6rem); max-width: 13ch; }
+#lago p { font-size: clamp(1.5rem, 1.2rem + 1vw, 2.125rem); max-width: 26ch; margin-top: 1rem; }
+@media (min-width: 48rem) { .trecho { min-height: 54rem; } .placa { width: 22rem; font-size: 1.5rem; } }
+footer { background: #1f0d12; padding: 1.75rem max(1rem, calc(50vw - 27rem)) 2.5rem; font-size: 1.0625rem; line-height: 1.4; display: grid; gap: 0.75rem; }
+footer p { max-width: 65ch; }
+.convite { background: #1f0d12; padding: 4rem max(1rem, calc(50vw - 27rem)) 3rem; }
+.convite h2 { font-size: clamp(3rem, 1.6rem + 6vw, 6rem); max-width: 12ch; }
+.convite p { font-size: clamp(1.375rem, 1.2rem + 0.7vw, 1.875rem); max-width: 30ch; margin: 1rem 0 1.5rem; }
+.convite a { display: inline-flex; align-items: center; min-height: 3.5rem; padding: 0.5rem 1.5rem; margin: 0 0.5rem 0.75rem 0; font-size: 1.5rem; font-weight: 700; text-decoration: none; border: 2px solid #ff8fc0; color: #ff8fc0; }
+.convite a:first-of-type { background: #ff8fc0; color: #1d0b33; }
+.sem-agua .trecho { min-height: 0; padding-bottom: 2rem; }
+
+/* Cartaz de 540 x 960, fotografado no dobro do tamanho por scripts/gerar-imagens.sh. */
+.cartaz { width: 540px; height: 960px; overflow: hidden; }
+.cartaz #cena { --lado: 24px; height: 960px; }
+.cartaz .represa { height: 176px; min-height: 0; padding: 26px 24px 0; }
+.cartaz .represa h1 { font-size: 45px; max-width: none; line-height: 0.92; }
+.cartaz .represa p { font-size: 21px; margin-top: 8px; }
+.cartaz #muro { inset: auto 0 -44px; }
+.cartaz .trecho { position: absolute !important; inset-inline: 0; min-height: 0; height: 66px; padding: 0 !important; display: block; }
+.cartaz .placa { position: absolute; top: 0; left: 24px; margin: 0; width: 170px; line-height: 1; }
+.cartaz [data-lado="d"] .placa { left: auto; right: 24px; }
+.cartaz .placa h2 { font-size: 23px; line-height: 1; white-space: nowrap; }
+.cartaz .placa .valor { font-size: 23px; line-height: 1; margin: 2px 0 0; color: #ffe9a8; }
+.cartaz [data-corte] { position: absolute; top: 20px; margin: 0; }
+.cartaz .seca { position: absolute !important; top: 712px; left: 0; right: 0; min-height: 0; height: 90px; padding: 0 24px; }
+.cartaz .seca h2 { font-size: 41px; line-height: 0.9; width: 200px; }
+.cartaz .seca p { position: absolute; right: 24px; top: 0; margin: 0; width: 178px; font-size: 19px; line-height: 1.05; text-align: right; }
+.cartaz #caminhoes { inset: 38px 0 auto; height: 60px; }
+.cartaz .pipa { width: 62px; } .cartaz .p0 { left: 178px; top: 16px; } .cartaz .p1 { left: 304px; top: 24px; } .cartaz .p2 { display: none; }
+.cartaz #lago { position: absolute !important; inset: auto 0 0; min-height: 0; height: 86px; padding: 17px 24px 0; display: block; }
+.cartaz #lago h2 { font-size: 34px; max-width: none; } .cartaz #lago p { font-size: 15px; margin-top: 5px; max-width: none; }

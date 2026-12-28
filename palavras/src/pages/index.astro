@@ -1,0 +1,49 @@
+---
+import Base from "../layouts/Base.astro";
+import Pilha, { Fixa } from "../components/Pilha";
+import Palavra from "../components/Palavra";
+import { FALTA, GASTOS, RECEITA, reais, TEXTO, TOTAL } from "../lib/contas";
+---
+<Base titulo="Quanto maior a palavra, mais dinheiro" previa="previa.jpg" chamada="Para onde foram os R$ 3,9 trilhões do governo federal em 2025.">
+  <main>
+    <section class="tela sai">
+      <h1>Para onde foram os {reais(TOTAL)} do governo federal em 2025</h1>
+      <p class="chamada">Quanto mais alta a palavra, mais dinheiro. Toque para abrir.</p>
+      <Pilha client:load />
+    </section>
+    <section class="tela dupla" aria-label="Entrou e faltou">
+      <div class="metade entra" style={`flex-grow:${RECEITA.v}`}><p>Só que, para pagar tudo isso, entraram {reais(RECEITA.v)}</p><div class="cheia"><Palavra t="ENTROU" /></div></div>
+      <div class="metade sai" style={`flex-grow:${FALTA}`}><div class="cheia"><Palavra t="FALTOU" /></div><p>{reais(FALTA)}, cobertos com mais dívida</p></div>
+    </section>
+    <section class="tela convite">
+      <h2>Você cortaria o quê?</h2>
+      <p>Aperte as palavras com o dedo até a conta caber no que entrou. Depois, desafie alguém e compare as propostas.</p>
+      <a class="botao cheio grande" href="/jogo/">Tentar fechar a conta</a>
+    </section>
+    <section class="tela entra">
+      <h2>De onde vieram os {reais(RECEITA.v)}</h2>
+      <Fixa itens={RECEITA.itens} />
+    </section>
+    <section class="ao-rio">
+      <h2>Veja a mesma conta como um rio</h2>
+      <p>A água sai da represa, passa por cada gasto e acaba antes do fim.</p>
+      <a class="botao grande" href="/rio/">Descer o rio</a>
+    </section>
+    <section class="ao-rio empresa">
+      <h2>E se o governo fosse uma empresa?</h2>
+      <p>A mesma conta em formato de DRE, o demonstrativo de resultado das empresas, ano a ano desde 2015.</p>
+      <a class="botao grande" href="/dre/">Abrir a DRE</a>
+    </section>
+  </main>
+  <footer>
+    <details>
+      <summary>Ver tudo em números</summary>
+      <table>
+        <thead><tr><th scope="col">Gasto em 2025</th><th scope="col">Valor</th><th scope="col">De cada R$ 100</th></tr></thead>
+        <tbody>{GASTOS.map((g) => <tr><th scope="row">{TEXTO[g.id]!.nome}</th><td>{reais(g.v)}</td><td>R$ {((g.v / TOTAL) * 100).toLocaleString("pt-BR", { maximumFractionDigits: 1, minimumFractionDigits: 1 })}</td></tr>)}</tbody>
+        <tfoot><tr><th scope="row">Total</th><td>{reais(TOTAL)}</td><td>R$ 100</td></tr></tfoot>
+      </table>
+    </details>
+    <p>Protótipo, não é um site oficial. Fonte: <a href="https://www.tesourotransparente.gov.br/ckan/dataset/resultado-do-tesouro-nacional">Resultado do Tesouro Nacional</a>. Os nomes e a forma de juntar os gastos são nossos. O que faltou inclui um pequeno ajuste de R$ 3 bi feito pelo Tesouro. A troca de dívida antiga por nova não entra na conta.</p>
+  </footer>
+</Base>
